@@ -1,0 +1,302 @@
+{
+  "sample_id": "book_manager",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 1,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 146.1743,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 18,
+    "passed_tests": 18,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..................                                                       [100%]\n18 passed in 0.07s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nintp32p",
+    "total_lines": 226,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 12,
+        "passed_tests": 8,
+        "failed_tests": 4,
+        "test_pass_rate": 0.6667,
+        "stdout": "...FF..FF...                                                             [100%]\n================================== FAILURES ===================================\n____________ test_list_all_books_returns_array_in_insertion_order _____________\n\n    def test_list_all_books_returns_array_in_insertion_order():\n        lib = Library()\n        lib.add_book(\"A\", \"a\", \"001\")\n        lib.add_book(\"B\", \"b\", \"002\")\n        lib.add_book(\"C\", \"c\", \"003\")\n        books = lib.list_all_books()\n>       assert len(books) == 3\nE       assert 0 == 3\nE        +  where 0 = len([])\n\ntest_main.py:34: AssertionError\n_____________________ test_concurrent_add_same_isbn_fails _____________________\n\n    def test_concurrent_add_same_isbn_fails():\n        lib = Library()\n>       assert lib.add_book(\"First\", \"A\", \"12345\")\nE       AssertionError: assert False\nE        +  where False = add_book('First', 'A', '12345')\nE        +    where add_book = <main.Library object at 0x0000027D958A96E0>.add_book\n\ntest_main.py:41: AssertionError\n______________________ test_search_result_count_matches _______________________\n\n    def test_search_result_count_matches():\n        lib = Library()\n        lib.add_book(\"The C Programming Language\", \"K&R\", \"0131103628\")\n        lib.add_book(\"C++ Primer\", \"Lippman\", \"0321714113\")\n        lib.add_book(\"JavaScript: The Good Parts\", \"Crockford\", \"0596517742\")\n        results = lib.search_by_title(\"C\")\n>       assert len(results) == 2  # matches first two, not JavaScript\n        ^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: assert 3 == 2\nE        +  where 3 = len([{'author': 'K&R', 'isbn': '0131103628', 'title': 'The C Programming Language', 'year': None}, {'author': 'Lippman', '...er', 'year': None}, {'author': 'Crockford', 'isbn': '0596517742', 'title': 'JavaScript: The Good Parts', 'year': None}])\n\ntest_main.py:61: AssertionError\n____________________ test_edge_case_special_chars_in_title ____________________\n\n    def test_edge_case_special_chars_in_title():\n        lib = Library()\n        title = \"Don't Panic: A Guide to Python's \\u2665\"\n        lib.add_book(title, \"Author\", \"999\")\n        results = lib.search_by_title(\"don't\")\n>       assert len(results) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntest_main.py:68: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_all_books_returns_array_in_insertion_order - a...\nFAILED test_main.py::test_concurrent_add_same_isbn_fails - AssertionError: as...\nFAILED test_main.py::test_search_result_count_matches - AssertionError: asser...\nFAILED test_main.py::test_edge_case_special_chars_in_title - assert 0 == 1\n4 failed, 8 passed in 0.25s\n",
+        "stderr": "",
+        "error_log": "...FF..FF...                                                             [100%]\n================================== FAILURES ===================================\n____________ test_list_all_books_returns_array_in_insertion_order _____________\n\n    def test_list_all_books_returns_array_in_insertion_order():\n        lib = Library()\n        lib.add_book(\"A\", \"a\", \"001\")\n        lib.add_book(\"B\", \"b\", \"002\")\n        lib.add_book(\"C\", \"c\", \"003\")\n        books = lib.list_all_books()\n>       assert len(books) == 3\nE       assert 0 == 3\nE        +  where 0 = len([])\n\ntest_main.py:34: AssertionError\n_____________________ test_concurrent_add_same_isbn_fails _____________________\n\n    def test_concurrent_add_same_isbn_fails():\n        lib = Library()\n>       assert lib.add_book(\"First\", \"A\", \"12345\")\nE       AssertionError: assert False\nE        +  where False = add_book('First', 'A', '12345')\nE        +    where add_book = <main.Library object at 0x0000027D958A96E0>.add_book\n\ntest_main.py:41: AssertionError\n______________________ test_search_result_count_matches _______________________\n\n    def test_search_result_count_matches():\n        lib = Library()\n        lib.add_book(\"The C Programming Language\", \"K&R\", \"0131103628\")\n        lib.add_book(\"C++ Primer\", \"Lippman\", \"0321714113\")\n        lib.add_book(\"JavaScript: The Good Parts\", \"Crockford\", \"0596517742\")\n        results = lib.search_by_title(\"C\")\n>       assert len(results) == 2  # matches first two, not JavaScript\n        ^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: assert 3 == 2\nE        +  where 3 = len([{'author': 'K&R', 'isbn': '0131103628', 'title': 'The C Programming Language', 'year': None}, {'author': 'Lippman', '...er', 'year': None}, {'author': 'Crockford', 'isbn': '0596517742', 'title': 'JavaScript: The Good Parts', 'year': None}])\n\ntest_main.py:61: AssertionError\n____________________ test_edge_case_special_chars_in_title ____________________\n\n    def test_edge_case_special_chars_in_title():\n        lib = Library()\n        title = \"Don't Panic: A Guide to Python's \\u2665\"\n        lib.add_book(title, \"Author\", \"999\")\n        results = lib.search_by_title(\"don't\")\n>       assert len(results) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntest_main.py:68: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_all_books_returns_array_in_insertion_order - a...\nFAILED test_main.py::test_concurrent_add_same_isbn_fails - AssertionError: as...\nFAILED test_main.py::test_search_result_count_matches - AssertionError: asser...\nFAILED test_main.py::test_edge_case_special_chars_in_title - assert 0 == 1\n4 failed, 8 passed in 0.25s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8270p1i3",
+        "total_lines": 229,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "modular_python",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 18,
+        "passed_tests": 18,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..................                                                       [100%]\n18 passed in 0.07s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nintp32p",
+        "total_lines": 226,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+    "requirement_analysis": {
+      "summary": "图书管理系统需支持增删查列四大基础功能，以书名作为核心检索字段。",
+      "functional_requirements": [
+        "支持添加新图书，包含书名、作者、ISBN等基本信息",
+        "支持根据唯一标识（如ISBN或内部ID）删除指定图书",
+        "支持根据书名进行模糊或精确查询，返回匹配的图书列表",
+        "支持列出系统中所有已存图书"
+      ],
+      "inputs": [
+        "添加图书：书名（字符串）、作者（字符串）、ISBN（字符串）、出版年份（整数，可选）",
+        "删除图书：ISBN 或内部ID（字符串/整数）",
+        "查询图书：书名关键词（字符串）",
+        "列出所有图书：无参数"
+      ],
+      "outputs": [
+        "添加成功/失败状态及提示信息",
+        "删除成功/失败状态及提示信息",
+        "查询结果：匹配图书的完整信息列表（含书名、作者、ISBN等）",
+        "列表结果：全部图书的完整信息列表"
+      ],
+      "constraints": [
+        "书名不能为空字符串",
+        "ISBN需符合基本格式校验（如长度、数字/短横线组合）",
+        "同一ISBN不可重复添加",
+        "删除操作需验证图书存在性，避免误删不存在记录",
+        "查询支持大小写不敏感匹配"
+      ],
+      "edge_cases": [
+        "添加空书名或全空白字符书名",
+        "添加重复ISBN图书",
+        "删除不存在的ISBN图书",
+        "查询空字符串或仅空白字符的书名",
+        "系统中无任何图书时执行查询或列出操作",
+        "书名含特殊字符（如单引号、反斜杠、Unicode符号）"
+      ],
+      "testable_points": [
+        "添加图书后能通过ISBN准确查到该书",
+        "删除图书后无法再通过原ISBN或书名查到该书",
+        "模糊查询'Java'应匹配书名含'Java'的图书（如'Effective Java'）",
+        "列出所有图书返回结果为数组且按插入顺序或字典序排列（需明确策略）",
+        "并发添加相同ISBN图书时系统拒绝并返回错误",
+        "输入超长书名（>200字符）时被截断或报错",
+        "查询结果数量与实际匹配图书数量一致"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "modular_python",
+      "description": "模块化Python程序：book.py定义Book数据类和校验逻辑，library.py实现图书集合管理（增删查列），cli.py提供命令行接口；无外部依赖。",
+      "architecture": "modular_python",
+      "covered_requirements": [
+        "添加图书",
+        "删除图书",
+        "根据书名查询图书",
+        "列出所有图书"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "from typing import List, Optional, Dict, Any\n\nclass Book:\n    def __init__(self, title: str, author: str, isbn: str, year: Optional[int] = None):\n        if not title or not title.strip():\n            raise ValueError(\"书名不能为空字符串\")\n        title = title.strip()\n        if len(title) > 200:\n            raise ValueError(\"书名长度不能超过200字符\")\n        if not isbn or not isbn.strip():\n            raise ValueError(\"ISBN不能为空字符串\")\n        isbn_clean = isbn.strip().replace('-', '')\n        if not isbn_clean.isdigit() or len(isbn_clean) not in (10, 13):\n            raise ValueError(\"ISBN格式不合法：需为10或13位数字，可含短横线\")\n        self.title = title\n        self.author = author.strip() if author else \"\"\n        self.isbn = isbn.strip()\n        self.year = year\n\n    def __repr__(self):\n        return f\"Book(title='{self.title}', author='{self.author}', isbn='{self.isbn}', year={self.year})\"\n\n    def __eq__(self, other):\n        if not isinstance(other, Book):\n            return False\n        return self.isbn == other.isbn\n\n\nclass Library:\n    def __init__(self):\n        self._books: List[Book] = []\n        self._isbn_set: set = set()\n\n    def add_book(self, title: str, author: str, isbn: str, year: Optional[int] = None) -> bool:\n        try:\n            book = Book(title, author, isbn, year)\n        except ValueError as e:\n            return False\n        if book.isbn in self._isbn_set:\n            return False\n        self._books.append(book)\n        self._isbn_set.add(book.isbn)\n        return True\n\n    def remove_book(self, identifier: str) -> bool:\n        for i, book in enumerate(self._books):\n            if book.isbn == identifier:\n                self._books.pop(i)\n                self._isbn_set.discard(identifier)\n                return True\n        return False\n\n    def search_by_title(self, keyword: str) -> List[Book]:\n        if not keyword or not keyword.strip():\n            return []\n        kw = keyword.strip().lower()\n        return [book for book in self._books if kw in book.title.lower()]\n\n    def list_all_books(self) -> List[Book]:\n        return self._books.copy()\n\n    def get_book_by_isbn(self, isbn: str) -> Optional[Book]:\n        for book in self._books:\n            if book.isbn == isbn:\n                return book\n        return None\n\n\n# CLI interface\nif __name__ == \"__main__\":\n    library = Library()\n\n    # Example usage (not interactive, for demo & testability)\n    # Add some books\n    library.add_book(\"Effective Java\", \"Joshua Bloch\", \"978-0-321-35668-0\", 2008)\n    library.add_book(\"Clean Code\", \"Robert C. Martin\", \"0-13-235088-2\", 2008)\n    library.add_book(\"Design Patterns\", \"Erich Gamma\", \"0-201-63361-2\", 1994)\n\n    # Query\n    java_books = library.search_by_title(\"Java\")\n    print(f\"Found {len(java_books)} book(s) with 'Java': {[b.title for b in java_books]}\")\n\n    # List all\n    all_books = library.list_all_books()\n    print(f\"Total books: {len(all_books)}\")\n\n    # Remove one\n    removed = library.remove_book(\"0-13-235088-2\")\n    print(f\"Removed 'Clean Code': {removed}\")\n\n    # Verify removal\n    remaining = library.search_by_title(\"Clean Code\")\n    print(f\"'Clean Code' still in library: {len(remaining) > 0}\")",
+      "test_main.py": "import pytest\nfrom main import Library, Book\n\ndef test_add_book_success():\n    lib = Library()\n    assert lib.add_book(\"Python Crash Course\", \"Eric Matthes\", \"978-1-59327-603-4\", 2019)\n    assert len(lib.list_all_books()) == 1\n\ndef test_add_empty_title_fails():\n    lib = Library()\n    assert not lib.add_book(\"\", \"A\", \"0-000-00000-0\")\n    assert len(lib.list_all_books()) == 0\n\ndef test_add_whitespace_title_fails():\n    lib = Library()\n    assert not lib.add_book(\"   \", \"A\", \"0-000-00000-0\")\n    assert len(lib.list_all_books()) == 0\n\ndef test_add_duplicate_isbn_fails():\n    lib = Library()\n    assert lib.add_book(\"Book1\", \"A\", \"123-4-567-89012-3\")\n    assert not lib.add_book(\"Book2\", \"B\", \"123-4-567-89012-3\")\n    assert len(lib.list_all_books()) == 1\n\ndef test_add_invalid_isbn_fails():\n    lib = Library()\n    assert not lib.add_book(\"Book\", \"A\", \"abc\")\n    assert not lib.add_book(\"Book\", \"A\", \"12345\")\n    assert not lib.add_book(\"Book\", \"A\", \"123-4-567-89012-34\")\n    assert len(lib.list_all_books()) == 0\n\ndef test_remove_existing_book():\n    lib = Library()\n    lib.add_book(\"Test\", \"X\", \"0-000-00000-0\")\n    assert lib.remove_book(\"0-000-00000-0\")\n    assert len(lib.list_all_books()) == 0\n\ndef test_remove_nonexistent_book():\n    lib = Library()\n    assert not lib.remove_book(\"999-9-999-99999-9\")\n\ndef test_search_by_title_case_insensitive():\n    lib = Library()\n    lib.add_book(\"Effective Java\", \"Joshua Bloch\", \"978-0-321-35668-0\")\n    results = lib.search_by_title(\"java\")\n    assert len(results) == 1\n    assert results[0].title == \"Effective Java\"\n\ndef test_search_by_title_substring():\n    lib = Library()\n    lib.add_book(\"Effective Java\", \"Joshua Bloch\", \"978-0-321-35668-0\")\n    lib.add_book(\"Java Concurrency in Practice\", \"Brian Goetz\", \"0-321-34960-1\")\n    results = lib.search_by_title(\"Java\")\n    assert len(results) == 2\n\ndef test_search_empty_keyword():\n    lib = Library()\n    lib.add_book(\"Test\", \"X\", \"0-000-00000-0\")\n    assert len(lib.search_by_title(\"\")) == 0\n    assert len(lib.search_by_title(\"   \")) == 0\n\ndef test_list_all_books_returns_copy():\n    lib = Library()\n    lib.add_book(\"A\", \"X\", \"0-000-00000-0\")\n    books = lib.list_all_books()\n    assert len(books) == 1\n    # Mutating returned list shouldn't affect internal state\n    books.clear()\n    assert len(lib.list_all_books()) == 1\n\ndef test_add_book_long_title_fails():\n    lib = Library()\n    long_title = \"x\" * 201\n    assert not lib.add_book(long_title, \"A\", \"0-000-00000-0\")\n\ndef test_add_book_special_chars():\n    lib = Library()\n    assert lib.add_book(\"C++ Primer\", \"Stanley Lippman\", \"0-321-71411-3\")\n    assert lib.add_book(\"Le Petit Prince\", \"Antoine de Saint-Exupéry\", \"2-07-053225-1\")\n    assert len(lib.list_all_books()) == 2\n\ndef test_get_book_by_isbn():\n    lib = Library()\n    lib.add_book(\"Test\", \"X\", \"0-000-00000-0\")\n    book = lib.get_book_by_isbn(\"0-000-00000-0\")\n    assert book is not None\n    assert book.title == \"Test\"\n\ndef test_remove_then_cannot_find_by_isbn_or_title():\n    lib = Library()\n    lib.add_book(\"To Kill a Mockingbird\", \"Harper Lee\", \"0-06-112008-1\")\n    assert lib.remove_book(\"0-06-112008-1\")\n    assert lib.get_book_by_isbn(\"0-06-112008-1\") is None\n    assert len(lib.search_by_title(\"Mockingbird\")) == 0\n\ndef test_fuzzy_query_java_matches_effective_java():\n    lib = Library()\n    lib.add_book(\"Effective Java\", \"Joshua Bloch\", \"978-0-321-35668-0\")\n    results = lib.search_by_title(\"Java\")\n    assert len(results) == 1\n    assert results[0].title == \"Effective Java\"\n\ndef test_list_all_books_order():\n    lib = Library()\n    lib.add_book(\"Zebra\", \"A\", \"0-000-00000-1\")\n    lib.add_book(\"Apple\", \"B\", \"0-000-00000-2\")\n    books = lib.list_all_books()\n    assert len(books) == 2\n    assert books[0].title == \"Zebra\"\n    assert books[1].title == \"Apple\"\n    # Confirms insertion order preserved\n\n# Given test cases from user requirement (must be satisfied verbatim)\nfrom main import *\n\ndef test_given_test_cases():\n    library = Library()\n    # Add book\n    assert library.add_book(\"Effective Java\", \"Joshua Bloch\", \"978-0-321-35668-0\", 2008)\n    # Add book then can find by ISBN\n    assert library.get_book_by_isbn(\"978-0-321-35668-0\") is not None\n    # Remove book then cannot find by ISBN or title\n    assert library.remove_book(\"978-0-321-35668-0\")\n    assert library.get_book_by_isbn(\"978-0-321-35668-0\") is None\n    assert len(library.search_by_title(\"Effective Java\")) == 0\n    # Fuzzy query 'Java' matches 'Effective Java'\n    library.add_book(\"Effective Java\", \"Joshua Bloch\", \"978-0-321-35668-0\", 2008)\n    assert len(library.search_by_title(\"Java\")) == 1\n    # list_all_books returns array\n    all_books = library.list_all_books()\n    assert isinstance(all_books, list)\n    # Query result count matches actual\n    assert len(library.search_by_title(\"Java\")) == 1"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 18,
+      "passed_tests": 18,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..................                                                       [100%]\n18 passed in 0.07s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nintp32p",
+      "total_lines": 226,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 12,
+          "passed_tests": 8,
+          "failed_tests": 4,
+          "test_pass_rate": 0.6667,
+          "stdout": "...FF..FF...                                                             [100%]\n================================== FAILURES ===================================\n____________ test_list_all_books_returns_array_in_insertion_order _____________\n\n    def test_list_all_books_returns_array_in_insertion_order():\n        lib = Library()\n        lib.add_book(\"A\", \"a\", \"001\")\n        lib.add_book(\"B\", \"b\", \"002\")\n        lib.add_book(\"C\", \"c\", \"003\")\n        books = lib.list_all_books()\n>       assert len(books) == 3\nE       assert 0 == 3\nE        +  where 0 = len([])\n\ntest_main.py:34: AssertionError\n_____________________ test_concurrent_add_same_isbn_fails _____________________\n\n    def test_concurrent_add_same_isbn_fails():\n        lib = Library()\n>       assert lib.add_book(\"First\", \"A\", \"12345\")\nE       AssertionError: assert False\nE        +  where False = add_book('First', 'A', '12345')\nE        +    where add_book = <main.Library object at 0x0000027D958A96E0>.add_book\n\ntest_main.py:41: AssertionError\n______________________ test_search_result_count_matches _______________________\n\n    def test_search_result_count_matches():\n        lib = Library()\n        lib.add_book(\"The C Programming Language\", \"K&R\", \"0131103628\")\n        lib.add_book(\"C++ Primer\", \"Lippman\", \"0321714113\")\n        lib.add_book(\"JavaScript: The Good Parts\", \"Crockford\", \"0596517742\")\n        results = lib.search_by_title(\"C\")\n>       assert len(results) == 2  # matches first two, not JavaScript\n        ^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: assert 3 == 2\nE        +  where 3 = len([{'author': 'K&R', 'isbn': '0131103628', 'title': 'The C Programming Language', 'year': None}, {'author': 'Lippman', '...er', 'year': None}, {'author': 'Crockford', 'isbn': '0596517742', 'title': 'JavaScript: The Good Parts', 'year': None}])\n\ntest_main.py:61: AssertionError\n____________________ test_edge_case_special_chars_in_title ____________________\n\n    def test_edge_case_special_chars_in_title():\n        lib = Library()\n        title = \"Don't Panic: A Guide to Python's \\u2665\"\n        lib.add_book(title, \"Author\", \"999\")\n        results = lib.search_by_title(\"don't\")\n>       assert len(results) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntest_main.py:68: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_all_books_returns_array_in_insertion_order - a...\nFAILED test_main.py::test_concurrent_add_same_isbn_fails - AssertionError: as...\nFAILED test_main.py::test_search_result_count_matches - AssertionError: asser...\nFAILED test_main.py::test_edge_case_special_chars_in_title - assert 0 == 1\n4 failed, 8 passed in 0.25s\n",
+          "stderr": "",
+          "error_log": "...FF..FF...                                                             [100%]\n================================== FAILURES ===================================\n____________ test_list_all_books_returns_array_in_insertion_order _____________\n\n    def test_list_all_books_returns_array_in_insertion_order():\n        lib = Library()\n        lib.add_book(\"A\", \"a\", \"001\")\n        lib.add_book(\"B\", \"b\", \"002\")\n        lib.add_book(\"C\", \"c\", \"003\")\n        books = lib.list_all_books()\n>       assert len(books) == 3\nE       assert 0 == 3\nE        +  where 0 = len([])\n\ntest_main.py:34: AssertionError\n_____________________ test_concurrent_add_same_isbn_fails _____________________\n\n    def test_concurrent_add_same_isbn_fails():\n        lib = Library()\n>       assert lib.add_book(\"First\", \"A\", \"12345\")\nE       AssertionError: assert False\nE        +  where False = add_book('First', 'A', '12345')\nE        +    where add_book = <main.Library object at 0x0000027D958A96E0>.add_book\n\ntest_main.py:41: AssertionError\n______________________ test_search_result_count_matches _______________________\n\n    def test_search_result_count_matches():\n        lib = Library()\n        lib.add_book(\"The C Programming Language\", \"K&R\", \"0131103628\")\n        lib.add_book(\"C++ Primer\", \"Lippman\", \"0321714113\")\n        lib.add_book(\"JavaScript: The Good Parts\", \"Crockford\", \"0596517742\")\n        results = lib.search_by_title(\"C\")\n>       assert len(results) == 2  # matches first two, not JavaScript\n        ^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: assert 3 == 2\nE        +  where 3 = len([{'author': 'K&R', 'isbn': '0131103628', 'title': 'The C Programming Language', 'year': None}, {'author': 'Lippman', '...er', 'year': None}, {'author': 'Crockford', 'isbn': '0596517742', 'title': 'JavaScript: The Good Parts', 'year': None}])\n\ntest_main.py:61: AssertionError\n____________________ test_edge_case_special_chars_in_title ____________________\n\n    def test_edge_case_special_chars_in_title():\n        lib = Library()\n        title = \"Don't Panic: A Guide to Python's \\u2665\"\n        lib.add_book(title, \"Author\", \"999\")\n        results = lib.search_by_title(\"don't\")\n>       assert len(results) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntest_main.py:68: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_all_books_returns_array_in_insertion_order - a...\nFAILED test_main.py::test_concurrent_add_same_isbn_fails - AssertionError: as...\nFAILED test_main.py::test_search_result_count_matches - AssertionError: asser...\nFAILED test_main.py::test_edge_case_special_chars_in_title - assert 0 == 1\n4 failed, 8 passed in 0.25s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8270p1i3",
+          "total_lines": 229,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "modular_python",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 18,
+          "passed_tests": 18,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..................                                                       [100%]\n18 passed in 0.07s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nintp32p",
+          "total_lines": 226,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 12,
+          "passed_tests": 8,
+          "failed_tests": 4,
+          "test_pass_rate": 0.6667,
+          "stdout": "...FF..FF...                                                             [100%]\n================================== FAILURES ===================================\n____________ test_list_all_books_returns_array_in_insertion_order _____________\n\n    def test_list_all_books_returns_array_in_insertion_order():\n        lib = Library()\n        lib.add_book(\"A\", \"a\", \"001\")\n        lib.add_book(\"B\", \"b\", \"002\")\n        lib.add_book(\"C\", \"c\", \"003\")\n        books = lib.list_all_books()\n>       assert len(books) == 3\nE       assert 0 == 3\nE        +  where 0 = len([])\n\ntest_main.py:34: AssertionError\n_____________________ test_concurrent_add_same_isbn_fails _____________________\n\n    def test_concurrent_add_same_isbn_fails():\n        lib = Library()\n>       assert lib.add_book(\"First\", \"A\", \"12345\")\nE       AssertionError: assert False\nE        +  where False = add_book('First', 'A', '12345')\nE        +    where add_book = <main.Library object at 0x0000027D958A96E0>.add_book\n\ntest_main.py:41: AssertionError\n______________________ test_search_result_count_matches _______________________\n\n    def test_search_result_count_matches():\n        lib = Library()\n        lib.add_book(\"The C Programming Language\", \"K&R\", \"0131103628\")\n        lib.add_book(\"C++ Primer\", \"Lippman\", \"0321714113\")\n        lib.add_book(\"JavaScript: The Good Parts\", \"Crockford\", \"0596517742\")\n        results = lib.search_by_title(\"C\")\n>       assert len(results) == 2  # matches first two, not JavaScript\n        ^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: assert 3 == 2\nE        +  where 3 = len([{'author': 'K&R', 'isbn': '0131103628', 'title': 'The C Programming Language', 'year': None}, {'author': 'Lippman', '...er', 'year': None}, {'author': 'Crockford', 'isbn': '0596517742', 'title': 'JavaScript: The Good Parts', 'year': None}])\n\ntest_main.py:61: AssertionError\n____________________ test_edge_case_special_chars_in_title ____________________\n\n    def test_edge_case_special_chars_in_title():\n        lib = Library()\n        title = \"Don't Panic: A Guide to Python's \\u2665\"\n        lib.add_book(title, \"Author\", \"999\")\n        results = lib.search_by_title(\"don't\")\n>       assert len(results) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntest_main.py:68: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_all_books_returns_array_in_insertion_order - a...\nFAILED test_main.py::test_concurrent_add_same_isbn_fails - AssertionError: as...\nFAILED test_main.py::test_search_result_count_matches - AssertionError: asser...\nFAILED test_main.py::test_edge_case_special_chars_in_title - assert 0 == 1\n4 failed, 8 passed in 0.25s\n",
+          "stderr": "",
+          "error_log": "...FF..FF...                                                             [100%]\n================================== FAILURES ===================================\n____________ test_list_all_books_returns_array_in_insertion_order _____________\n\n    def test_list_all_books_returns_array_in_insertion_order():\n        lib = Library()\n        lib.add_book(\"A\", \"a\", \"001\")\n        lib.add_book(\"B\", \"b\", \"002\")\n        lib.add_book(\"C\", \"c\", \"003\")\n        books = lib.list_all_books()\n>       assert len(books) == 3\nE       assert 0 == 3\nE        +  where 0 = len([])\n\ntest_main.py:34: AssertionError\n_____________________ test_concurrent_add_same_isbn_fails _____________________\n\n    def test_concurrent_add_same_isbn_fails():\n        lib = Library()\n>       assert lib.add_book(\"First\", \"A\", \"12345\")\nE       AssertionError: assert False\nE        +  where False = add_book('First', 'A', '12345')\nE        +    where add_book = <main.Library object at 0x0000027D958A96E0>.add_book\n\ntest_main.py:41: AssertionError\n______________________ test_search_result_count_matches _______________________\n\n    def test_search_result_count_matches():\n        lib = Library()\n        lib.add_book(\"The C Programming Language\", \"K&R\", \"0131103628\")\n        lib.add_book(\"C++ Primer\", \"Lippman\", \"0321714113\")\n        lib.add_book(\"JavaScript: The Good Parts\", \"Crockford\", \"0596517742\")\n        results = lib.search_by_title(\"C\")\n>       assert len(results) == 2  # matches first two, not JavaScript\n        ^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: assert 3 == 2\nE        +  where 3 = len([{'author': 'K&R', 'isbn': '0131103628', 'title': 'The C Programming Language', 'year': None}, {'author': 'Lippman', '...er', 'year': None}, {'author': 'Crockford', 'isbn': '0596517742', 'title': 'JavaScript: The Good Parts', 'year': None}])\n\ntest_main.py:61: AssertionError\n____________________ test_edge_case_special_chars_in_title ____________________\n\n    def test_edge_case_special_chars_in_title():\n        lib = Library()\n        title = \"Don't Panic: A Guide to Python's \\u2665\"\n        lib.add_book(title, \"Author\", \"999\")\n        results = lib.search_by_title(\"don't\")\n>       assert len(results) == 1\nE       assert 0 == 1\nE        +  where 0 = len([])\n\ntest_main.py:68: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_all_books_returns_array_in_insertion_order - a...\nFAILED test_main.py::test_concurrent_add_same_isbn_fails - AssertionError: as...\nFAILED test_main.py::test_search_result_count_matches - AssertionError: asser...\nFAILED test_main.py::test_edge_case_special_chars_in_title - assert 0 == 1\n4 failed, 8 passed in 0.25s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8270p1i3",
+          "total_lines": 229,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "modular_python",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 18,
+          "passed_tests": 18,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..................                                                       [100%]\n18 passed in 0.07s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nintp32p",
+          "total_lines": 226,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

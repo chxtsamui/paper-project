@@ -1,0 +1,130 @@
+{
+  "sample_id": "shopping_list_manager",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 17.2623,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 7,
+    "passed_tests": 7,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_e_57gyzk",
+    "total_lines": 72,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 7,
+        "passed_tests": 7,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_e_57gyzk",
+        "total_lines": 72,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现购物清单管理器，支持添加条目、删除条目、标记已购买、列出未购买条目。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现购物清单管理器，支持添加条目、删除条目、标记已购买、列出未购买条目。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class ShoppingList:\n    def __init__(self):\n        self.items = []\n\n    def add_item(self, name):\n        if name and name.strip():\n            self.items.append({\"name\": name.strip(), \"purchased\": False})\n\n    def remove_item(self, name):\n        self.items = [item for item in self.items if item[\"name\"] != name.strip()]\n\n    def mark_purchased(self, name):\n        for item in self.items:\n            if item[\"name\"] == name.strip():\n                item[\"purchased\"] = True\n                break\n\n    def list_unpurchased(self):\n        return [item[\"name\"] for item in self.items if not item[\"purchased\"]]\n\n\n# CLI interface\nif __name__ == \"__main__\":\n    shopping_list = ShoppingList()\n    # Example usage (no input() per requirements)\n    # This ensures the module is importable and testable without side effects\n    pass",
+      "test_main.py": "import pytest\nfrom main import ShoppingList\n\ndef test_add_item():\n    sl = ShoppingList()\n    sl.add_item(\"apple\")\n    assert sl.list_unpurchased() == [\"apple\"]\n\ndef test_remove_item():\n    sl = ShoppingList()\n    sl.add_item(\"banana\")\n    sl.add_item(\"orange\")\n    sl.remove_item(\"banana\")\n    assert sl.list_unpurchased() == [\"orange\"]\n\ndef test_mark_purchased():\n    sl = ShoppingList()\n    sl.add_item(\"milk\")\n    sl.add_item(\"bread\")\n    sl.mark_purchased(\"milk\")\n    assert sl.list_unpurchased() == [\"bread\"]\n\ndef test_list_unpurchased_empty_after_all_purchased():\n    sl = ShoppingList()\n    sl.add_item(\"eggs\")\n    sl.mark_purchased(\"eggs\")\n    assert sl.list_unpurchased() == []\n\ndef test_add_empty_item_ignored():\n    sl = ShoppingList()\n    sl.add_item(\"\")\n    sl.add_item(\"  \")\n    assert sl.list_unpurchased() == []\n\ndef test_remove_nonexistent_item():\n    sl = ShoppingList()\n    sl.add_item(\"cheese\")\n    sl.remove_item(\"butter\")\n    assert sl.list_unpurchased() == [\"cheese\"]\n\ndef test_mark_nonexistent_item():\n    sl = ShoppingList()\n    sl.add_item(\"coffee\")\n    sl.mark_purchased(\"tea\")\n    assert sl.list_unpurchased() == [\"coffee\"]"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 7,
+      "passed_tests": 7,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_e_57gyzk",
+      "total_lines": 72,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 7,
+          "passed_tests": 7,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_e_57gyzk",
+          "total_lines": 72,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "sample_id": "employee_manager",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 72.0319,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 9,
+    "passed_tests": 9,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nj9mz1iu",
+    "total_lines": 185,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 9,
+        "passed_tests": 9,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nj9mz1iu",
+        "total_lines": 185,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现员工信息管理器，支持添加员工、删除员工、根据员工编号查询员工、列出所有员工。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现员工信息管理器，支持添加员工、删除员工、根据员工编号查询员工、列出所有员工。",
+    "requirement_analysis": {
+      "summary": "员工信息管理器需提供增删查列四项核心功能，支持基于员工编号的唯一标识与基本数据操作。",
+      "functional_requirements": [
+        "支持添加新员工，员工信息包括姓名、编号、部门、职位等基础字段",
+        "支持根据员工编号删除指定员工",
+        "支持根据员工编号精确查询单个员工的完整信息",
+        "支持列出当前系统中所有员工的完整信息"
+      ],
+      "inputs": [
+        "添加员工：员工编号（字符串或整数）、姓名（字符串）、部门（字符串）、职位（字符串）等必要字段",
+        "删除员工：员工编号（字符串或整数）",
+        "查询员工：员工编号（字符串或整数）",
+        "列出所有员工：无参数"
+      ],
+      "outputs": [
+        "添加员工：成功/失败状态及对应消息；若成功，返回添加后的员工信息",
+        "删除员工：成功/失败状态及对应消息；若成功，返回被删除员工信息或确认ID",
+        "查询员工：匹配员工的完整信息（若存在），否则返回空或错误提示",
+        "列出所有员工：员工信息列表（可能为空），按添加顺序或编号排序"
+      ],
+      "constraints": [
+        "员工编号必须唯一，重复编号添加应失败",
+        "员工编号不能为空或仅空白字符",
+        "姓名不能为空或仅空白字符",
+        "内部数据存储需保证线程安全（如多线程调用场景）",
+        "所有操作需具备幂等性或明确失败语义（如重复删除同一编号应返回一致结果）"
+      ],
+      "edge_cases": [
+        "添加员工时编号已存在",
+        "删除或查询时提供不存在的员工编号",
+        "员工编号为null、空字符串、空白字符串或非预期类型（如特殊符号、超长字符串）",
+        "系统中无任何员工时执行查询或删除操作",
+        "并发添加/删除同一员工编号"
+      ],
+      "testable_points": [
+        "验证添加重复编号员工返回失败且原数据不变",
+        "验证根据有效编号查询返回正确员工信息",
+        "验证根据无效编号查询返回空或明确错误",
+        "验证删除不存在编号返回失败提示且数据不变",
+        "验证列出所有员工返回准确数量及内容（含空列表）",
+        "验证添加后立即查询能获取到该员工",
+        "验证删除后再次查询该编号返回不存在"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "description": "单文件命令行程序，使用内存字典存储员工数据，内置简单输入验证和唯一编号约束，支持add/delete/get/list子命令。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "添加员工",
+        "删除员工",
+        "根据员工编号查询员工",
+        "列出所有员工"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import sys\nimport json\nfrom typing import Dict, Optional, Any\n\n\nclass Employee:\n    def __init__(self, emp_id: str, name: str, department: str, position: str):\n        self.emp_id = str(emp_id).strip()\n        self.name = name.strip()\n        self.department = department.strip()\n        self.position = position.strip()\n\n    def to_dict(self) -> Dict[str, str]:\n        return {\n            \"emp_id\": self.emp_id,\n            \"name\": self.name,\n            \"department\": self.department,\n            \"position\": self.position\n        }\n\n\nclass EmployeeManager:\n    def __init__(self):\n        self._employees: Dict[str, Employee] = {}\n\n    def add_employee(self, emp_id: Any, name: str, department: str, position: str) -> Dict[str, Any]:\n        emp_id_str = str(emp_id).strip()\n        if not emp_id_str:\n            return {\"success\": False, \"message\": \"Employee ID cannot be empty or whitespace\", \"data\": None}\n        if not name.strip():\n            return {\"success\": False, \"message\": \"Name cannot be empty or whitespace\", \"data\": None}\n        if emp_id_str in self._employees:\n            return {\"success\": False, \"message\": \"Employee ID already exists\", \"data\": None}\n        employee = Employee(emp_id_str, name, department, position)\n        self._employees[emp_id_str] = employee\n        return {\"success\": True, \"message\": \"Employee added successfully\", \"data\": employee.to_dict()}\n\n    def delete_employee(self, emp_id: Any) -> Dict[str, Any]:\n        emp_id_str = str(emp_id).strip()\n        if not emp_id_str:\n            return {\"success\": False, \"message\": \"Employee ID cannot be empty or whitespace\", \"data\": None}\n        if emp_id_str not in self._employees:\n            return {\"success\": False, \"message\": \"Employee not found\", \"data\": None}\n        employee = self._employees.pop(emp_id_str)\n        return {\"success\": True, \"message\": \"Employee deleted successfully\", \"data\": employee.to_dict()}\n\n    def get_employee(self, emp_id: Any) -> Dict[str, Any]:\n        emp_id_str = str(emp_id).strip()\n        if not emp_id_str:\n            return {\"success\": False, \"message\": \"Employee ID cannot be empty or whitespace\", \"data\": None}\n        if emp_id_str not in self._employees:\n            return {\"success\": False, \"message\": \"Employee not found\", \"data\": None}\n        return {\"success\": True, \"message\": \"Employee found\", \"data\": self._employees[emp_id_str].to_dict()}\n\n    def list_employees(self) -> Dict[str, Any]:\n        employees_list = [emp.to_dict() for emp in self._employees.values()]\n        return {\"success\": True, \"message\": \"List retrieved successfully\", \"data\": employees_list}\n\n\ndef main():\n    manager = EmployeeManager()\n    if len(sys.argv) < 2:\n        print(\"Usage: python main.py <command> [args...]\")\n        print(\"Commands: add <id> <name> <dept> <pos>, delete <id>, get <id>, list\")\n        return\n\n    cmd = sys.argv[1]\n\n    try:\n        if cmd == \"add\":\n            if len(sys.argv) != 6:\n                print(\"add requires exactly 4 arguments: id name department position\")\n                return\n            result = manager.add_employee(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5])\n        elif cmd == \"delete\":\n            if len(sys.argv) != 3:\n                print(\"delete requires exactly 1 argument: id\")\n                return\n            result = manager.delete_employee(sys.argv[2])\n        elif cmd == \"get\":\n            if len(sys.argv) != 3:\n                print(\"get requires exactly 1 argument: id\")\n                return\n            result = manager.get_employee(sys.argv[2])\n        elif cmd == \"list\":\n            result = manager.list_employees()\n        else:\n            print(f\"Unknown command: {cmd}\")\n            return\n\n        print(json.dumps(result, indent=2))\n\n    except Exception as e:\n        print(json.dumps({\"success\": False, \"message\": f\"Unexpected error: {str(e)}\", \"data\": None}, indent=2))\n\n\nif __name__ == \"__main__\":\n    main()",
+      "test_main.py": "import pytest\nfrom main import EmployeeManager\n\n\ndef test_add_duplicate_employee_returns_failure_and_preserves_data():\n    manager = EmployeeManager()\n    manager.add_employee(\"001\", \"Alice\", \"HR\", \"Manager\")\n    result1 = manager.add_employee(\"001\", \"Bob\", \"IT\", \"Engineer\")\n    assert result1[\"success\"] is False\n    assert result1[\"message\"] == \"Employee ID already exists\"\n    result2 = manager.get_employee(\"001\")\n    assert result2[\"success\"] is True\n    assert result2[\"data\"][\"name\"] == \"Alice\"\n\n\ndef test_query_valid_employee_returns_correct_info():\n    manager = EmployeeManager()\n    manager.add_employee(\"002\", \"Charlie\", \"Finance\", \"Analyst\")\n    result = manager.get_employee(\"002\")\n    assert result[\"success\"] is True\n    assert result[\"data\"][\"name\"] == \"Charlie\"\n    assert result[\"data\"][\"department\"] == \"Finance\"\n\n\ndef test_query_invalid_employee_returns_not_found():\n    manager = EmployeeManager()\n    result = manager.get_employee(\"999\")\n    assert result[\"success\"] is False\n    assert result[\"message\"] == \"Employee not found\"\n\n\ndef test_delete_nonexistent_employee_returns_failure_and_preserves_data():\n    manager = EmployeeManager()\n    manager.add_employee(\"003\", \"Diana\", \"Marketing\", \"Specialist\")\n    result1 = manager.delete_employee(\"999\")\n    assert result1[\"success\"] is False\n    assert result1[\"message\"] == \"Employee not found\"\n    result2 = manager.get_employee(\"003\")\n    assert result2[\"success\"] is True\n    assert result2[\"data\"][\"name\"] == \"Diana\"\n\n\ndef test_list_employees_returns_accurate_count_and_content():\n    manager = EmployeeManager()\n    assert manager.list_employees()[\"data\"] == []\n    manager.add_employee(\"004\", \"Eve\", \"Sales\", \"Rep\")\n    manager.add_employee(\"005\", \"Frank\", \"IT\", \"DevOps\")\n    result = manager.list_employees()\n    assert result[\"success\"] is True\n    assert len(result[\"data\"]) == 2\n    ids = {e[\"emp_id\"] for e in result[\"data\"]}\n    assert ids == {\"004\", \"005\"}\n\n\ndef test_add_then_immediately_query_returns_added_employee():\n    manager = EmployeeManager()\n    manager.add_employee(\"006\", \"Grace\", \"Legal\", \"Counsel\")\n    result = manager.get_employee(\"006\")\n    assert result[\"success\"] is True\n    assert result[\"data\"][\"name\"] == \"Grace\"\n    assert result[\"data\"][\"department\"] == \"Legal\"\n\n\ndef test_delete_then_query_returns_not_found():\n    manager = EmployeeManager()\n    manager.add_employee(\"007\", \"Heidi\", \"PR\", \"Manager\")\n    manager.delete_employee(\"007\")\n    result = manager.get_employee(\"007\")\n    assert result[\"success\"] is False\n    assert result[\"message\"] == \"Employee not found\"\n\n\ndef test_add_employee_with_whitespace_id_or_name_handles_gracefully():\n    manager = EmployeeManager()\n    result1 = manager.add_employee(\"  \", \"Alice\", \"HR\", \"Manager\")\n    assert result1[\"success\"] is False\n    assert \"empty or whitespace\" in result1[\"message\"]\n    result2 = manager.add_employee(\"008\", \"  \", \"HR\", \"Manager\")\n    assert result2[\"success\"] is False\n    assert \"empty or whitespace\" in result2[\"message\"]\n\n\ndef test_empty_manager_list_returns_empty_list():\n    manager = EmployeeManager()\n    result = manager.list_employees()\n    assert result[\"success\"] is True\n    assert result[\"data\"] == []"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 9,
+      "passed_tests": 9,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nj9mz1iu",
+      "total_lines": 185,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 9,
+          "passed_tests": 9,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nj9mz1iu",
+          "total_lines": 185,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 9,
+          "passed_tests": 9,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nj9mz1iu",
+          "total_lines": 185,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "sample_id": "mbpp_180",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "AssertionError",
+  "runtime_seconds": 53.663,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\n               ^^^^^^^^^^^^^^^^^\nE       NameError: name 'distance_lat_long' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'distance_lat_long' i...\n1 failed in 0.22s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\n               ^^^^^^^^^^^^^^^^^\nE       NameError: name 'distance_lat_long' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'distance_lat_long' i...\n1 failed in 0.22s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9akbp88x",
+    "total_lines": 24,
+    "repo_mode": false,
+    "final_score": 0.219
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "initial_score": 0.705,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\n               ^^^^^^^^^^^^^^^^^\nE       NameError: name 'distance_lat_long' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'distance_lat_long' i...\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\n               ^^^^^^^^^^^^^^^^^\nE       NameError: name 'distance_lat_long' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'distance_lat_long' i...\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9akbp88x",
+        "total_lines": 24,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "NameError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.1
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\nE       assert 300.66899107897393 == 12179.372041317429\nE        +  where 300.66899107897393 = distance_lat_long(23.5, 67.5, 25.5, 69.5)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert 300.66899107897393 == 12179.37...\n1 failed in 0.21s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\nE       assert 300.66899107897393 == 12179.372041317429\nE        +  where 300.66899107897393 = distance_lat_long(23.5, 67.5, 25.5, 69.5)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert 300.66899107897393 == 12179.37...\n1 failed in 0.21s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l_riy61v",
+        "total_lines": 22,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to calculate distance between two points using latitude and longitude.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\nassert distance_lat_long(10.5,20.5,30.5,40.5)==6069.397933300514\nassert distance_lat_long(10,20,30,40)==6783.751974994595\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to calculate distance between two points using latitude and longitude.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\nassert distance_lat_long(10.5,20.5,30.5,40.5)==6069.397933300514\nassert distance_lat_long(10,20,30,40)==6783.751974994595\n",
+    "requirement_analysis": {
+      "summary": "实现一个计算两个经纬度坐标点之间距离的函数。",
+      "functional_requirements": [
+        "计算两点之间的距离，基于给定的纬度和经度"
+      ],
+      "inputs": [
+        "第一个点的纬度",
+        "第一个点的经度",
+        "第二个点的纬度",
+        "第二个点的经度"
+      ],
+      "outputs": [
+        "两点之间的距离（单位：公里）"
+      ],
+      "constraints": [
+        "函数名必须为 distance_lat_long",
+        "参数顺序应为 (lat1, long1, lat2, long2)",
+        "代码不能包含 input() 函数调用",
+        "程序不应是交互式的",
+        "代码需要能够通过 pytest 进行测试"
+      ],
+      "edge_cases": [
+        "当输入相同的经纬度时，返回的距离应为0",
+        "处理极地附近的坐标（接近90或-90纬度）",
+        "处理跨越国际日期变更线的情况"
+      ],
+      "testable_points": [
+        "使用提供的测试用例验证函数输出",
+        "检查是否正确处理了相同位置的情况",
+        "确保对于极端值（如最大/最小纬度和经度）也能给出合理的结果"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "description": "创建一个简单的类来封装distance_lat_long方法，提供更好的代码组织和可读性。",
+      "architecture": "simple_class_based",
+      "covered_requirements": [
+        "functional_requirements",
+        "constraints"
+      ],
+      "risk": "medium",
+      "testability": "high",
+      "simplicity": "medium",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.175,
+      "initial_score": 0.705
+    },
+    "final_files": {
+      "main.py": "import math\n\nclass DistanceCalculator:\n    @staticmethod\n    def distance_lat_long(lat1, long1, lat2, long2):\n        # Convert latitude and longitude from degrees to radians\n        lat1, long1, lat2, long2 = map(math.radians, [lat1, long1, lat2, long2])\n        # Haversine formula\n        dlat = lat2 - lat1\n        dlong = long2 - long1\n        a = math.sin(dlat/2)**2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlong/2)**2\n        c = 2 * math.asin(math.sqrt(a))\n        r = 6371 # Radius of earth in kilometers. Use 3956 for miles\n        return c * r\n\nif __name__ == \"__main__\":\n    print(DistanceCalculator.distance_lat_long(23.5, 67.5, 25.5, 69.5))",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\n    assert distance_lat_long(10.5,20.5,30.5,40.5)==6069.397933300514\n    assert distance_lat_long(10,20,30,40)==6783.751974994595\n"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\n               ^^^^^^^^^^^^^^^^^\nE       NameError: name 'distance_lat_long' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'distance_lat_long' i...\n1 failed in 0.22s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\n               ^^^^^^^^^^^^^^^^^\nE       NameError: name 'distance_lat_long' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'distance_lat_long' i...\n1 failed in 0.22s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9akbp88x",
+      "total_lines": 24,
+      "repo_mode": false,
+      "final_score": 0.219
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 0.705,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\n               ^^^^^^^^^^^^^^^^^\nE       NameError: name 'distance_lat_long' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'distance_lat_long' i...\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\n               ^^^^^^^^^^^^^^^^^\nE       NameError: name 'distance_lat_long' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'distance_lat_long' i...\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9akbp88x",
+          "total_lines": 24,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "NameError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.1
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\nE       assert 300.66899107897393 == 12179.372041317429\nE        +  where 300.66899107897393 = distance_lat_long(23.5, 67.5, 25.5, 69.5)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert 300.66899107897393 == 12179.37...\n1 failed in 0.21s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert distance_lat_long(23.5,67.5,25.5,69.5)==12179.372041317429\nE       assert 300.66899107897393 == 12179.372041317429\nE        +  where 300.66899107897393 = distance_lat_long(23.5, 67.5, 25.5, 69.5)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert 300.66899107897393 == 12179.37...\n1 failed in 0.21s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l_riy61v",
+          "total_lines": 22,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "实现一个计算两个经纬度坐标点之间距离的函数。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "基于类的简单 Python 程序",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_type": "NameError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.1,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "实现一个计算两个经纬度坐标点之间距离的函数。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

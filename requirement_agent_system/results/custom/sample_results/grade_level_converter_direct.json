@@ -1,0 +1,130 @@
+{
+  "sample_id": "grade_level_converter",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 16.8376,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 3,
+    "passed_tests": 3,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_hqb3shbk",
+    "total_lines": 60,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 3,
+        "passed_tests": 3,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_hqb3shbk",
+        "total_lines": 60,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现成绩等级转换器，将0到100的分数转换为 A、B、C、D、F，非法分数抛出 ValueError。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现成绩等级转换器，将0到100的分数转换为 A、B、C、D、F，非法分数抛出 ValueError。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "def grade_score(score):\n    \"\"\"\n    Convert a numeric score (0-100) to a letter grade.\n    \n    Args:\n        score (int or float): The numeric score.\n    \n    Returns:\n        str: The corresponding letter grade ('A', 'B', 'C', 'D', or 'F').\n    \n    Raises:\n        ValueError: If score is not between 0 and 100 inclusive.\n    \"\"\"\n    if not isinstance(score, (int, float)):\n        raise ValueError(\"Score must be a number\")\n    if score < 0 or score > 100:\n        raise ValueError(\"Score must be between 0 and 100\")\n    if score >= 90:\n        return 'A'\n    elif score >= 80:\n        return 'B'\n    elif score >= 70:\n        return 'C'\n    elif score >= 60:\n        return 'D'\n    else:\n        return 'F'\n\nif __name__ == \"__main__\":\n    # Example usage (no input required)\n    pass",
+      "test_main.py": "import pytest\nfrom main import grade_score\n\ndef test_grade_score_valid_ranges():\n    assert grade_score(95) == 'A'\n    assert grade_score(90) == 'A'\n    assert grade_score(85) == 'B'\n    assert grade_score(80) == 'B'\n    assert grade_score(75) == 'C'\n    assert grade_score(70) == 'C'\n    assert grade_score(65) == 'D'\n    assert grade_score(60) == 'D'\n    assert grade_score(55) == 'F'\n    assert grade_score(0) == 'F'\n    assert grade_score(100) == 'A'\n\ndef test_grade_score_edge_cases():\n    assert grade_score(89.9) == 'B'\n    assert grade_score(70.0) == 'C'\n\ndef test_grade_score_invalid_values():\n    with pytest.raises(ValueError, match=\"Score must be between 0 and 100\"):\n        grade_score(-1)\n    with pytest.raises(ValueError, match=\"Score must be between 0 and 100\"):\n        grade_score(101)\n    with pytest.raises(ValueError, match=\"Score must be a number\"):\n        grade_score(\"invalid\")\n    with pytest.raises(ValueError, match=\"Score must be a number\"):\n        grade_score(None)"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 3,
+      "passed_tests": 3,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_hqb3shbk",
+      "total_lines": 60,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 3,
+          "passed_tests": 3,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_hqb3shbk",
+          "total_lines": 60,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

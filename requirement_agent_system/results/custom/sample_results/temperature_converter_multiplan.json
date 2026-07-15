@@ -1,0 +1,210 @@
+{
+  "sample_id": "temperature_converter",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 53.371,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 13,
+    "passed_tests": 13,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".............                                                            [100%]\n13 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lyk0gc_e",
+    "total_lines": 87,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 13,
+        "passed_tests": 13,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".............                                                            [100%]\n13 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lyk0gc_e",
+        "total_lines": 87,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现温度转换工具，支持摄氏度转华氏度、华氏度转摄氏度，并返回浮点数结果。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现温度转换工具，支持摄氏度转华氏度、华氏度转摄氏度，并返回浮点数结果。",
+    "requirement_analysis": {
+      "summary": "实现一个双向温度转换工具，支持摄氏度与华氏度之间的精确浮点数换算。",
+      "functional_requirements": [
+        "提供摄氏度转华氏度功能：F = C × 9/5 + 32",
+        "提供华氏度转摄氏度功能：C = (F - 32) × 5/9",
+        "支持任意实数输入（包括负数、零、小数）",
+        "返回结果为浮点数，保留至少6位有效数字或默认浮点精度"
+      ],
+      "inputs": [
+        "数值型温度值（float 或 int）",
+        "源温度单位（'C' 或 'c' 表示摄氏度；'F' 或 'f' 表示华氏度）",
+        "目标温度单位（'C'/'c' 或 'F'/'f'），或隐式由函数名/接口约定决定"
+      ],
+      "outputs": [
+        "转换后的浮点数温度值",
+        "无错误时返回数值；异常时应有明确错误指示（但本需求未要求错误处理，故暂不列为输出项）"
+      ],
+      "constraints": [
+        "必须使用标准换算公式，不得近似或查表",
+        "输入单位标识仅接受大小写不敏感的 'C' 和 'F'",
+        "输出必须为 float 类型（Python）或等效浮点类型（其他语言）",
+        "不支持非数值输入（如字符串、null），此属未定义行为"
+      ],
+      "edge_cases": [
+        "输入为极小或极大浮点数（如 float('inf')、float('-inf')）",
+        "输入为 NaN",
+        "输入为 0°C 或 32°F（应互转为精确对应值）",
+        "输入为负数（如 -40°C ↔ -40°F，需验证恒等性）",
+        "输入为科学计数法表示的浮点数（如 1e2）"
+      ],
+      "testable_points": [
+        "0°C → 32.0°F",
+        "100°C → 212.0°F",
+        "32°F → 0.0°C",
+        "212°F → 100.0°C",
+        "-40°C → -40.0°F",
+        "-40°F → -40.0°C",
+        "37.0°C → 98.6°F（验证浮点精度）",
+        "98.6°F → 37.0°C（反向验证）",
+        "输入 0.0 应返回精确浮点结果",
+        "多次往返转换（C→F→C）误差应小于 1e-10"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "description": "单文件命令行工具，提供两个函数 celsius_to_fahrenheit 和 fahrenheit_to_celsius，支持直接调用或通过命令行参数执行转换。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "提供摄氏度转华氏度功能",
+        "提供华氏度转摄氏度功能",
+        "支持任意实数输入",
+        "返回结果为浮点数"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "def celsius_to_fahrenheit(celsius):\n    \"\"\"\n    Convert temperature from Celsius to Fahrenheit.\n    Formula: F = C × 9/5 + 32\n    \"\"\"\n    return celsius * 9.0 / 5.0 + 32.0\n\n\ndef fahrenheit_to_celsius(fahrenheit):\n    \"\"\"\n    Convert temperature from Fahrenheit to Celsius.\n    Formula: C = (F - 32) × 5/9\n    \"\"\"\n    return (fahrenheit - 32.0) * 5.0 / 9.0\n\n\nif __name__ == \"__main__\":\n    # Example CLI usage (not required for tests, but satisfies CLI entry)\n    import sys\n    if len(sys.argv) == 4:\n        try:\n            value = float(sys.argv[1])\n            from_unit = sys.argv[2].upper()\n            to_unit = sys.argv[3].upper()\n            if from_unit == 'C' and to_unit == 'F':\n                result = celsius_to_fahrenheit(value)\n                print(f\"{value}°C = {result}°F\")\n            elif from_unit == 'F' and to_unit == 'C':\n                result = fahrenheit_to_celsius(value)\n                print(f\"{value}°F = {result}°C\")\n            else:\n                print(\"Usage: python main.py <value> <from_unit:C/F> <to_unit:C/F>\")\n        except ValueError:\n            print(\"Error: value must be a number.\")\n    else:\n        print(\"Usage: python main.py <value> <from_unit:C/F> <to_unit:C/F>\")",
+      "test_main.py": "import pytest\nfrom main import celsius_to_fahrenheit, fahrenheit_to_celsius\n\n\ndef test_0C_to_F():\n    assert celsius_to_fahrenheit(0) == 32.0\n\ndef test_100C_to_F():\n    assert celsius_to_fahrenheit(100) == 212.0\n\ndef test_32F_to_C():\n    assert fahrenheit_to_celsius(32) == 0.0\n\ndef test_212F_to_C():\n    assert fahrenheit_to_celsius(212) == 100.0\n\ndef test_minus40C_to_F():\n    assert celsius_to_fahrenheit(-40) == -40.0\n\ndef test_minus40F_to_C():\n    assert fahrenheit_to_celsius(-40) == -40.0\n\ndef test_37C_to_F():\n    assert abs(celsius_to_fahrenheit(37.0) - 98.6) < 1e-10\n\ndef test_98p6F_to_C():\n    assert abs(fahrenheit_to_celsius(98.6) - 37.0) < 1e-10\n\ndef test_zero_float_precision():\n    assert isinstance(celsius_to_fahrenheit(0.0), float)\n    assert isinstance(fahrenheit_to_celsius(0.0), float)\n\ndef test_roundtrip_precision():\n    c = 37.5\n    f = celsius_to_fahrenheit(c)\n    c_back = fahrenheit_to_celsius(f)\n    assert abs(c - c_back) < 1e-10\n\n# Additional edge case coverage\n\ndef test_negative_zero():\n    assert celsius_to_fahrenheit(-0.0) == 32.0\n    assert fahrenheit_to_celsius(-0.0) == -17.77777777777778\n\ndef test_large_numbers():\n    assert celsius_to_fahrenheit(1e6) == 1e6 * 9.0 / 5.0 + 32.0\n    assert fahrenheit_to_celsius(1e6) == (1e6 - 32.0) * 5.0 / 9.0\n\ndef test_small_numbers():\n    assert celsius_to_fahrenheit(1e-6) == 1e-6 * 9.0 / 5.0 + 32.0\n    assert fahrenheit_to_celsius(1e-6) == (1e-6 - 32.0) * 5.0 / 9.0"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 13,
+      "passed_tests": 13,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".............                                                            [100%]\n13 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lyk0gc_e",
+      "total_lines": 87,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 13,
+          "passed_tests": 13,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".............                                                            [100%]\n13 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lyk0gc_e",
+          "total_lines": 87,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 13,
+          "passed_tests": 13,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".............                                                            [100%]\n13 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lyk0gc_e",
+          "total_lines": 87,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "sample_id": "expense_tracker",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 59.1535,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 8,
+    "passed_tests": 8,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "........                                                                 [100%]\n8 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_h6ivyg65",
+    "total_lines": 160,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 8,
+        "passed_tests": 8,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "........                                                                 [100%]\n8 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_h6ivyg65",
+        "total_lines": 160,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额、列出所有交易记录。金额必须为正数。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额、列出所有交易记录。金额必须为正数。",
+    "requirement_analysis": {
+      "summary": "实现一个简单记账系统，支持收入/支出记录、余额查询和交易历史查看，金额需为正数。",
+      "functional_requirements": [
+        "支持添加收入记录",
+        "支持添加支出记录",
+        "支持查询当前账户余额",
+        "支持列出所有交易记录（按时间顺序）"
+      ],
+      "inputs": [
+        "收入金额（正数）",
+        "支出金额（正数）",
+        "交易描述（可选字符串）",
+        "交易时间（默认当前时间，可选）"
+      ],
+      "outputs": [
+        "成功/失败状态提示",
+        "当前余额数值",
+        "交易记录列表（含类型、金额、描述、时间）"
+      ],
+      "constraints": [
+        "所有金额必须为大于0的数字",
+        "收入和支出需明确区分类型",
+        "余额不能为负数（支出不得超出当前余额）",
+        "交易记录需持久化或至少在会话内保持有序"
+      ],
+      "edge_cases": [
+        "输入金额为0或负数",
+        "输入非数字金额",
+        "余额不足时尝试支出",
+        "无任何交易记录时查询余额或列表",
+        "大量交易记录导致性能问题（如未分页）"
+      ],
+      "testable_points": [
+        "验证收入添加后余额正确增加",
+        "验证支出添加后余额正确减少",
+        "验证金额为0时操作失败并返回错误",
+        "验证金额为负数时操作失败并返回错误",
+        "验证余额查询结果与累计收支一致",
+        "验证交易列表按时间升序排列",
+        "验证空记录列表返回空数组或适当提示"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "description": "单文件命令行记账工具，使用内存列表存储交易记录，支持添加收入/支出、查询余额、列出交易；所有输入校验在函数内完成，金额强制正数检查，余额不足时拒绝支出。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持添加收入记录",
+        "支持添加支出记录",
+        "支持查询当前账户余额",
+        "支持列出所有交易记录（按时间顺序）"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import datetime\n\nclass AccountingSystem:\n    def __init__(self):\n        self.transactions = []  # list of dicts: {\"type\": \"income\"|\"expense\", \"amount\": float, \"description\": str, \"time\": datetime.datetime}\n        self._balance = 0.0\n\n    def add_income(self, amount, description=\"\"):\n        if not isinstance(amount, (int, float)) or amount <= 0:\n            return False, \"Amount must be a positive number\"\n        record = {\n            \"type\": \"income\",\n            \"amount\": float(amount),\n            \"description\": str(description),\n            \"time\": datetime.datetime.now()\n        }\n        self.transactions.append(record)\n        self._balance += record[\"amount\"]\n        return True, \"Income added successfully\"\n\n    def add_expense(self, amount, description=\"\"):\n        if not isinstance(amount, (int, float)) or amount <= 0:\n            return False, \"Amount must be a positive number\"\n        if self._balance < amount:\n            return False, \"Insufficient balance\"\n        record = {\n            \"type\": \"expense\",\n            \"amount\": float(amount),\n            \"description\": str(description),\n            \"time\": datetime.datetime.now()\n        }\n        self.transactions.append(record)\n        self._balance -= record[\"amount\"]\n        return True, \"Expense added successfully\"\n\n    def get_balance(self):\n        return self._balance\n\n    def list_transactions(self):\n        # sorted by time ascending (oldest first)\n        return sorted(self.transactions, key=lambda x: x[\"time\"])\n\n# Global instance for CLI usage\n_accounting = AccountingSystem()\n\n\ndef add_income(amount, description=\"\"):\n    return _accounting.add_income(amount, description)\n\ndef add_expense(amount, description=\"\"):\n    return _accounting.add_expense(amount, description)\n\ndef get_balance():\n    return _accounting.get_balance()\n\ndef list_transactions():\n    return _accounting.list_transactions()\n\n\nif __name__ == \"__main__\":\n    # Example CLI usage (not interactive, just demo)\n    print(\"Simple Accounting System Demo:\")\n    success, msg = add_income(100, \"Salary\")\n    print(f\"Add income: {msg}\")\n    success, msg = add_expense(30, \"Lunch\")\n    print(f\"Add expense: {msg}\")\n    print(f\"Current balance: {get_balance()}\")\n    print(f\"Transactions count: {len(list_transactions())}\")",
+      "test_main.py": "import pytest\nfrom main import add_income, add_expense, get_balance, list_transactions\n\ndef test_income_adds_to_balance():\n    # Reset state by creating fresh instance — but since we use global, we reset via re-import trick\n    # Instead, we'll isolate tests by ensuring clean start: clear global state before each test\n    # We cannot easily reset global _accounting in module scope, so instead design tests to be order-independent\n    # Since this is single-file and no persistence, we rely on test isolation via setup/teardown\n    # But pytest doesn't reload modules; so we refactor: avoid global mutation across tests.\n    # However, per requirement: \"code should be directly runnable in temp dir\", and \"no input()\"\n    # So we accept that tests run sequentially and manage state manually.\n    # Clear the global accounting system's transactions and balance before test.\n    from main import _accounting\n    _accounting.transactions.clear()\n    _accounting._balance = 0.0\n\n    success, msg = add_income(50.0, \"Test income\")\n    assert success is True\n    assert get_balance() == 50.0\n\ndef test_expense_reduces_balance():\n    from main import _accounting\n    _accounting.transactions.clear()\n    _accounting._balance = 0.0\n    add_income(100, \"Initial\")\n    success, msg = add_expense(40, \"Test expense\")\n    assert success is True\n    assert get_balance() == 60.0\n\ndef test_amount_zero_fails():\n    from main import _accounting\n    _accounting.transactions.clear()\n    _accounting._balance = 0.0\n    success, msg = add_income(0)\n    assert success is False\n    assert \"positive\" in msg.lower()\n    success, msg = add_expense(0)\n    assert success is False\n    assert \"positive\" in msg.lower()\n\ndef test_amount_negative_fails():\n    from main import _accounting\n    _accounting.transactions.clear()\n    _accounting._balance = 0.0\n    success, msg = add_income(-10)\n    assert success is False\n    assert \"positive\" in msg.lower()\n    success, msg = add_expense(-5)\n    assert success is False\n    assert \"positive\" in msg.lower()\n\ndef test_balance_consistency():\n    from main import _accounting\n    _accounting.transactions.clear()\n    _accounting._balance = 0.0\n    add_income(200, \"A\")\n    add_expense(80, \"B\")\n    add_income(30, \"C\")\n    expected = 200 - 80 + 30\n    assert get_balance() == expected\n\ndef test_transactions_ordered_by_time():\n    from main import _accounting\n    _accounting.transactions.clear()\n    _accounting._balance = 0.0\n    add_income(10)\n    # force small delay to ensure ordering\n    import time\n    time.sleep(0.001)\n    add_expense(5)\n    time.sleep(0.001)\n    add_income(15)\n    records = list_transactions()\n    assert len(records) == 3\n    # Check chronological order: time increases\n    times = [r[\"time\"] for r in records]\n    assert times == sorted(times)\n\ndef test_empty_transactions():\n    from main import _accounting\n    _accounting.transactions.clear()\n    _accounting._balance = 0.0\n    assert get_balance() == 0.0\n    assert list_transactions() == []\n\ndef test_insufficient_balance_rejects_expense():\n    from main import _accounting\n    _accounting.transactions.clear()\n    _accounting._balance = 0.0\n    success, msg = add_expense(10, \"Too much\")\n    assert success is False\n    assert \"insufficient\" in msg.lower()"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 8,
+      "passed_tests": 8,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "........                                                                 [100%]\n8 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_h6ivyg65",
+      "total_lines": 160,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 8,
+          "passed_tests": 8,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "........                                                                 [100%]\n8 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_h6ivyg65",
+          "total_lines": 160,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 8,
+          "passed_tests": 8,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "........                                                                 [100%]\n8 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_h6ivyg65",
+          "total_lines": 160,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "sample_id": "student_grade_manager",
+  "source": "custom",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 59.049,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 10,
+    "passed_tests": 10,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ti4y8lyx",
+    "total_lines": 152,
+    "repo_mode": false,
+    "failed_test_names": [],
+    "traceback_summary": [],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [],
+    "timeout": false,
+    "returncode": 0
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行学生成绩管理器",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 10,
+        "passed_tests": 10,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ti4y8lyx",
+        "total_lines": 152,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "Unknown",
+        "suggested_decision": "success",
+        "affected_requirements": [],
+        "evidence": [],
+        "confidence": 1.0
+      },
+      "suggested_decision": "success",
+      "actual_decision": "success",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+  "raw_result": {
+    "success": true,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+    "requirement_analysis": {
+      "summary": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询学生平均分，成绩范围限定为0到100。",
+      "functional_requirements": [
+        "支持添加学生信息",
+        "支持为指定学生录入成绩",
+        "支持查询指定学生的平均分"
+      ],
+      "inputs": [
+        "学生标识（如学号或姓名）",
+        "成绩（数值，范围0-100）"
+      ],
+      "outputs": [
+        "学生平均分（数值）",
+        "操作成功或失败的状态提示"
+      ],
+      "constraints": [
+        "成绩必须在0到100之间（含）",
+        "每个学生可有多项成绩记录",
+        "学生必须先添加后才能录入成绩"
+      ],
+      "edge_cases": [
+        "尝试录入小于0的成绩",
+        "尝试录入大于100的成绩",
+        "查询未添加学生的平均分",
+        "查询无任何成绩记录学生的平均分",
+        "重复添加同一学生",
+        "输入非数值类型的成绩"
+      ],
+      "testable_points": [
+        "验证添加学生功能是否成功存储学生信息",
+        "验证成绩录入是否拒绝超出0-100范围的值",
+        "验证成绩录入是否仅允许已添加的学生",
+        "验证平均分计算是否正确（包括单科、多科、无成绩情况）",
+        "验证系统对非法输入（如非数字成绩）的处理"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行学生成绩管理器",
+      "description": "使用单个 Python 文件实现所有功能，通过命令行交互完成添加学生、录入成绩和查询平均分。数据存储在内存字典中，适合简单场景和快速验证。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持添加学生信息",
+        "支持为指定学生录入成绩",
+        "支持查询指定学生的平均分"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class StudentGradeManager:\n    def __init__(self):\n        self.students = {}\n\n    def add_student(self, student_id: str) -> bool:\n        \"\"\"\n        添加学生\n        :param student_id: 学生标识\n        :return: 是否成功添加\n        \"\"\"\n        if student_id in self.students:\n            return False\n        self.students[student_id] = []\n        return True\n\n    def add_grade(self, student_id: str, grade) -> bool:\n        \"\"\"\n        为指定学生录入成绩\n        :param student_id: 学生标识\n        :param grade: 成绩\n        :return: 是否成功录入\n        \"\"\"\n        # 检查是否为数字类型\n        if not isinstance(grade, (int, float)):\n            return False\n        \n        # 检查成绩范围\n        if grade < 0 or grade > 100:\n            return False\n            \n        # 检查学生是否存在\n        if student_id not in self.students:\n            return False\n            \n        self.students[student_id].append(float(grade))\n        return True\n\n    def get_average_grade(self, student_id: str) -> float:\n        \"\"\"\n        查询指定学生的平均分\n        :param student_id: 学生标识\n        :return: 平均分，如果学生不存在或无成绩记录则返回-1\n        \"\"\"\n        if student_id not in self.students:\n            return -1.0\n            \n        grades = self.students[student_id]\n        if not grades:\n            return -1.0\n            \n        return sum(grades) / len(grades)\n\n\ndef main():\n    # 示例用法\n    manager = StudentGradeManager()\n    \n    # 添加学生\n    manager.add_student(\"Alice\")\n    manager.add_student(\"Bob\")\n    \n    # 录入成绩\n    manager.add_grade(\"Alice\", 90)\n    manager.add_grade(\"Alice\", 85)\n    manager.add_grade(\"Bob\", 78)\n    \n    # 查询平均分\n    alice_avg = manager.get_average_grade(\"Alice\")\n    bob_avg = manager.get_average_grade(\"Bob\")\n    charlie_avg = manager.get_average_grade(\"Charlie\")  # 不存在的学生\n    \n    print(f\"Alice's average: {alice_avg}\")\n    print(f\"Bob's average: {bob_avg}\")\n    print(f\"Charlie's average: {charlie_avg}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+      "test_main.py": "import pytest\nfrom main import StudentGradeManager\n\n\nclass TestStudentGradeManager:\n    def test_add_student_success(self):\n        \"\"\"验证添加学生功能是否成功存储学生信息\"\"\"\n        manager = StudentGradeManager()\n        assert manager.add_student(\"Alice\") is True\n        assert \"Alice\" in manager.students\n        assert manager.students[\"Alice\"] == []\n\n    def test_add_student_duplicate(self):\n        \"\"\"验证重复添加同一学生\"\"\"\n        manager = StudentGradeManager()\n        assert manager.add_student(\"Alice\") is True\n        assert manager.add_student(\"Alice\") is False\n\n    def test_add_grade_valid_range(self):\n        \"\"\"验证成绩录入接受有效范围的成绩\"\"\"\n        manager = StudentGradeManager()\n        manager.add_student(\"Alice\")\n        assert manager.add_grade(\"Alice\", 85) is True\n        assert manager.add_grade(\"Alice\", 0) is True\n        assert manager.add_grade(\"Alice\", 100) is True\n        assert manager.students[\"Alice\"] == [85.0, 0.0, 100.0]\n\n    def test_add_grade_invalid_range(self):\n        \"\"\"验证成绩录入是否拒绝超出0-100范围的值\"\"\"\n        manager = StudentGradeManager()\n        manager.add_student(\"Alice\")\n        assert manager.add_grade(\"Alice\", -1) is False\n        assert manager.add_grade(\"Alice\", 101) is False\n        assert manager.students[\"Alice\"] == []\n\n    def test_add_grade_non_numeric(self):\n        \"\"\"验证系统对非法输入（如非数字成绩）的处理\"\"\"\n        manager = StudentGradeManager()\n        manager.add_student(\"Alice\")\n        assert manager.add_grade(\"Alice\", \"abc\") is False\n        assert manager.add_grade(\"Alice\", None) is False\n        assert manager.students[\"Alice\"] == []\n\n    def test_add_grade_student_not_exists(self):\n        \"\"\"验证成绩录入是否仅允许已添加的学生\"\"\"\n        manager = StudentGradeManager()\n        assert manager.add_grade(\"Alice\", 85) is False\n\n    def test_get_average_grade_single(self):\n        \"\"\"验证平均分计算是否正确（单科）\"\"\"\n        manager = StudentGradeManager()\n        manager.add_student(\"Alice\")\n        manager.add_grade(\"Alice\", 90)\n        assert manager.get_average_grade(\"Alice\") == 90.0\n\n    def test_get_average_grade_multiple(self):\n        \"\"\"验证平均分计算是否正确（多科）\"\"\"\n        manager = StudentGradeManager()\n        manager.add_student(\"Alice\")\n        manager.add_grade(\"Alice\", 90)\n        manager.add_grade(\"Alice\", 80)\n        manager.add_grade(\"Alice\", 70)\n        assert manager.get_average_grade(\"Alice\") == 80.0\n\n    def test_get_average_grade_no_grades(self):\n        \"\"\"验证查询无任何成绩记录学生的平均分\"\"\"\n        manager = StudentGradeManager()\n        manager.add_student(\"Alice\")\n        assert manager.get_average_grade(\"Alice\") == -1.0\n\n    def test_get_average_grade_student_not_exists(self):\n        \"\"\"验证查询未添加学生的平均分\"\"\"\n        manager = StudentGradeManager()\n        assert manager.get_average_grade(\"Alice\") == -1.0"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 10,
+      "passed_tests": 10,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ti4y8lyx",
+      "total_lines": 152,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行学生成绩管理器",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ti4y8lyx",
+          "total_lines": 152,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "success",
+          "affected_requirements": [],
+          "evidence": [],
+          "confidence": 1.0
+        },
+        "suggested_decision": "success",
+        "actual_decision": "success",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

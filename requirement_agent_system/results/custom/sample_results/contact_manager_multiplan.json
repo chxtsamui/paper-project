@@ -1,0 +1,215 @@
+{
+  "sample_id": "contact_manager",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 74.2362,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 12,
+    "passed_tests": 12,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "............                                                             [100%]\n12 passed in 0.05s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ypclavqu",
+    "total_lines": 213,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_contact_manager",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 12,
+        "passed_tests": 12,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "............                                                             [100%]\n12 passed in 0.05s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ypclavqu",
+        "total_lines": 213,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个联系人管理器，支持添加联系人、删除联系人、根据姓名查询联系人、列出所有联系人。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现一个联系人管理器，支持添加联系人、删除联系人、根据姓名查询联系人、列出所有联系人。",
+    "requirement_analysis": {
+      "summary": "实现一个基础联系人管理器，提供增删查列四项核心功能。",
+      "functional_requirements": [
+        "支持添加联系人，需包含姓名、电话等基本信息",
+        "支持根据唯一标识（如姓名）删除指定联系人",
+        "支持根据姓名精确查询单个联系人信息",
+        "支持列出当前所有已保存的联系人"
+      ],
+      "inputs": [
+        "添加联系人：姓名（字符串）、电话（字符串）、可选字段如邮箱（字符串）",
+        "删除联系人：姓名（字符串）",
+        "查询联系人：姓名（字符串）",
+        "列出所有联系人：无参数"
+      ],
+      "outputs": [
+        "添加联系人：成功/失败状态，失败时返回错误原因（如姓名重复）",
+        "删除联系人：成功/失败状态，失败时返回错误原因（如联系人不存在）",
+        "查询联系人：匹配的联系人对象（含姓名、电话等），或空结果/未找到提示",
+        "列出所有联系人：联系人列表（每个元素含姓名、电话等），按插入顺序或字典序排列"
+      ],
+      "constraints": [
+        "姓名不能为空且不可重复",
+        "电话格式不做校验，但须为非空字符串",
+        "所有操作需保证数据一致性（如删除后查询应返回不存在）",
+        "内存存储，不涉及持久化或外部数据库"
+      ],
+      "edge_cases": [
+        "添加空姓名或仅空白字符的姓名",
+        "添加已存在的姓名（重复添加）",
+        "删除不存在的姓名",
+        "查询不存在的姓名",
+        "对空联系人列表执行查询或删除操作",
+        "姓名含特殊字符、Unicode 字符或超长字符串（如 >100 字符）"
+      ],
+      "testable_points": [
+        "添加联系人后能通过姓名查询到该联系人",
+        "添加两个不同姓名的联系人后，列表返回两个条目",
+        "删除联系人后，再次查询返回未找到",
+        "删除不存在的联系人返回明确错误状态",
+        "查询空姓名返回错误或无效输入提示",
+        "连续添加相同姓名的联系人应拒绝并报错",
+        "列表返回的联系人顺序可预测（如插入顺序）"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_contact_manager",
+      "description": "单文件命令行联系人管理器，使用字典内存存储，支持add/delete/search/list四条子命令，输入验证严格，错误提示清晰。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持添加联系人，需包含姓名、电话等基本信息",
+        "支持根据唯一标识（如姓名）删除指定联系人",
+        "支持根据姓名精确查询单个联系人信息",
+        "支持列出当前所有已保存的联系人",
+        "姓名不能为空且不可重复",
+        "电话格式不做校验，但须为非空字符串",
+        "所有操作需保证数据一致性",
+        "内存存储，不涉及持久化或外部数据库"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class Contact:\n    def __init__(self, name: str, phone: str, email: str = \"\"):\n        self.name = name.strip()\n        self.phone = phone.strip()\n        self.email = email.strip()\n\n    def __repr__(self):\n        return f\"Contact(name='{self.name}', phone='{self.phone}', email='{self.email}')\"\n\n\nclass ContactManager:\n    def __init__(self):\n        self._contacts = {}  # name -> Contact\n\n    def add(self, name: str, phone: str, email: str = \"\") -> tuple[bool, str]:\n        if not isinstance(name, str) or not name.strip():\n            return False, \"Name cannot be empty\"\n        if not isinstance(phone, str) or not phone.strip():\n            return False, \"Phone cannot be empty\"\n        name = name.strip()\n        if name in self._contacts:\n            return False, \"Contact with this name already exists\"\n        self._contacts[name] = Contact(name, phone, email)\n        return True, \"Contact added successfully\"\n\n    def delete(self, name: str) -> tuple[bool, str]:\n        if not isinstance(name, str) or not name.strip():\n            return False, \"Name cannot be empty\"\n        name = name.strip()\n        if name not in self._contacts:\n            return False, \"Contact not found\"\n        del self._contacts[name]\n        return True, \"Contact deleted successfully\"\n\n    def search(self, name: str) -> tuple[bool, Contact | None]:\n        if not isinstance(name, str) or not name.strip():\n            return False, None\n        name = name.strip()\n        contact = self._contacts.get(name)\n        if contact is None:\n            return False, None\n        return True, contact\n\n    def list_all(self) -> list[Contact]:\n        # Return in insertion order (dict preserves insertion order since Python 3.7+)\n        return list(self._contacts.values())\n\n\n# CLI interface\nif __name__ == \"__main__\":\n    import sys\n\n    cm = ContactManager()\n\n    if len(sys.argv) < 2:\n        print(\"Usage: python main.py <command> [args...]\")\n        print(\"Commands: add <name> <phone> [email], delete <name>, search <name>, list\")\n        sys.exit(1)\n\n    cmd = sys.argv[1]\n\n    try:\n        if cmd == \"add\":\n            if len(sys.argv) < 4:\n                print(\"Error: add requires at least name and phone\")\n                sys.exit(1)\n            name, phone = sys.argv[2], sys.argv[3]\n            email = sys.argv[4] if len(sys.argv) > 4 else \"\"\n            success, msg = cm.add(name, phone, email)\n            print(msg)\n        elif cmd == \"delete\":\n            if len(sys.argv) < 3:\n                print(\"Error: delete requires name\")\n                sys.exit(1)\n            name = sys.argv[2]\n            success, msg = cm.delete(name)\n            print(msg)\n        elif cmd == \"search\":\n            if len(sys.argv) < 3:\n                print(\"Error: search requires name\")\n                sys.exit(1)\n            name = sys.argv[2]\n            success, contact = cm.search(name)\n            if success:\n                print(f\"Found: {contact}\")\n            else:\n                print(\"Contact not found\")\n        elif cmd == \"list\":\n            contacts = cm.list_all()\n            if not contacts:\n                print(\"No contacts\")\n            else:\n                for c in contacts:\n                    print(f\"{c.name}: {c.phone} ({c.email or 'no email'})\")\n        else:\n            print(f\"Unknown command: {cmd}\")\n            sys.exit(1)\n    except Exception as e:\n        print(f\"Error: {e}\")\n        sys.exit(1)",
+      "test_main.py": "import pytest\nfrom main import ContactManager, Contact\n\n\ndef test_add_contact_then_search():\n    cm = ContactManager()\n    success, msg = cm.add(\"Alice\", \"123-456-7890\", \"alice@example.com\")\n    assert success is True\n    success, contact = cm.search(\"Alice\")\n    assert success is True\n    assert contact.name == \"Alice\"\n    assert contact.phone == \"123-456-7890\"\n    assert contact.email == \"alice@example.com\"\n\n\ndef test_add_two_contacts_list_returns_two():\n    cm = ContactManager()\n    cm.add(\"Alice\", \"123\")\n    cm.add(\"Bob\", \"456\")\n    contacts = cm.list_all()\n    assert len(contacts) == 2\n    assert contacts[0].name == \"Alice\"\n    assert contacts[1].name == \"Bob\"\n\n\ndef test_delete_then_search_returns_not_found():\n    cm = ContactManager()\n    cm.add(\"Charlie\", \"789\")\n    success, msg = cm.delete(\"Charlie\")\n    assert success is True\n    success, contact = cm.search(\"Charlie\")\n    assert success is False\n    assert contact is None\n\n\ndef test_delete_nonexistent_contact_returns_error():\n    cm = ContactManager()\n    success, msg = cm.delete(\"NonExistent\")\n    assert success is False\n    assert msg == \"Contact not found\"\n\n\ndef test_search_empty_name_returns_error():\n    cm = ContactManager()\n    success, contact = cm.search(\"\")\n    assert success is False\n    assert contact is None\n    success, contact = cm.search(\"   \")\n    assert success is False\n    assert contact is None\n\n\ndef test_add_duplicate_name_rejected():\n    cm = ContactManager()\n    cm.add(\"Dup\", \"111\")\n    success, msg = cm.add(\"Dup\", \"222\")\n    assert success is False\n    assert msg == \"Contact with this name already exists\"\n\n\ndef test_list_order_is_insertion_order():\n    cm = ContactManager()\n    cm.add(\"First\", \"1\")\n    cm.add(\"Second\", \"2\")\n    cm.add(\"Third\", \"3\")\n    contacts = cm.list_all()\n    assert len(contacts) == 3\n    assert contacts[0].name == \"First\"\n    assert contacts[1].name == \"Second\"\n    assert contacts[2].name == \"Third\"\n\n\ndef test_add_with_empty_phone_rejected():\n    cm = ContactManager()\n    success, msg = cm.add(\"Test\", \"\")\n    assert success is False\n    assert msg == \"Phone cannot be empty\"\n\n\ndef test_add_with_none_name_or_phone_handled():\n    cm = ContactManager()\n    # These won't happen in CLI due to sys.argv strings, but test robustness\n    success, msg = cm.add(None, \"123\")\n    assert success is False\n    success, msg = cm.add(\"Test\", None)\n    assert success is False\n\n\ndef test_edge_case_unicode_and_special_chars():\n    cm = ContactManager()\n    name = \"Zoë@ café 🌍\"\n    success, msg = cm.add(name, \"999\")\n    assert success is True\n    success, contact = cm.search(name)\n    assert success is True\n    assert contact.name == name\n\n\ndef test_edge_case_very_long_name():\n    cm = ContactManager()\n    long_name = \"a\" * 101\n    success, msg = cm.add(long_name, \"123\")\n    assert success is True  # no length limit enforced per constraints\n    success, contact = cm.search(long_name)\n    assert success is True\n\n\ndef test_search_case_sensitive():\n    cm = ContactManager()\n    cm.add(\"Alice\", \"123\")\n    success, contact = cm.search(\"alice\")\n    assert success is False\n    assert contact is None"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 12,
+      "passed_tests": 12,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "............                                                             [100%]\n12 passed in 0.05s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ypclavqu",
+      "total_lines": 213,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_contact_manager",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 12,
+          "passed_tests": 12,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "............                                                             [100%]\n12 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ypclavqu",
+          "total_lines": 213,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_contact_manager",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 12,
+          "passed_tests": 12,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "............                                                             [100%]\n12 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ypclavqu",
+          "total_lines": 213,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

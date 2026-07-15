@@ -1,0 +1,332 @@
+[
+  {
+    "id": "mbpp_111",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find common elements in given nested lists. * list item * list item * list item * list item\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert common_in_nested_lists([[12, 18, 23, 25, 45], [7, 12, 18, 24, 28], [1, 5, 8, 12, 15, 16, 18]])==[18, 12]\nassert common_in_nested_lists([[12, 5, 23, 25, 45], [7, 11, 5, 23, 28], [1, 5, 8, 18, 23, 16]])==[5,23]\nassert common_in_nested_lists([[2, 3,4, 1], [4, 5], [6,4, 8],[4, 5], [6, 8,4]])==[4]\n",
+    "source": "mbpp",
+    "tests": [
+      "assert common_in_nested_lists([[12, 18, 23, 25, 45], [7, 12, 18, 24, 28], [1, 5, 8, 12, 15, 16, 18]])==[18, 12]",
+      "assert common_in_nested_lists([[12, 5, 23, 25, 45], [7, 11, 5, 23, 28], [1, 5, 8, 18, 23, 16]])==[5,23]",
+      "assert common_in_nested_lists([[2, 3,4, 1], [4, 5], [6,4, 8],[4, 5], [6, 8,4]])==[4]"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_112",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the perimeter of a cylinder.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert perimeter(2,4) == 12\nassert perimeter(1,2) == 6\nassert perimeter(3,1) == 8\n",
+    "source": "mbpp",
+    "tests": [
+      "assert perimeter(2,4) == 12",
+      "assert perimeter(1,2) == 6",
+      "assert perimeter(3,1) == 8"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_113",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check if a string represents an integer or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert check_integer(\"python\")==False\nassert check_integer(\"1\")==True\nassert check_integer(\"12345\")==True\n",
+    "source": "mbpp",
+    "tests": [
+      "assert check_integer(\"python\")==False",
+      "assert check_integer(\"1\")==True",
+      "assert check_integer(\"12345\")==True"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_114",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to assign frequency to each tuple in the given tuple list.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert assign_freq([(6, 5, 8), (2, 7), (6, 5, 8), (6, 5, 8), (9, ), (2, 7)] ) == '[(6, 5, 8, 3), (2, 7, 2), (9, 1)]'\nassert assign_freq([(4, 2, 4), (7, 1), (4, 8), (4, 2, 4), (9, 2), (7, 1)] ) == '[(4, 2, 4, 2), (7, 1, 2), (4, 8, 1), (9, 2, 1)]'\nassert assign_freq([(11, 13, 10), (17, 21), (4, 2, 3), (17, 21), (9, 2), (4, 2, 3)] ) == '[(11, 13, 10, 1), (17, 21, 2), (4, 2, 3, 2), (9, 2, 1)]'\n",
+    "source": "mbpp",
+    "tests": [
+      "assert assign_freq([(6, 5, 8), (2, 7), (6, 5, 8), (6, 5, 8), (9, ), (2, 7)] ) == '[(6, 5, 8, 3), (2, 7, 2), (9, 1)]'",
+      "assert assign_freq([(4, 2, 4), (7, 1), (4, 8), (4, 2, 4), (9, 2), (7, 1)] ) == '[(4, 2, 4, 2), (7, 1, 2), (4, 8, 1), (9, 2, 1)]'",
+      "assert assign_freq([(11, 13, 10), (17, 21), (4, 2, 3), (17, 21), (9, 2), (4, 2, 3)] ) == '[(11, 13, 10, 1), (17, 21, 2), (4, 2, 3, 2), (9, 2, 1)]'"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_115",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check whether all dictionaries in a list are empty or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert empty_dit([{},{},{}])==True\nassert empty_dit([{1,2},{},{}])==False\nassert empty_dit({})==True\n",
+    "source": "mbpp",
+    "tests": [
+      "assert empty_dit([{},{},{}])==True",
+      "assert empty_dit([{1,2},{},{}])==False",
+      "assert empty_dit({})==True"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_116",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to convert a given tuple of positive integers into an integer.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert tuple_to_int((1,2,3))==123\nassert tuple_to_int((4,5,6))==456\nassert tuple_to_int((5,6,7))==567\n",
+    "source": "mbpp",
+    "tests": [
+      "assert tuple_to_int((1,2,3))==123",
+      "assert tuple_to_int((4,5,6))==456",
+      "assert tuple_to_int((5,6,7))==567"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_117",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to convert all possible convertible elements in the list to float.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert list_to_float( [(\"3\", \"4\"), (\"1\", \"26.45\"), (\"7.32\", \"8\"), (\"4\", \"8\")] ) == '[(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]'\nassert list_to_float( [(\"4\", \"4\"), (\"2\", \"27\"), (\"4.12\", \"9\"), (\"7\", \"11\")] ) == '[(4.0, 4.0), (2.0, 27.0), (4.12, 9.0), (7.0, 11.0)]'\nassert list_to_float( [(\"6\", \"78\"), (\"5\", \"26.45\"), (\"1.33\", \"4\"), (\"82\", \"13\")] ) == '[(6.0, 78.0), (5.0, 26.45), (1.33, 4.0), (82.0, 13.0)]'\n",
+    "source": "mbpp",
+    "tests": [
+      "assert list_to_float( [(\"3\", \"4\"), (\"1\", \"26.45\"), (\"7.32\", \"8\"), (\"4\", \"8\")] ) == '[(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]'",
+      "assert list_to_float( [(\"4\", \"4\"), (\"2\", \"27\"), (\"4.12\", \"9\"), (\"7\", \"11\")] ) == '[(4.0, 4.0), (2.0, 27.0), (4.12, 9.0), (7.0, 11.0)]'",
+      "assert list_to_float( [(\"6\", \"78\"), (\"5\", \"26.45\"), (\"1.33\", \"4\"), (\"82\", \"13\")] ) == '[(6.0, 78.0), (5.0, 26.45), (1.33, 4.0), (82.0, 13.0)]'"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_118",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\n[link text](https:// [link text](https:// [link text](https://)))write a function to convert a string to a list.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert string_to_list(\"python programming\")==['python','programming']\nassert string_to_list(\"lists tuples strings\")==['lists','tuples','strings']\nassert string_to_list(\"write a program\")==['write','a','program']\n",
+    "source": "mbpp",
+    "tests": [
+      "assert string_to_list(\"python programming\")==['python','programming']",
+      "assert string_to_list(\"lists tuples strings\")==['lists','tuples','strings']",
+      "assert string_to_list(\"write a program\")==['write','a','program']"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_119",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the element that appears only once in a sorted array.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert search([1,1,2,2,3],5) == 3\nassert search([1,1,3,3,4,4,5,5,7,7,8],11) == 8\nassert search([1,2,2,3,3,4,4],7) == 1\n",
+    "source": "mbpp",
+    "tests": [
+      "assert search([1,1,2,2,3],5) == 3",
+      "assert search([1,1,3,3,4,4,5,5,7,7,8],11) == 8",
+      "assert search([1,2,2,3,3,4,4],7) == 1"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_120",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the maximum product from the pairs of tuples within a given list.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert max_product_tuple([(2, 7), (2, 6), (1, 8), (4, 9)] )==36\nassert max_product_tuple([(10,20), (15,2), (5,10)] )==200\nassert max_product_tuple([(11,44), (10,15), (20,5), (12, 9)] )==484\n",
+    "source": "mbpp",
+    "tests": [
+      "assert max_product_tuple([(2, 7), (2, 6), (1, 8), (4, 9)] )==36",
+      "assert max_product_tuple([(10,20), (15,2), (5,10)] )==200",
+      "assert max_product_tuple([(11,44), (10,15), (20,5), (12, 9)] )==484"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_121",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the triplet with sum of the given array\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert check_triplet([2, 7, 4, 0, 9, 5, 1, 3], 8, 6, 0) == True\nassert check_triplet([1, 4, 5, 6, 7, 8, 5, 9], 8, 6, 0) == False\nassert check_triplet([10, 4, 2, 3, 5], 5, 15, 0) == True\n",
+    "source": "mbpp",
+    "tests": [
+      "assert check_triplet([2, 7, 4, 0, 9, 5, 1, 3], 8, 6, 0) == True",
+      "assert check_triplet([1, 4, 5, 6, 7, 8, 5, 9], 8, 6, 0) == False",
+      "assert check_triplet([10, 4, 2, 3, 5], 5, 15, 0) == True"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_122",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find n’th smart number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert smartNumber(1) == 30\nassert smartNumber(50) == 273\nassert smartNumber(1000) == 2664\n",
+    "source": "mbpp",
+    "tests": [
+      "assert smartNumber(1) == 30",
+      "assert smartNumber(50) == 273",
+      "assert smartNumber(1000) == 2664"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_123",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to sum all amicable numbers from 1 to a specified number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert amicable_numbers_sum(999)==504\nassert amicable_numbers_sum(9999)==31626\nassert amicable_numbers_sum(99)==0\n",
+    "source": "mbpp",
+    "tests": [
+      "assert amicable_numbers_sum(999)==504",
+      "assert amicable_numbers_sum(9999)==31626",
+      "assert amicable_numbers_sum(99)==0"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_124",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to get the angle of a complex number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert angle_complex(0,1j)==1.5707963267948966 \nassert angle_complex(2,1j)==0.4636476090008061\nassert angle_complex(0,2j)==1.5707963267948966\n",
+    "source": "mbpp",
+    "tests": [
+      "assert angle_complex(0,1j)==1.5707963267948966 ",
+      "assert angle_complex(2,1j)==0.4636476090008061",
+      "assert angle_complex(0,2j)==1.5707963267948966"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_125",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert find_length(\"11000010001\", 11) == 6\nassert find_length(\"10111\", 5) == 1\nassert find_length(\"11011101100101\", 14) == 2 \n",
+    "source": "mbpp",
+    "tests": [
+      "assert find_length(\"11000010001\", 11) == 6",
+      "assert find_length(\"10111\", 5) == 1",
+      "assert find_length(\"11011101100101\", 14) == 2 "
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_126",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the sum of common divisors of two given numbers.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert sum(10,15) == 6\nassert sum(100,150) == 93\nassert sum(4,6) == 3\n",
+    "source": "mbpp",
+    "tests": [
+      "assert sum(10,15) == 6",
+      "assert sum(100,150) == 93",
+      "assert sum(4,6) == 3"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_127",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to multiply two integers without using the * operator in python.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert multiply_int(10,20)==200\nassert multiply_int(5,10)==50\nassert multiply_int(4,8)==32\n",
+    "source": "mbpp",
+    "tests": [
+      "assert multiply_int(10,20)==200",
+      "assert multiply_int(5,10)==50",
+      "assert multiply_int(4,8)==32"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_128",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to shortlist words that are longer than n from a given list of words.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert long_words(3,\"python is a programming language\")==['python','programming','language']\nassert long_words(2,\"writing a program\")==['writing','program']\nassert long_words(5,\"sorting list\")==['sorting']\n",
+    "source": "mbpp",
+    "tests": [
+      "assert long_words(3,\"python is a programming language\")==['python','programming','language']",
+      "assert long_words(2,\"writing a program\")==['writing','program']",
+      "assert long_words(5,\"sorting list\")==['sorting']"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_129",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to calculate magic square.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert magic_square_test([[7, 12, 1, 14], [2, 13, 8, 11], [16, 3, 10, 5], [9, 6, 15, 4]])==True\nassert magic_square_test([[2, 7, 6], [9, 5, 1], [4, 3, 8]])==True\nassert magic_square_test([[2, 7, 6], [9, 5, 1], [4, 3, 7]])==False\n",
+    "source": "mbpp",
+    "tests": [
+      "assert magic_square_test([[7, 12, 1, 14], [2, 13, 8, 11], [16, 3, 10, 5], [9, 6, 15, 4]])==True",
+      "assert magic_square_test([[2, 7, 6], [9, 5, 1], [4, 3, 8]])==True",
+      "assert magic_square_test([[2, 7, 6], [9, 5, 1], [4, 3, 7]])==False"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_130",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the item with maximum frequency in a given list.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert max_occurrences([2,3,8,4,7,9,8,2,6,5,1,6,1,2,3,2,4,6,9,1,2])==(2, 5)\nassert max_occurrences([2,3,8,4,7,9,8,7,9,15,14,10,12,13,16,16,18])==(8, 2)\nassert max_occurrences([10,20,20,30,40,90,80,50,30,20,50,10])==(20, 3)\n",
+    "source": "mbpp",
+    "tests": [
+      "assert max_occurrences([2,3,8,4,7,9,8,2,6,5,1,6,1,2,3,2,4,6,9,1,2])==(2, 5)",
+      "assert max_occurrences([2,3,8,4,7,9,8,7,9,15,14,10,12,13,16,16,18])==(8, 2)",
+      "assert max_occurrences([10,20,20,30,40,90,80,50,30,20,50,10])==(20, 3)"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_131",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to reverse only the vowels of a given string.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert reverse_vowels(\"Python\") == \"Python\"\nassert reverse_vowels(\"USA\") == \"ASU\"\nassert reverse_vowels(\"ab\") == \"ab\"\n",
+    "source": "mbpp",
+    "tests": [
+      "assert reverse_vowels(\"Python\") == \"Python\"",
+      "assert reverse_vowels(\"USA\") == \"ASU\"",
+      "assert reverse_vowels(\"ab\") == \"ab\""
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_132",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to convert tuple to a string.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert tup_string(('e', 'x', 'e', 'r', 'c', 'i', 's', 'e', 's'))==(\"exercises\")\nassert tup_string(('p','y','t','h','o','n'))==(\"python\")\nassert tup_string(('p','r','o','g','r','a','m'))==(\"program\")\n",
+    "source": "mbpp",
+    "tests": [
+      "assert tup_string(('e', 'x', 'e', 'r', 'c', 'i', 's', 'e', 's'))==(\"exercises\")",
+      "assert tup_string(('p','y','t','h','o','n'))==(\"python\")",
+      "assert tup_string(('p','r','o','g','r','a','m'))==(\"program\")"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_133",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to calculate the sum of the negative numbers of a given list of numbers using lambda function.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert sum_negativenum([2, 4, -6, -9, 11, -12, 14, -5, 17])==-32\nassert sum_negativenum([10,15,-14,13,-18,12,-20])==-52\nassert sum_negativenum([19, -65, 57, 39, 152,-639, 121, 44, 90, -190])==-894\n",
+    "source": "mbpp",
+    "tests": [
+      "assert sum_negativenum([2, 4, -6, -9, 11, -12, 14, -5, 17])==-32",
+      "assert sum_negativenum([10,15,-14,13,-18,12,-20])==-52",
+      "assert sum_negativenum([19, -65, 57, 39, 152,-639, 121, 44, 90, -190])==-894"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_134",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to check whether the last element of given array is even or odd after performing an operation p times.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert check_last([5,7,10],3,1) == \"ODD\"\nassert check_last([2,3],2,3) == \"EVEN\"\nassert check_last([1,2,3],3,1) == \"ODD\"\n",
+    "source": "mbpp",
+    "tests": [
+      "assert check_last([5,7,10],3,1) == \"ODD\"",
+      "assert check_last([2,3],2,3) == \"EVEN\"",
+      "assert check_last([1,2,3],3,1) == \"ODD\""
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_135",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the nth hexagonal number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert hexagonal_num(10) == 190\nassert hexagonal_num(5) == 45\nassert hexagonal_num(7) == 91\n",
+    "source": "mbpp",
+    "tests": [
+      "assert hexagonal_num(10) == 190",
+      "assert hexagonal_num(5) == 45",
+      "assert hexagonal_num(7) == 91"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_136",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to calculate electricity bill.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert cal_electbill(75)==246.25\nassert cal_electbill(265)==1442.75\nassert cal_electbill(100)==327.5\n",
+    "source": "mbpp",
+    "tests": [
+      "assert cal_electbill(75)==246.25",
+      "assert cal_electbill(265)==1442.75",
+      "assert cal_electbill(100)==327.5"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_137",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the ration of zeroes in an array of integers.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert zero_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8])==0.15\nassert zero_count([2, 1, 2, -1, -5, 6, 4, -3, -2, 3, 4, 6, 8])==0.00\nassert zero_count([2, 4, -6, -9, 11, -12, 14, -5, 17])==0.00\n",
+    "source": "mbpp",
+    "tests": [
+      "assert zero_count([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8])==0.15",
+      "assert zero_count([2, 1, 2, -1, -5, 6, 4, -3, -2, 3, 4, 6, 8])==0.00",
+      "assert zero_count([2, 4, -6, -9, 11, -12, 14, -5, 17])==0.00"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_138",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_Sum_Of_Powers_Of_Two(10) == True\nassert is_Sum_Of_Powers_Of_Two(7) == False\nassert is_Sum_Of_Powers_Of_Two(14) == True\n",
+    "source": "mbpp",
+    "tests": [
+      "assert is_Sum_Of_Powers_Of_Two(10) == True",
+      "assert is_Sum_Of_Powers_Of_Two(7) == False",
+      "assert is_Sum_Of_Powers_Of_Two(14) == True"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_139",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the circumference of a circle.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert circle_circumference(10)==62.830000000000005\nassert circle_circumference(5)==31.415000000000003\nassert circle_circumference(4)==25.132\n",
+    "source": "mbpp",
+    "tests": [
+      "assert circle_circumference(10)==62.830000000000005",
+      "assert circle_circumference(5)==31.415000000000003",
+      "assert circle_circumference(4)==25.132"
+    ],
+    "entry_point": ""
+  },
+  {
+    "id": "mbpp_140",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to extract elements that occur singly in the given tuple list.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nassert extract_singly([(1, 2, 3), (4, 2, 3), (7, 8)]) == [1, 2, 3, 4, 7, 8]\nassert extract_singly([(7, 8, 9), (10, 11, 12), (10, 11)]) == [7, 8, 9, 10, 11, 12]\n",
+    "source": "mbpp",
+    "tests": [
+      "assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]",
+      "assert extract_singly([(1, 2, 3), (4, 2, 3), (7, 8)]) == [1, 2, 3, 4, 7, 8]",
+      "assert extract_singly([(7, 8, 9), (10, 11, 12), (10, 11)]) == [7, 8, 9, 10, 11, 12]"
+    ],
+    "entry_point": ""
+  }
+]

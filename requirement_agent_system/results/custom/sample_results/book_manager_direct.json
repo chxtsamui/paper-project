@@ -1,0 +1,130 @@
+{
+  "sample_id": "book_manager",
+  "source": "custom",
+  "method": "Direct",
+  "success": false,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "Unknown",
+  "runtime_seconds": 32.1443,
+  "execution_result": {
+    "success": false,
+    "build_status": false,
+    "syntax_ok": true,
+    "total_tests": 0,
+    "passed_tests": 0,
+    "failed_tests": 0,
+    "test_pass_rate": 0.0,
+    "stdout": "",
+    "stderr": "\nCommand timed out after 10s",
+    "error_log": "\nCommand timed out after 10s",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_n96nx6n7",
+    "total_lines": 94,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": true,
+        "total_tests": 0,
+        "passed_tests": 0,
+        "failed_tests": 0,
+        "test_pass_rate": 0.0,
+        "stdout": "",
+        "stderr": "\nCommand timed out after 10s",
+        "error_log": "\nCommand timed out after 10s",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_n96nx6n7",
+        "total_lines": 94,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "Unknown",
+        "error_level": "large",
+        "decision": "failed",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+  "raw_result": {
+    "success": false,
+    "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class Book:\n    def __init__(self, title, author, isbn):\n        self.title = title\n        self.author = author\n        self.isbn = isbn\n\n    def __repr__(self):\n        return f\"Book(title='{self.title}', author='{self.author}', isbn='{self.isbn}')\"\n\n\nclass Library:\n    def __init__(self):\n        self.books = []\n\n    def add_book(self, title, author, isbn):\n        book = Book(title, author, isbn)\n        self.books.append(book)\n\n    def remove_book(self, title):\n        self.books = [book for book in self.books if book.title != title]\n\n    def find_book_by_title(self, title):\n        for book in self.books:\n            if book.title == title:\n                return book\n        return None\n\n    def list_books(self):\n        return self.books.copy()\n\n\n# CLI interface\nif __name__ == \"__main__\":\n    library = Library()\n    \n    # Example usage (not interactive, for demonstration and testability)\n    library.add_book(\"1984\", \"George Orwell\", \"978-0-452-28423-4\")\n    library.add_book(\"To Kill a Mockingbird\", \"Harper Lee\", \"978-0-06-112008-4\")\n    \n    print(\"All books:\")\n    for book in library.list_books():\n        print(book)\n    \n    print(\"\\nFind '1984':\")\n    found = library.find_book_by_title(\"1984\")\n    print(found)\n    \n    print(\"\\nRemove '1984'\")\n    library.remove_book(\"1984\")\n    \n    print(\"\\nAll books after removal:\")\n    for book in library.list_books():\n        print(book)",
+      "test_main.py": "import pytest\nfrom main import Library, Book\n\n\ndef test_add_book():\n    library = Library()\n    library.add_book(\"Dune\", \"Frank Herbert\", \"978-0-441-17271-9\")\n    assert len(library.list_books()) == 1\n    assert library.list_books()[0].title == \"Dune\"\n\n\ndef test_remove_book():\n    library = Library()\n    library.add_book(\"Dune\", \"Frank Herbert\", \"978-0-441-17271-9\")\n    library.add_book(\"Foundation\", \"Isaac Asimov\", \"978-0-553-29335-7\")\n    library.remove_book(\"Dune\")\n    assert len(library.list_books()) == 1\n    assert library.list_books()[0].title == \"Foundation\"\n\n\ndef test_find_book_by_title():\n    library = Library()\n    library.add_book(\"Dune\", \"Frank Herbert\", \"978-0-441-17271-9\")\n    book = library.find_book_by_title(\"Dune\")\n    assert book is not None\n    assert book.title == \"Dune\"\n    assert book.author == \"Frank Herbert\"\n\n\ndef test_find_nonexistent_book():\n    library = Library()\n    book = library.find_book_by_title(\"Nonexistent\")\n    assert book is None\n\n\ndef test_list_books_returns_copy():\n    library = Library()\n    library.add_book(\"Book1\", \"Author1\", \"123\")\n    books = library.list_books()\n    books.append(\"dummy\")  # Should not affect internal state\n    assert len(library.list_books()) == 1"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": false,
+      "syntax_ok": true,
+      "total_tests": 0,
+      "passed_tests": 0,
+      "failed_tests": 0,
+      "test_pass_rate": 0.0,
+      "stdout": "",
+      "stderr": "\nCommand timed out after 10s",
+      "error_log": "\nCommand timed out after 10s",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_n96nx6n7",
+      "total_lines": 94,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "",
+          "stderr": "\nCommand timed out after 10s",
+          "error_log": "\nCommand timed out after 10s",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_n96nx6n7",
+          "total_lines": 94,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "failed",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

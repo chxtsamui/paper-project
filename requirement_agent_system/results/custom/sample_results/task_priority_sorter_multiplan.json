@@ -1,0 +1,203 @@
+{
+  "sample_id": "task_priority_sorter",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 57.2605,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 10,
+    "passed_tests": 10,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..........                                                               [100%]\n10 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_r8dvaxcc",
+    "total_lines": 122,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_with_validation",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 10,
+        "passed_tests": 10,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..........                                                               [100%]\n10 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_r8dvaxcc",
+        "total_lines": 122,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现任务优先级排序器，任务包含标题和优先级 high、medium、low，按优先级从高到低排序。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现任务优先级排序器，任务包含标题和优先级 high、medium、low，按优先级从高到低排序。",
+    "requirement_analysis": {
+      "summary": "实现一个按优先级（high > medium > low）对任务列表进行降序排序的功能。",
+      "functional_requirements": [
+        "支持对包含标题和优先级字段的任务对象列表进行排序",
+        "按优先级字段值从高到低排序：high 最高，medium 次之，low 最低",
+        "保持相同优先级任务的原始相对顺序（稳定排序）"
+      ],
+      "inputs": [
+        "任务列表，每个任务为对象，包含 'title'（字符串）和 'priority'（字符串，取值为 'high'、'medium' 或 'low'）字段"
+      ],
+      "outputs": [
+        "排序后的新任务列表（或原地排序后的列表），按 priority 降序排列"
+      ],
+      "constraints": [
+        "priority 字段值仅接受 'high'、'medium'、'low'，其他值视为非法输入",
+        "排序算法必须稳定（相同优先级任务不改变原有顺序）",
+        "不修改原始任务对象的内部属性（仅调整顺序）"
+      ],
+      "edge_cases": [
+        "空任务列表",
+        "所有任务优先级相同",
+        "存在大小写混合或空白字符的 priority 值（如 'HIGH'、' medium '）",
+        "priority 字段缺失或为 null/undefined",
+        "任务对象缺少 title 字段"
+      ],
+      "testable_points": [
+        "输入空列表返回空列表",
+        "输入 [ {title:'A', priority:'low'}, {title:'B', priority:'high'} ] 返回 [ {title:'B', priority:'high'}, {title:'A', priority:'low'} ]",
+        "输入两个 high 优先级任务，验证其相对顺序不变",
+        "输入含非法 priority 值（如 'urgent'）时是否抛出明确错误或按约定规则处理",
+        "输入含 null priority 时的行为是否符合文档约定（如忽略、置底或报错）"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_with_validation",
+      "description": "单文件命令行程序，提供排序函数和简单 CLI 入口；内置输入验证、大小写归一化与空白清理，非法 priority 值抛出 ValueError，空列表/单元素列表直接返回，使用 sorted() 保证稳定排序。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持对包含标题和优先级字段的任务对象列表进行排序",
+        "按优先级字段值从高到低排序：high 最高，medium 次之，low 最低",
+        "保持相同优先级任务的原始相对顺序（稳定排序）",
+        "空任务列表",
+        "所有任务优先级相同",
+        "priority 字段缺失或为 null/undefined",
+        "任务对象缺少 title 字段"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "def sort_tasks(tasks):\n    \"\"\"\n    Sort tasks by priority descending: high > medium > low.\n    Stable sort: preserves relative order of same-priority tasks.\n    Each task must be a dict with 'title' (str) and 'priority' (str) keys.\n    Priority strings are case-insensitive and stripped of whitespace.\n    Raises ValueError for invalid priority values or missing/invalid fields.\n    \"\"\"\n    if not isinstance(tasks, list):\n        raise TypeError('tasks must be a list')\n\n    # Define priority mapping with integer scores for sorting\n    priority_scores = {\n        'high': 3,\n        'medium': 2,\n        'low': 1\n    }\n\n    def get_priority_score(task):\n        if not isinstance(task, dict):\n            raise TypeError('each task must be a dict')\n        if 'title' not in task:\n            raise ValueError('task missing required field: title')\n        if 'priority' not in task:\n            raise ValueError('task missing required field: priority')\n        if task['priority'] is None:\n            raise ValueError('task priority cannot be None')\n        if not isinstance(task['priority'], str):\n            raise TypeError('task priority must be a string')\n        \n        normalized = task['priority'].strip().lower()\n        if normalized not in priority_scores:\n            raise ValueError(f\"invalid priority value '{task['priority']}'\")\n        return priority_scores[normalized]\n\n    # Use sorted() for stable sort\n    return sorted(tasks, key=get_priority_score, reverse=True)\n\n\nif __name__ == \"__main__\":\n    # Example usage\n    tasks = [\n        {'title': 'A', 'priority': 'low'},\n        {'title': 'B', 'priority': 'high'},\n        {'title': 'C', 'priority': 'medium'}\n    ]\n    result = sort_tasks(tasks)\n    for task in result:\n        print(f\"{task['title']} ({task['priority']})\")",
+      "test_main.py": "import pytest\nfrom main import sort_tasks\n\n\ndef test_empty_list():\n    assert sort_tasks([]) == []\n\n\ndef test_two_tasks_high_then_low():\n    tasks = [\n        {'title': 'A', 'priority': 'low'},\n        {'title': 'B', 'priority': 'high'}\n    ]\n    result = sort_tasks(tasks)\n    assert len(result) == 2\n    assert result[0]['title'] == 'B'\n    assert result[0]['priority'] == 'high'\n    assert result[1]['title'] == 'A'\n    assert result[1]['priority'] == 'low'\n\n\ndef test_stable_sort_same_priority():\n    tasks = [\n        {'title': 'First high', 'priority': 'high'},\n        {'title': 'Second high', 'priority': 'high'},\n        {'title': 'Third high', 'priority': 'high'}\n    ]\n    result = sort_tasks(tasks)\n    assert result[0]['title'] == 'First high'\n    assert result[1]['title'] == 'Second high'\n    assert result[2]['title'] == 'Third high'\n\n\ndef test_case_insensitive_and_whitespace_normalized():\n    tasks = [\n        {'title': 'A', 'priority': 'HIGH'},\n        {'title': 'B', 'priority': ' medium '},\n        {'title': 'C', 'priority': 'LOW'}\n    ]\n    result = sort_tasks(tasks)\n    assert result[0]['title'] == 'A'\n    assert result[1]['title'] == 'B'\n    assert result[2]['title'] == 'C'\n\n\ndef test_invalid_priority_raises_value_error():\n    with pytest.raises(ValueError, match=\"invalid priority value 'urgent'\"):\n        sort_tasks([{'title': 'Urgent', 'priority': 'urgent'}])\n\n\ndef test_null_priority_raises_value_error():\n    with pytest.raises(ValueError, match=\"task priority cannot be None\"):\n        sort_tasks([{'title': 'Null', 'priority': None}])\n\n\ndef test_missing_title_field_raises_value_error():\n    with pytest.raises(ValueError, match=\"task missing required field: title\"):\n        sort_tasks([{'priority': 'high'}])\n\n\ndef test_missing_priority_field_raises_value_error():\n    with pytest.raises(ValueError, match=\"task missing required field: priority\"):\n        sort_tasks([{'title': 'No priority'}])\n\n\ndef test_non_dict_task_raises_type_error():\n    with pytest.raises(TypeError, match=\"each task must be a dict\"):\n        sort_tasks([['not', 'a', 'dict']])\n\n\ndef test_non_list_input_raises_type_error():\n    with pytest.raises(TypeError, match=\"tasks must be a list\"):\n        sort_tasks(\"not a list\")"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 10,
+      "passed_tests": 10,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..........                                                               [100%]\n10 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_r8dvaxcc",
+      "total_lines": 122,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_with_validation",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_r8dvaxcc",
+          "total_lines": 122,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_with_validation",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_r8dvaxcc",
+          "total_lines": 122,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "method": "Ours",
+    "total_samples": 200,
+    "success_count": 138,
+    "success_rate": 0.69,
+    "avg_test_pass_rate": 0.6971,
+    "avg_plans_tried": 1.56,
+    "avg_repair_count": 0.255,
+    "avg_switch_count": 0.87,
+    "avg_runtime_seconds": 65.5568,
+    "error_type_distribution": {
+      "None": 138,
+      "NameError": 2,
+      "AssertionError": 43,
+      "TestFailure": 7,
+      "Unknown": 7,
+      "TypeError": 3
+    },
+    "avg_history_steps": 1.815
+  }
+]

@@ -1,0 +1,2 @@
+method,total_samples,success_count,success_rate,avg_test_pass_rate,avg_plans_tried,avg_repair_count,avg_switch_count,timeout_count,missing_symbols_count,avg_confidence,repair_code_suggested_count,switch_plan_suggested_count,regenerate_tests_suggested_count,avg_runtime_seconds,avg_history_steps
+OursV2-Diagnosis,3,0,0.0,0.0,3.0,0.0,3.0,0,0,0.6,0,9,0,17.8883,3.0

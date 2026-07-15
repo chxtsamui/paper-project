@@ -1,0 +1,889 @@
+[
+  {
+    "sample_id": "todo_manager",
+    "source": "custom",
+    "method": "Ours",
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 148.5119,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 28,
+      "passed_tests": 28,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "............................                                             [100%]\n28 passed in 0.15s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ivks8oic",
+      "total_lines": 416,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行 Todo 管理器",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 28,
+          "passed_tests": 28,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "............................                                             [100%]\n28 passed in 0.15s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ivks8oic",
+          "total_lines": 416,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+    "raw_result": {
+      "success": true,
+      "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+      "requirement_analysis": {
+        "summary": "实现一个基础的待办事项（Todo）管理器，支持任务的创建、状态更新（完成）、删除以及列表查询功能。",
+        "functional_requirements": [
+          "添加任务：接收任务描述并创建新的待办事项。",
+          "完成任务：根据任务标识将指定任务的状态标记为已完成。",
+          "删除任务：根据任务标识从管理器中永久移除指定任务。",
+          "列出所有任务：展示当前管理器中所有任务及其详细信息（如ID、内容、状态）。"
+        ],
+        "inputs": [
+          "操作指令（添加、完成、删除、列出）",
+          "任务内容或描述（添加任务时输入）",
+          "任务唯一标识符或ID（完成、删除任务时输入）"
+        ],
+        "outputs": [
+          "操作执行结果的状态反馈（成功或失败及具体原因）",
+          "任务列表数据（包含任务ID、任务内容、完成状态，执行列出操作时输出）"
+        ],
+        "constraints": [
+          "任务内容不能为空字符串或纯空格。",
+          "每个任务必须拥有全局唯一的标识符（ID）。",
+          "完成和删除操作必须针对已存在的任务ID。",
+          "任务状态应明确区分（如：未完成、已完成）。"
+        ],
+        "edge_cases": [
+          "添加任务时输入为空或仅包含空白字符。",
+          "尝试完成或删除一个不存在的任务ID。",
+          "在任务列表为空时执行列出所有任务操作。",
+          "尝试完成一个状态已经是“已完成”的任务。",
+          "添加内容完全相同的多个任务（需确保分配不同的ID）。"
+        ],
+        "testable_points": [
+          "测试添加有效任务后，任务总数增加且内容保存正确。",
+          "测试完成任务后，对应任务的状态字段更新为已完成。",
+          "测试删除任务后，对应任务从列表中彻底移除。",
+          "测试列出任务功能，验证返回的数据包含所有任务且状态准确。",
+          "测试添加空内容任务时，系统拦截并返回错误提示。",
+          "测试对无效ID执行完成或删除操作时，系统返回明确的错误信息。",
+          "测试空列表状态下列出任务，系统返回空列表而非报错。"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行 Todo 管理器",
+        "description": "将所有业务逻辑、数据结构和命令行交互封装在一个单一的 Python 脚本中。使用内存字典存储任务，通过 argparse 解析命令行参数实现添加、完成、删除和列出功能。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "添加任务",
+          "完成任务",
+          "删除任务",
+          "列出所有任务",
+          "输入校验与错误处理"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.0,
+        "initial_score": 1.0
+      },
+      "final_files": {
+        "main.py": "\"\"\"Todo Manager - A simple command-line todo list manager.\"\"\"\n\nimport argparse\nimport json\nimport sys\n\n\nclass TodoManager:\n    \"\"\"Manages a collection of todo items.\"\"\"\n\n    def __init__(self):\n        self._todos = {}\n        self._next_id = 1\n\n    def add(self, content):\n        \"\"\"Add a new todo item.\n\n        Args:\n            content: The task description.\n\n        Returns:\n            The ID of the newly created task.\n\n        Raises:\n            ValueError: If content is empty or only whitespace.\n        \"\"\"\n        if not isinstance(content, str) or content.strip() == \"\":\n            raise ValueError(\"Task content cannot be empty or whitespace only.\")\n        task_id = self._next_id\n        self._todos[task_id] = {\n            \"id\": task_id,\n            \"content\": content.strip(),\n            \"completed\": False,\n        }\n        self._next_id += 1\n        return task_id\n\n    def complete(self, task_id):\n        \"\"\"Mark a task as completed.\n\n        Args:\n            task_id: The unique identifier of the task.\n\n        Returns:\n            The updated task dict.\n\n        Raises:\n            ValueError: If task_id does not exist or task is already completed.\n        \"\"\"\n        if task_id not in self._todos:\n            raise ValueError(f\"Task with ID {task_id} does not exist.\")\n        task = self._todos[task_id]\n        if task[\"completed\"]:\n            raise ValueError(f\"Task with ID {task_id} is already completed.\")\n        task[\"completed\"] = True\n        return task\n\n    def delete(self, task_id):\n        \"\"\"Delete a task.\n\n        Args:\n            task_id: The unique identifier of the task.\n\n        Returns:\n            The deleted task dict.\n\n        Raises:\n            ValueError: If task_id does not exist.\n        \"\"\"\n        if task_id not in self._todos:\n            raise ValueError(f\"Task with ID {task_id} does not exist.\")\n        task = self._todos.pop(task_id)\n        return task\n\n    def list_all(self):\n        \"\"\"List all tasks.\n\n        Returns:\n            A list of task dicts sorted by ID.\n        \"\"\"\n        return sorted(self._todos.values(), key=lambda t: t[\"id\"])\n\n    def get(self, task_id):\n        \"\"\"Get a single task by ID.\n\n        Args:\n            task_id: The unique identifier of the task.\n\n        Returns:\n            The task dict.\n\n        Raises:\n            ValueError: If task_id does not exist.\n        \"\"\"\n        if task_id not in self._todos:\n            raise ValueError(f\"Task with ID {task_id} does not exist.\")\n        return self._todos[task_id]\n\n\ndef format_task(task):\n    \"\"\"Format a task dict into a readable string.\"\"\"\n    status = \"[x]\" if task[\"completed\"] else \"[ ]\"\n    return f\"{task['id']:>4}  {status}  {task['content']}\"\n\n\ndef build_parser():\n    \"\"\"Build and return the argument parser.\"\"\"\n    parser = argparse.ArgumentParser(\n        description=\"Todo Manager - Manage your tasks from the command line.\"\n    )\n    subparsers = parser.add_subparsers(dest=\"command\", help=\"Available commands\")\n\n    # add\n    add_parser = subparsers.add_parser(\"add\", help=\"Add a new task\")\n    add_parser.add_argument(\"content\", type=str, help=\"Task description\")\n\n    # complete\n    complete_parser = subparsers.add_parser(\"complete\", help=\"Mark a task as completed\")\n    complete_parser.add_argument(\"id\", type=int, help=\"Task ID to complete\")\n\n    # delete\n    delete_parser = subparsers.add_parser(\"delete\", help=\"Delete a task\")\n    delete_parser.add_argument(\"id\", type=int, help=\"Task ID to delete\")\n\n    # list\n    subparsers.add_parser(\"list\", help=\"List all tasks\")\n\n    return parser\n\n\ndef main(argv=None):\n    \"\"\"Main entry point for the CLI.\"\"\"\n    parser = build_parser()\n    args = parser.parse_args(argv)\n\n    if args.command is None:\n        parser.print_help()\n        return 0\n\n    manager = TodoManager()\n\n    if args.command == \"add\":\n        try:\n            task_id = manager.add(args.content)\n            print(f\"Added task {task_id}: {args.content.strip()}\")\n        except ValueError as e:\n            print(f\"Error: {e}\", file=sys.stderr)\n            return 1\n\n    elif args.command == \"complete\":\n        try:\n            task = manager.complete(args.id)\n            print(f\"Completed task {task['id']}: {task['content']}\")\n        except ValueError as e:\n            print(f\"Error: {e}\", file=sys.stderr)\n            return 1\n\n    elif args.command == \"delete\":\n        try:\n            task = manager.delete(args.id)\n            print(f\"Deleted task {task['id']}: {task['content']}\")\n        except ValueError as e:\n            print(f\"Error: {e}\", file=sys.stderr)\n            return 1\n\n    elif args.command == \"list\":\n        tasks = manager.list_all()\n        if not tasks:\n            print(\"No tasks found.\")\n        else:\n            print(f\"{'ID':>4}  {'Status':<4}  Description\")\n            print(\"-\" * 40)\n            for task in tasks:\n                print(format_task(task))\n\n    return 0\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+        "test_main.py": "\"\"\"Tests for the Todo Manager.\"\"\"\n\nimport pytest\nfrom main import TodoManager, format_task, main\n\n\nclass TestTodoManagerAdd:\n    \"\"\"Tests for adding tasks.\"\"\"\n\n    def test_add_valid_task(self):\n        manager = TodoManager()\n        task_id = manager.add(\"Buy groceries\")\n        assert task_id == 1\n        tasks = manager.list_all()\n        assert len(tasks) == 1\n        assert tasks[0][\"content\"] == \"Buy groceries\"\n        assert tasks[0][\"completed\"] is False\n\n    def test_add_multiple_tasks_increments_id(self):\n        manager = TodoManager()\n        id1 = manager.add(\"Task 1\")\n        id2 = manager.add(\"Task 2\")\n        id3 = manager.add(\"Task 3\")\n        assert id1 == 1\n        assert id2 == 2\n        assert id3 == 3\n        assert len(manager.list_all()) == 3\n\n    def test_add_duplicate_content_gets_different_ids(self):\n        manager = TodoManager()\n        id1 = manager.add(\"Same task\")\n        id2 = manager.add(\"Same task\")\n        assert id1 != id2\n        assert len(manager.list_all()) == 2\n\n    def test_add_empty_content_raises_error(self):\n        manager = TodoManager()\n        with pytest.raises(ValueError, match=\"cannot be empty\"):\n            manager.add(\"\")\n\n    def test_add_whitespace_only_content_raises_error(self):\n        manager = TodoManager()\n        with pytest.raises(ValueError, match=\"cannot be empty\"):\n            manager.add(\"   \")\n\n    def test_add_whitespace_only_tabs_raises_error(self):\n        manager = TodoManager()\n        with pytest.raises(ValueError, match=\"cannot be empty\"):\n            manager.add(\"\\t\\n  \")\n\n    def test_add_strips_whitespace_from_content(self):\n        manager = TodoManager()\n        manager.add(\"  Buy milk  \")\n        tasks = manager.list_all()\n        assert tasks[0][\"content\"] == \"Buy milk\"\n\n\nclass TestTodoManagerComplete:\n    \"\"\"Tests for completing tasks.\"\"\"\n\n    def test_complete_task_updates_status(self):\n        manager = TodoManager()\n        task_id = manager.add(\"Finish report\")\n        task = manager.complete(task_id)\n        assert task[\"completed\"] is True\n\n    def test_complete_task_reflected_in_list(self):\n        manager = TodoManager()\n        task_id = manager.add(\"Finish report\")\n        manager.complete(task_id)\n        tasks = manager.list_all()\n        assert tasks[0][\"completed\"] is True\n\n    def test_complete_nonexistent_task_raises_error(self):\n        manager = TodoManager()\n        with pytest.raises(ValueError, match=\"does not exist\"):\n            manager.complete(999)\n\n    def test_complete_already_completed_task_raises_error(self):\n        manager = TodoManager()\n        task_id = manager.add(\"Already done\")\n        manager.complete(task_id)\n        with pytest.raises(ValueError, match=\"already completed\"):\n            manager.complete(task_id)\n\n\nclass TestTodoManagerDelete:\n    \"\"\"Tests for deleting tasks.\"\"\"\n\n    def test_delete_task_removes_from_list(self):\n        manager = TodoManager()\n        task_id = manager.add(\"To be deleted\")\n        assert len(manager.list_all()) == 1\n        manager.delete(task_id)\n        assert len(manager.list_all()) == 0\n\n    def test_delete_returns_deleted_task(self):\n        manager = TodoManager()\n        task_id = manager.add(\"To be deleted\")\n        deleted = manager.delete(task_id)\n        assert deleted[\"id\"] == task_id\n        assert deleted[\"content\"] == \"To be deleted\"\n\n    def test_delete_nonexistent_task_raises_error(self):\n        manager = TodoManager()\n        with pytest.raises(ValueError, match=\"does not exist\"):\n            manager.delete(999)\n\n    def test_delete_one_of_many_tasks(self):\n        manager = TodoManager()\n        id1 = manager.add(\"Task 1\")\n        id2 = manager.add(\"Task 2\")\n        id3 = manager.add(\"Task 3\")\n        manager.delete(id2)\n        tasks = manager.list_all()\n        assert len(tasks) == 2\n        remaining_ids = [t[\"id\"] for t in tasks]\n        assert id1 in remaining_ids\n        assert id3 in remaining_ids\n        assert id2 not in remaining_ids\n\n\nclass TestTodoManagerList:\n    \"\"\"Tests for listing tasks.\"\"\"\n\n    def test_list_empty_returns_empty_list(self):\n        manager = TodoManager()\n        tasks = manager.list_all()\n        assert tasks == []\n\n    def test_list_returns_all_tasks(self):\n        manager = TodoManager()\n        manager.add(\"Task A\")\n        manager.add(\"Task B\")\n        manager.add(\"Task C\")\n        tasks = manager.list_all()\n        assert len(tasks) == 3\n        contents = [t[\"content\"] for t in tasks]\n        assert \"Task A\" in contents\n        assert \"Task B\" in contents\n        assert \"Task C\" in contents\n\n    def test_list_shows_correct_status(self):\n        manager = TodoManager()\n        id1 = manager.add(\"Task 1\")\n        manager.add(\"Task 2\")\n        manager.complete(id1)\n        tasks = manager.list_all()\n        completed_task = [t for t in tasks if t[\"id\"] == id1][0]\n        incomplete_task = [t for t in tasks if t[\"id\"] != id1][0]\n        assert completed_task[\"completed\"] is True\n        assert incomplete_task[\"completed\"] is False\n\n    def test_list_sorted_by_id(self):\n        manager = TodoManager()\n        manager.add(\"Third\")\n        manager.add(\"First\")\n        manager.add(\"Second\")\n        tasks = manager.list_all()\n        ids = [t[\"id\"] for t in tasks]\n        assert ids == sorted(ids)\n\n\nclass TestFormatTask:\n    \"\"\"Tests for task formatting.\"\"\"\n\n    def test_format_incomplete_task(self):\n        task = {\"id\": 1, \"content\": \"Test task\", \"completed\": False}\n        result = format_task(task)\n        assert \"[ ]\" in result\n        assert \"Test task\" in result\n\n    def test_format_completed_task(self):\n        task = {\"id\": 1, \"content\": \"Test task\", \"completed\": True}\n        result = format_task(task)\n        assert \"[x]\" in result\n        assert \"Test task\" in result\n\n\nclass TestCLI:\n    \"\"\"Tests for CLI interface.\"\"\"\n\n    def test_cli_no_command_returns_zero(self):\n        result = main([])\n        assert result == 0\n\n    def test_cli_list_empty(self, capsys):\n        result = main([\"list\"])\n        assert result == 0\n        captured = capsys.readouterr()\n        assert \"No tasks found\" in captured.out\n\n    def test_cli_add_invalid_content(self, capsys):\n        result = main([\"add\", \"   \"])\n        assert result == 1\n        captured = capsys.readouterr()\n        assert \"Error\" in captured.err\n\n\nclass TestEdgeCases:\n    \"\"\"Tests for edge cases from requirements analysis.\"\"\"\n\n    def test_complete_then_delete(self):\n        manager = TodoManager()\n        task_id = manager.add(\"Complete then delete\")\n        manager.complete(task_id)\n        manager.delete(task_id)\n        assert len(manager.list_all()) == 0\n\n    def test_operations_on_empty_manager(self):\n        manager = TodoManager()\n        assert manager.list_all() == []\n        with pytest.raises(ValueError):\n            manager.complete(1)\n        with pytest.raises(ValueError):\n            manager.delete(1)\n\n    def test_task_has_unique_id(self):\n        manager = TodoManager()\n        ids = set()\n        for i in range(100):\n            tid = manager.add(f\"Task {i}\")\n            assert tid not in ids\n            ids.add(tid)\n        assert len(ids) == 100\n\n    def test_task_structure_has_required_fields(self):\n        manager = TodoManager()\n        tid = manager.add(\"Check structure\")\n        task = manager.get(tid)\n        assert \"id\" in task\n        assert \"content\" in task\n        assert \"completed\" in task\n        assert task[\"id\"] == tid\n        assert task[\"content\"] == \"Check structure\"\n        assert task[\"completed\"] is False\n"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 28,
+        "passed_tests": 28,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "............................                                             [100%]\n28 passed in 0.15s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ivks8oic",
+        "total_lines": 416,
+        "repo_mode": false
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件命令行 Todo 管理器",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 28,
+            "passed_tests": 28,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": "............................                                             [100%]\n28 passed in 0.15s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ivks8oic",
+            "total_lines": 416,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "All syntax checks and pytest tests passed.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": [],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  },
+  {
+    "sample_id": "book_manager",
+    "source": "custom",
+    "method": "Ours",
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 144.8897,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 23,
+      "passed_tests": 23,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".......................                                                  [100%]\n23 passed in 0.12s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ve2b3upj",
+      "total_lines": 316,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行图书管理系统",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 23,
+          "passed_tests": 23,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".......................                                                  [100%]\n23 passed in 0.12s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ve2b3upj",
+          "total_lines": 316,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+    "raw_result": {
+      "success": true,
+      "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+      "requirement_analysis": {
+        "summary": "实现一个基础的图书管理系统，支持图书的添加、删除、按书名查询以及列出所有图书功能。",
+        "functional_requirements": [
+          "添加图书：允许用户向系统中添加新的图书信息。",
+          "删除图书：允许用户从系统中移除指定的图书。",
+          "根据书名查询图书：允许用户输入书名，检索并返回匹配的图书信息。",
+          "列出所有图书：允许用户查看系统中当前存储的所有图书列表。"
+        ],
+        "inputs": [
+          "添加图书时的图书详细信息（至少包含书名，可能包含作者、ISBN等）。",
+          "删除图书时的图书标识信息（如书名、ID或ISBN）。",
+          "查询图书时的搜索关键字（书名）。"
+        ],
+        "outputs": [
+          "添加、删除操作的成功或失败状态反馈。",
+          "根据书名查询到的图书信息列表或无结果提示。",
+          "系统中所有图书的详细信息列表。"
+        ],
+        "constraints": [
+          "图书信息需在系统运行期间保持状态一致。",
+          "添加图书时，需确保图书具有唯一标识（如ISBN或内部ID）以避免数据冲突。",
+          "删除和查询操作需准确匹配目标图书，避免误操作。"
+        ],
+        "edge_cases": [
+          "尝试添加系统中已存在的图书（重复添加）。",
+          "尝试删除系统中不存在的图书。",
+          "根据书名查询时，输入不存在的书名或空字符串。",
+          "在系统中没有任何图书时，执行查询或列出所有图书操作。",
+          "输入包含特殊字符或超长字符串的书名。"
+        ],
+        "testable_points": [
+          "测试添加一本新图书，验证其是否成功保存并能在列表中显示。",
+          "测试删除一本已存在的图书，验证其是否从系统中移除且不再出现在列表中。",
+          "测试按准确书名查询，验证是否返回匹配的图书。",
+          "测试列出所有图书功能，验证返回的列表数量和内容与系统实际存储一致。",
+          "测试添加重复图书，验证系统是否正确拦截并给出提示。",
+          "测试删除不存在的图书，验证系统是否返回明确的错误提示。",
+          "测试空库状态下的查询和列表功能，验证系统是否返回空列表或相应提示而不崩溃。"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行图书管理系统",
+        "description": "将所有业务逻辑、数据模型和命令行交互代码集中在一个 Python 文件中。使用内存字典存储图书数据，以 ISBN 或内部 ID 作为唯一标识。通过标准输入输出实现用户交互，适合快速验证和极简部署。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "添加图书",
+          "删除图书",
+          "根据书名查询图书",
+          "列出所有图书",
+          "确保图书具有唯一标识",
+          "处理重复添加和删除不存在的边缘情况"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.0,
+        "initial_score": 1.0
+      },
+      "final_files": {
+        "main.py": "class Book:\n    \"\"\"Represents a book with title, author, and ISBN.\"\"\"\n\n    def __init__(self, title, author, isbn):\n        self.title = title\n        self.author = author\n        self.isbn = isbn\n\n    def __repr__(self):\n        return f\"Book(title='{self.title}', author='{self.author}', isbn='{self.isbn}')\"\n\n    def __eq__(self, other):\n        if not isinstance(other, Book):\n            return False\n        return self.title == other.title and self.author == other.author and self.isbn == other.isbn\n\n    def to_dict(self):\n        return {\"title\": self.title, \"author\": self.author, \"isbn\": self.isbn}\n\n\nclass Library:\n    \"\"\"A book management system that supports add, delete, search, and list operations.\"\"\"\n\n    def __init__(self):\n        self._books = {}  # isbn -> Book\n\n    def add_book(self, title, author, isbn):\n        \"\"\"Add a new book. Returns (True, message) on success, (False, message) on failure.\"\"\"\n        if not title or not title.strip():\n            return False, \"书名不能为空。\"\n        if not isbn or not isbn.strip():\n            return False, \"ISBN不能为空。\"\n        isbn = isbn.strip()\n        if isbn in self._books:\n            return False, f\"添加失败：ISBN '{isbn}' 的图书已存在。\"\n        self._books[isbn] = Book(title.strip(), author.strip() if author else \"\", isbn)\n        return True, f\"添加成功：《{title.strip()}》已入库。\"\n\n    def delete_book(self, isbn):\n        \"\"\"Delete a book by ISBN. Returns (True, message) on success, (False, message) on failure.\"\"\"\n        if not isbn or not isbn.strip():\n            return False, \"ISBN不能为空。\"\n        isbn = isbn.strip()\n        if isbn not in self._books:\n            return False, f\"删除失败：ISBN '{isbn}' 的图书不存在。\"\n        book = self._books.pop(isbn)\n        return True, f\"删除成功：《{book.title}》已移除。\"\n\n    def search_by_title(self, title):\n        \"\"\"Search books by title (case-insensitive partial match). Returns a list of matching books.\"\"\"\n        if not title or not title.strip():\n            return []\n        keyword = title.strip().lower()\n        results = []\n        for book in self._books.values():\n            if keyword in book.title.lower():\n                results.append(book)\n        return results\n\n    def list_all_books(self):\n        \"\"\"Return a list of all books in the library.\"\"\"\n        return list(self._books.values())\n\n\n# Module-level library instance for convenience\nlibrary = Library()\n\n\ndef main():\n    \"\"\"CLI entry point for the book management system.\"\"\"\n    lib = Library()\n    menu = \"\"\"\n===== 图书管理系统 =====\n1. 添加图书\n2. 删除图书\n3. 按书名查询图书\n4. 列出所有图书\n5. 退出\n========================\n请选择操作 (1-5): \"\"\"\n\n    while True:\n        try:\n            choice = input(menu).strip()\n        except (EOFError, KeyboardInterrupt):\n            print(\"\\n再见！\")\n            break\n\n        if choice == \"1\":\n            title = input(\"请输入书名: \").strip()\n            author = input(\"请输入作者: \").strip()\n            isbn = input(\"请输入ISBN: \").strip()\n            success, msg = lib.add_book(title, author, isbn)\n            print(msg)\n\n        elif choice == \"2\":\n            isbn = input(\"请输入要删除的图书ISBN: \").strip()\n            success, msg = lib.delete_book(isbn)\n            print(msg)\n\n        elif choice == \"3\":\n            title = input(\"请输入要查询的书名: \").strip()\n            results = lib.search_by_title(title)\n            if results:\n                print(f\"找到 {len(results)} 本匹配的图书：\")\n                for book in results:\n                    print(f\"  书名: {book.title}, 作者: {book.author}, ISBN: {book.isbn}\")\n            else:\n                print(\"未找到匹配的图书。\")\n\n        elif choice == \"4\":\n            books = lib.list_all_books()\n            if books:\n                print(f\"当前共有 {len(books)} 本图书：\")\n                for book in books:\n                    print(f\"  书名: {book.title}, 作者: {book.author}, ISBN: {book.isbn}\")\n            else:\n                print(\"当前书库为空。\")\n\n        elif choice == \"5\":\n            print(\"再见！\")\n            break\n\n        else:\n            print(\"无效选择，请输入 1-5。\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "test_main.py": "import pytest\nfrom main import Library, Book\n\n\n@pytest.fixture\ndef lib():\n    \"\"\"Create a fresh Library instance for each test.\"\"\"\n    return Library()\n\n\nclass TestAddBook:\n    def test_add_new_book(self, lib):\n        \"\"\"测试添加一本新图书，验证其是否成功保存并能在列表中显示。\"\"\"\n        success, msg = lib.add_book(\"Python编程\", \"张三\", \"978-0-123\")\n        assert success is True\n        assert \"添加成功\" in msg\n        books = lib.list_all_books()\n        assert len(books) == 1\n        assert books[0].title == \"Python编程\"\n        assert books[0].author == \"张三\"\n        assert books[0].isbn == \"978-0-123\"\n\n    def test_add_duplicate_book(self, lib):\n        \"\"\"测试添加重复图书，验证系统是否正确拦截并给出提示。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-123\")\n        success, msg = lib.add_book(\"Python编程\", \"张三\", \"978-0-123\")\n        assert success is False\n        assert \"已存在\" in msg\n        assert len(lib.list_all_books()) == 1\n\n    def test_add_book_empty_title(self, lib):\n        \"\"\"测试添加书名为空的图书。\"\"\"\n        success, msg = lib.add_book(\"\", \"张三\", \"978-0-123\")\n        assert success is False\n        assert \"书名不能为空\" in msg\n\n    def test_add_book_empty_isbn(self, lib):\n        \"\"\"测试添加ISBN为空的图书。\"\"\"\n        success, msg = lib.add_book(\"Python编程\", \"张三\", \"\")\n        assert success is False\n        assert \"ISBN不能为空\" in msg\n\n    def test_add_multiple_books(self, lib):\n        \"\"\"测试添加多本不同的图书。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-001\")\n        lib.add_book(\"Java编程\", \"李四\", \"978-0-002\")\n        lib.add_book(\"C++编程\", \"王五\", \"978-0-003\")\n        assert len(lib.list_all_books()) == 3\n\n\nclass TestDeleteBook:\n    def test_delete_existing_book(self, lib):\n        \"\"\"测试删除一本已存在的图书，验证其是否从系统中移除且不再出现在列表中。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-123\")\n        success, msg = lib.delete_book(\"978-0-123\")\n        assert success is True\n        assert \"删除成功\" in msg\n        assert len(lib.list_all_books()) == 0\n\n    def test_delete_nonexistent_book(self, lib):\n        \"\"\"测试删除不存在的图书，验证系统是否返回明确的错误提示。\"\"\"\n        success, msg = lib.delete_book(\"978-0-999\")\n        assert success is False\n        assert \"不存在\" in msg\n\n    def test_delete_book_empty_isbn(self, lib):\n        \"\"\"测试删除ISBN为空的图书。\"\"\"\n        success, msg = lib.delete_book(\"\")\n        assert success is False\n\n    def test_delete_one_of_many(self, lib):\n        \"\"\"测试删除多本书中的一本，其他书不受影响。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-001\")\n        lib.add_book(\"Java编程\", \"李四\", \"978-0-002\")\n        lib.delete_book(\"978-0-001\")\n        books = lib.list_all_books()\n        assert len(books) == 1\n        assert books[0].title == \"Java编程\"\n\n\nclass TestSearchByTitle:\n    def test_search_exact_title(self, lib):\n        \"\"\"测试按准确书名查询，验证是否返回匹配的图书。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-123\")\n        results = lib.search_by_title(\"Python编程\")\n        assert len(results) == 1\n        assert results[0].title == \"Python编程\"\n\n    def test_search_partial_title(self, lib):\n        \"\"\"测试按部分书名查询。\"\"\"\n        lib.add_book(\"Python编程入门\", \"张三\", \"978-0-001\")\n        lib.add_book(\"Python高级编程\", \"李四\", \"978-0-002\")\n        lib.add_book(\"Java编程\", \"王五\", \"978-0-003\")\n        results = lib.search_by_title(\"Python\")\n        assert len(results) == 2\n\n    def test_search_case_insensitive(self, lib):\n        \"\"\"测试查询不区分大小写。\"\"\"\n        lib.add_book(\"Python Programming\", \"Author\", \"978-0-001\")\n        results = lib.search_by_title(\"python\")\n        assert len(results) == 1\n\n    def test_search_nonexistent_title(self, lib):\n        \"\"\"测试查询不存在的书名。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-123\")\n        results = lib.search_by_title(\"不存在的书\")\n        assert len(results) == 0\n\n    def test_search_empty_string(self, lib):\n        \"\"\"测试查询空字符串。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-123\")\n        results = lib.search_by_title(\"\")\n        assert len(results) == 0\n\n    def test_search_empty_library(self, lib):\n        \"\"\"测试空库状态下的查询功能，验证系统返回空列表而不崩溃。\"\"\"\n        results = lib.search_by_title(\"Python\")\n        assert results == []\n\n\nclass TestListAllBooks:\n    def test_list_all_books(self, lib):\n        \"\"\"测试列出所有图书功能，验证返回的列表数量和内容与系统实际存储一致。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-001\")\n        lib.add_book(\"Java编程\", \"李四\", \"978-0-002\")\n        books = lib.list_all_books()\n        assert len(books) == 2\n        titles = {b.title for b in books}\n        assert \"Python编程\" in titles\n        assert \"Java编程\" in titles\n\n    def test_list_empty_library(self, lib):\n        \"\"\"测试空库状态下的列表功能，验证系统返回空列表而不崩溃。\"\"\"\n        books = lib.list_all_books()\n        assert books == []\n\n    def test_list_after_delete(self, lib):\n        \"\"\"测试删除后列表更新正确。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-001\")\n        lib.add_book(\"Java编程\", \"李四\", \"978-0-002\")\n        lib.delete_book(\"978-0-001\")\n        books = lib.list_all_books()\n        assert len(books) == 1\n        assert books[0].title == \"Java编程\"\n\n\nclass TestEdgeCases:\n    def test_special_characters_in_title(self, lib):\n        \"\"\"测试输入包含特殊字符的书名。\"\"\"\n        success, msg = lib.add_book(\"C++: The <Complete> Guide\", \"Author\", \"978-0-001\")\n        assert success is True\n        results = lib.search_by_title(\"C++\")\n        assert len(results) == 1\n\n    def test_long_title(self, lib):\n        \"\"\"测试超长字符串书名。\"\"\"\n        long_title = \"A\" * 500\n        success, msg = lib.add_book(long_title, \"Author\", \"978-0-001\")\n        assert success is True\n        results = lib.search_by_title(long_title)\n        assert len(results) == 1\n\n    def test_add_delete_readd(self, lib):\n        \"\"\"测试添加、删除后重新添加同一ISBN的图书。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-123\")\n        lib.delete_book(\"978-0-123\")\n        success, msg = lib.add_book(\"Python编程第二版\", \"张三\", \"978-0-123\")\n        assert success is True\n        books = lib.list_all_books()\n        assert len(books) == 1\n        assert books[0].title == \"Python编程第二版\"\n\n    def test_book_to_dict(self, lib):\n        \"\"\"测试Book对象的to_dict方法。\"\"\"\n        lib.add_book(\"Python编程\", \"张三\", \"978-0-123\")\n        book = lib.list_all_books()[0]\n        d = book.to_dict()\n        assert d == {\"title\": \"Python编程\", \"author\": \"张三\", \"isbn\": \"978-0-123\"}\n\n    def test_book_equality(self):\n        \"\"\"测试Book对象的相等性。\"\"\"\n        b1 = Book(\"Python\", \"Author\", \"123\")\n        b2 = Book(\"Python\", \"Author\", \"123\")\n        b3 = Book(\"Java\", \"Author\", \"456\")\n        assert b1 == b2\n        assert b1 != b3\n        assert b1 != \"not a book\"\n"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 23,
+        "passed_tests": 23,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".......................                                                  [100%]\n23 passed in 0.12s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ve2b3upj",
+        "total_lines": 316,
+        "repo_mode": false
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件命令行图书管理系统",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 23,
+            "passed_tests": 23,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".......................                                                  [100%]\n23 passed in 0.12s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ve2b3upj",
+            "total_lines": 316,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "All syntax checks and pytest tests passed.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": [],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  },
+  {
+    "sample_id": "student_grade_manager",
+    "source": "custom",
+    "method": "Ours",
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 128.9759,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 17,
+      "passed_tests": 17,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".................                                                        [100%]\n17 passed in 0.07s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9taab4cb",
+      "total_lines": 216,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件内存成绩管理系统",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 17,
+          "passed_tests": 17,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".................                                                        [100%]\n17 passed in 0.07s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9taab4cb",
+          "total_lines": 216,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+    "raw_result": {
+      "success": true,
+      "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+      "requirement_analysis": {
+        "summary": "实现一个学生成绩管理系统，支持添加学生、录入成绩和查询学生平均分功能，且成绩必须在0到100之间。",
+        "functional_requirements": [
+          "添加学生信息",
+          "录入学生成绩",
+          "查询指定学生的平均分"
+        ],
+        "inputs": [
+          "学生基本信息（如学号、姓名等标识）",
+          "成绩数据（学生标识、具体分数）",
+          "查询条件（学生标识）"
+        ],
+        "outputs": [
+          "操作执行结果状态（成功或失败及错误信息）",
+          "指定学生的平均分计算结果"
+        ],
+        "constraints": [
+          "成绩数值必须严格限制在0到100之间（包含0和100）"
+        ],
+        "edge_cases": [
+          "输入的成绩小于0或大于100",
+          "查询系统中不存在的学生",
+          "查询尚未录入任何成绩的学生",
+          "重复添加已存在的学生",
+          "为系统中不存在的学生录入成绩"
+        ],
+        "testable_points": [
+          "验证成功添加新学生并返回成功状态",
+          "验证成功录入0分、100分等边界成绩",
+          "验证录入-1分或101分时系统拒绝并给出错误提示",
+          "验证成功计算并返回有多条成绩记录学生的正确平均分",
+          "验证查询无成绩学生时返回合理的提示或默认值",
+          "验证查询不存在学生时返回明确的错误提示",
+          "验证重复添加相同学生时系统拒绝并提示已存在",
+          "验证为不存在学生录入成绩时系统拒绝并提示学生不存在"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "单文件内存成绩管理系统",
+        "description": "将所有业务逻辑、数据校验和命令行交互集中在一个Python文件中。使用内存字典存储学生和成绩数据，通过标准库argparse或简单的input循环实现CLI交互，快速实现所有功能并处理边缘情况。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "添加学生信息",
+          "录入学生成绩",
+          "查询指定学生的平均分"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.0,
+        "initial_score": 1.0
+      },
+      "final_files": {
+        "main.py": "class StudentGradeManager:\n    def __init__(self):\n        self.students = {}  # {student_id: name}\n        self.scores = {}    # {student_id: [score, ...]}\n\n    def add_student(self, student_id, name):\n        \"\"\"添加学生，返回 (success: bool, message: str)\"\"\"\n        if student_id in self.students:\n            return False, f\"学生 {student_id} 已存在\"\n        self.students[student_id] = name\n        self.scores[student_id] = []\n        return True, f\"学生 {student_id}({name}) 添加成功\"\n\n    def add_score(self, student_id, score):\n        \"\"\"录入成绩，返回 (success: bool, message: str)\"\"\"\n        if student_id not in self.students:\n            return False, f\"学生 {student_id} 不存在\"\n        if not isinstance(score, (int, float)):\n            return False, \"成绩必须是数字\"\n        if score < 0 or score > 100:\n            return False, \"成绩必须在0到100之间\"\n        self.scores[student_id].append(score)\n        return True, f\"学生 {student_id} 成绩 {score} 录入成功\"\n\n    def get_average(self, student_id):\n        \"\"\"查询平均分，返回 (average: float|None, message: str)\"\"\"\n        if student_id not in self.students:\n            return None, f\"学生 {student_id} 不存在\"\n        if len(self.scores[student_id]) == 0:\n            return None, f\"学生 {student_id} 暂无成绩记录\"\n        avg = sum(self.scores[student_id]) / len(self.scores[student_id])\n        return avg, f\"学生 {student_id} 的平均分为 {avg:.2f}\"\n\n\ndef main():\n    manager = StudentGradeManager()\n    print(\"=\" * 40)\n    print(\"    学生成绩管理系统\")\n    print(\"=\" * 40)\n    while True:\n        print(\"\\n请选择操作：\")\n        print(\"1. 添加学生\")\n        print(\"2. 录入成绩\")\n        print(\"3. 查询平均分\")\n        print(\"4. 退出\")\n        choice = input(\"请输入选项编号: \").strip()\n        if choice == \"1\":\n            sid = input(\"请输入学号: \").strip()\n            name = input(\"请输入姓名: \").strip()\n            ok, msg = manager.add_student(sid, name)\n            print(msg)\n        elif choice == \"2\":\n            sid = input(\"请输入学号: \").strip()\n            try:\n                score = float(input(\"请输入成绩: \").strip())\n            except ValueError:\n                print(\"成绩必须是数字\")\n                continue\n            ok, msg = manager.add_score(sid, score)\n            print(msg)\n        elif choice == \"3\":\n            sid = input(\"请输入学号: \").strip()\n            avg, msg = manager.get_average(sid)\n            print(msg)\n        elif choice == \"4\":\n            print(\"再见！\")\n            break\n        else:\n            print(\"无效选项，请重新输入\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "test_main.py": "import pytest\nfrom main import StudentGradeManager\n\n\n@pytest.fixture\ndef manager():\n    return StudentGradeManager()\n\n\n# 1. 验证成功添加新学生并返回成功状态\ndef test_add_student_success(manager):\n    ok, msg = manager.add_student(\"S001\", \"张三\")\n    assert ok is True\n    assert \"添加成功\" in msg\n    assert \"S001\" in manager.students\n    assert manager.students[\"S001\"] == \"张三\"\n\n\n# 2. 验证成功录入0分、100分等边界成绩\ndef test_add_score_boundary_0(manager):\n    manager.add_student(\"S001\", \"张三\")\n    ok, msg = manager.add_score(\"S001\", 0)\n    assert ok is True\n    assert \"录入成功\" in msg\n    assert 0 in manager.scores[\"S001\"]\n\n\ndef test_add_score_boundary_100(manager):\n    manager.add_student(\"S001\", \"张三\")\n    ok, msg = manager.add_score(\"S001\", 100)\n    assert ok is True\n    assert \"录入成功\" in msg\n    assert 100 in manager.scores[\"S001\"]\n\n\ndef test_add_score_boundary_50(manager):\n    manager.add_student(\"S001\", \"张三\")\n    ok, msg = manager.add_score(\"S001\", 50)\n    assert ok is True\n\n\n# 3. 验证录入-1分或101分时系统拒绝并给出错误提示\ndef test_add_score_below_0(manager):\n    manager.add_student(\"S001\", \"张三\")\n    ok, msg = manager.add_score(\"S001\", -1)\n    assert ok is False\n    assert \"0到100\" in msg\n\n\ndef test_add_score_above_100(manager):\n    manager.add_student(\"S001\", \"张三\")\n    ok, msg = manager.add_score(\"S001\", 101)\n    assert ok is False\n    assert \"0到100\" in msg\n\n\ndef test_add_score_negative(manager):\n    manager.add_student(\"S001\", \"张三\")\n    ok, msg = manager.add_score(\"S001\", -50)\n    assert ok is False\n\n\ndef test_add_score_over_100(manager):\n    manager.add_student(\"S001\", \"张三\")\n    ok, msg = manager.add_score(\"S001\", 200)\n    assert ok is False\n\n\n# 4. 验证成功计算并返回有多条成绩记录学生的正确平均分\ndef test_get_average_multiple_scores(manager):\n    manager.add_student(\"S001\", \"张三\")\n    manager.add_score(\"S001\", 80)\n    manager.add_score(\"S001\", 90)\n    manager.add_score(\"S001\", 100)\n    avg, msg = manager.get_average(\"S001\")\n    assert avg == pytest.approx(90.0)\n    assert \"90.00\" in msg\n\n\ndef test_get_average_single_score(manager):\n    manager.add_student(\"S001\", \"张三\")\n    manager.add_score(\"S001\", 75)\n    avg, msg = manager.get_average(\"S001\")\n    assert avg == pytest.approx(75.0)\n\n\ndef test_get_average_float_result(manager):\n    manager.add_student(\"S001\", \"张三\")\n    manager.add_score(\"S001\", 80)\n    manager.add_score(\"S001\", 81)\n    avg, msg = manager.get_average(\"S001\")\n    assert avg == pytest.approx(80.5)\n\n\n# 5. 验证查询无成绩学生时返回合理的提示或默认值\ndef test_get_average_no_scores(manager):\n    manager.add_student(\"S001\", \"张三\")\n    avg, msg = manager.get_average(\"S001\")\n    assert avg is None\n    assert \"暂无成绩\" in msg\n\n\n# 6. 验证查询不存在学生时返回明确的错误提示\ndef test_get_average_nonexistent_student(manager):\n    avg, msg = manager.get_average(\"S999\")\n    assert avg is None\n    assert \"不存在\" in msg\n\n\n# 7. 验证重复添加相同学生时系统拒绝并提示已存在\ndef test_add_duplicate_student(manager):\n    manager.add_student(\"S001\", \"张三\")\n    ok, msg = manager.add_student(\"S001\", \"张三\")\n    assert ok is False\n    assert \"已存在\" in msg\n\n\ndef test_add_duplicate_student_different_name(manager):\n    manager.add_student(\"S001\", \"张三\")\n    ok, msg = manager.add_student(\"S001\", \"李四\")\n    assert ok is False\n    assert \"已存在\" in msg\n\n\n# 8. 验证为不存在学生录入成绩时系统拒绝并提示学生不存在\ndef test_add_score_nonexistent_student(manager):\n    ok, msg = manager.add_score(\"S999\", 85)\n    assert ok is False\n    assert \"不存在\" in msg\n\n\n# 额外测试：多个学生独立管理\ndef test_multiple_students_independent(manager):\n    manager.add_student(\"S001\", \"张三\")\n    manager.add_student(\"S002\", \"李四\")\n    manager.add_score(\"S001\", 80)\n    manager.add_score(\"S001\", 90)\n    manager.add_score(\"S002\", 60)\n    manager.add_score(\"S002\", 70)\n    avg1, _ = manager.get_average(\"S001\")\n    avg2, _ = manager.get_average(\"S002\")\n    assert avg1 == pytest.approx(85.0)\n    assert avg2 == pytest.approx(65.0)\n"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 17,
+        "passed_tests": 17,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".................                                                        [100%]\n17 passed in 0.07s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9taab4cb",
+        "total_lines": 216,
+        "repo_mode": false
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件内存成绩管理系统",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 17,
+            "passed_tests": 17,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".................                                                        [100%]\n17 passed in 0.07s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9taab4cb",
+            "total_lines": 216,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "All syntax checks and pytest tests passed.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": [],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  },
+  {
+    "sample_id": "expense_tracker",
+    "source": "custom",
+    "method": "Ours",
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 149.1688,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 24,
+      "passed_tests": 24,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "........................                                                 [100%]\n24 passed in 0.10s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_oq9ky22h",
+      "total_lines": 282,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行记账系统",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 24,
+          "passed_tests": 24,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "........................                                                 [100%]\n24 passed in 0.10s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_oq9ky22h",
+          "total_lines": 282,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额、列出所有交易记录。金额必须为正数。",
+    "raw_result": {
+      "success": true,
+      "requirement": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额、列出所有交易记录。金额必须为正数。",
+      "requirement_analysis": {
+        "summary": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额和列出所有交易记录，且要求交易金额必须为正数。",
+        "functional_requirements": [
+          "添加收入记录",
+          "添加支出记录",
+          "查询当前余额",
+          "列出所有交易记录"
+        ],
+        "inputs": [
+          "交易类型（收入或支出）",
+          "交易金额"
+        ],
+        "outputs": [
+          "交易添加结果（成功或失败提示）",
+          "当前余额数值",
+          "所有交易记录列表"
+        ],
+        "constraints": [
+          "交易金额必须严格大于0（正数）",
+          "余额计算需准确反映所有收入和支出的累加结果"
+        ],
+        "edge_cases": [
+          "输入金额为0",
+          "输入金额为负数",
+          "输入金额为非数字格式（如字母、特殊字符）",
+          "系统初始状态（无任何交易记录）下查询余额和列出记录",
+          "支出金额大于当前系统总余额（是否允许透支或需拦截）"
+        ],
+        "testable_points": [
+          "验证添加合法正数收入后，余额正确增加",
+          "验证添加合法正数支出后，余额正确减少",
+          "验证输入金额为0时，系统拒绝添加并给出提示",
+          "验证输入金额为负数时，系统拒绝添加并给出提示",
+          "验证输入非数字金额时，系统拒绝添加并给出提示",
+          "验证无交易记录时，查询余额返回0",
+          "验证无交易记录时，列出交易记录返回空列表",
+          "验证多次收支操作后，列出所有交易记录完整且准确",
+          "验证多次收支操作后，查询余额计算结果正确"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行记账系统",
+        "description": "将所有业务逻辑、数据状态和命令行交互封装在一个单一的 Python 脚本中。使用内存列表存储交易记录，通过标准输入输出进行交互。适合快速验证和极简需求，无需任何外部依赖。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "添加收入记录",
+          "添加支出记录",
+          "查询当前余额",
+          "列出所有交易记录"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.0,
+        "initial_score": 1.0
+      },
+      "final_files": {
+        "main.py": "class AccountingSystem:\n    \"\"\"简单记账系统\"\"\"\n\n    def __init__(self):\n        self._transactions = []\n\n    def _validate_amount(self, amount):\n        \"\"\"验证金额是否为正数\"\"\"\n        if isinstance(amount, bool) or not isinstance(amount, (int, float)):\n            raise ValueError(\"金额必须为数字\")\n        if amount <= 0:\n            raise ValueError(\"金额必须为正数\")\n\n    def add_income(self, amount):\n        \"\"\"添加收入记录\"\"\"\n        self._validate_amount(amount)\n        self._transactions.append({\"type\": \"income\", \"amount\": amount})\n        return True\n\n    def add_expense(self, amount):\n        \"\"\"添加支出记录\"\"\"\n        self._validate_amount(amount)\n        self._transactions.append({\"type\": \"expense\", \"amount\": amount})\n        return True\n\n    def get_balance(self):\n        \"\"\"查询当前余额\"\"\"\n        balance = 0\n        for t in self._transactions:\n            if t[\"type\"] == \"income\":\n                balance += t[\"amount\"]\n            elif t[\"type\"] == \"expense\":\n                balance -= t[\"amount\"]\n        return balance\n\n    def list_transactions(self):\n        \"\"\"列出所有交易记录\"\"\"\n        return list(self._transactions)\n\n\ndef main():\n    system = AccountingSystem()\n    print(\"=== 简单记账系统 ===\")\n    print(\"1. 添加收入\")\n    print(\"2. 添加支出\")\n    print(\"3. 查询余额\")\n    print(\"4. 列出所有交易\")\n    print(\"5. 退出\")\n\n    while True:\n        choice = input(\"\\n请选择操作 (1-5): \")\n        if choice == \"1\":\n            try:\n                amount = float(input(\"请输入收入金额: \"))\n                system.add_income(amount)\n                print(f\"成功添加收入: {amount}\")\n            except ValueError as e:\n                print(f\"错误: {e}\")\n        elif choice == \"2\":\n            try:\n                amount = float(input(\"请输入支出金额: \"))\n                system.add_expense(amount)\n                print(f\"成功添加支出: {amount}\")\n            except ValueError as e:\n                print(f\"错误: {e}\")\n        elif choice == \"3\":\n            print(f\"当前余额: {system.get_balance()}\")\n        elif choice == \"4\":\n            transactions = system.list_transactions()\n            if not transactions:\n                print(\"暂无交易记录\")\n            else:\n                for i, t in enumerate(transactions, 1):\n                    print(f\"{i}. {t['type']}: {t['amount']}\")\n        elif choice == \"5\":\n            print(\"再见!\")\n            break\n        else:\n            print(\"无效选择，请重新输入\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "test_main.py": "import pytest\nfrom main import AccountingSystem\n\n\nclass TestAddIncome:\n    \"\"\"测试添加收入功能\"\"\"\n\n    def test_add_income_positive_integer(self):\n        \"\"\"验证添加合法正数整数收入后，余额正确增加\"\"\"\n        system = AccountingSystem()\n        system.add_income(100)\n        assert system.get_balance() == 100\n\n    def test_add_income_positive_float(self):\n        \"\"\"验证添加合法正数浮点收入后，余额正确增加\"\"\"\n        system = AccountingSystem()\n        system.add_income(99.99)\n        assert system.get_balance() == 99.99\n\n    def test_add_income_multiple(self):\n        \"\"\"验证多次添加收入后余额正确累加\"\"\"\n        system = AccountingSystem()\n        system.add_income(100)\n        system.add_income(200)\n        system.add_income(50.5)\n        assert system.get_balance() == 350.5\n\n\nclass TestAddExpense:\n    \"\"\"测试添加支出功能\"\"\"\n\n    def test_add_expense_positive_integer(self):\n        \"\"\"验证添加合法正数整数支出后，余额正确减少\"\"\"\n        system = AccountingSystem()\n        system.add_income(500)\n        system.add_expense(200)\n        assert system.get_balance() == 300\n\n    def test_add_expense_positive_float(self):\n        \"\"\"验证添加合法正数浮点支出后，余额正确减少\"\"\"\n        system = AccountingSystem()\n        system.add_income(100)\n        system.add_expense(33.33)\n        assert abs(system.get_balance() - 66.67) < 1e-9\n\n\nclass TestInvalidAmount:\n    \"\"\"测试非法金额输入\"\"\"\n\n    def test_add_income_zero(self):\n        \"\"\"验证输入金额为0时，系统拒绝添加\"\"\"\n        system = AccountingSystem()\n        with pytest.raises(ValueError, match=\"金额必须为正数\"):\n            system.add_income(0)\n\n    def test_add_expense_zero(self):\n        \"\"\"验证支出金额为0时，系统拒绝添加\"\"\"\n        system = AccountingSystem()\n        with pytest.raises(ValueError, match=\"金额必须为正数\"):\n            system.add_expense(0)\n\n    def test_add_income_negative(self):\n        \"\"\"验证输入金额为负数时，系统拒绝添加\"\"\"\n        system = AccountingSystem()\n        with pytest.raises(ValueError, match=\"金额必须为正数\"):\n            system.add_income(-100)\n\n    def test_add_expense_negative(self):\n        \"\"\"验证支出金额为负数时，系统拒绝添加\"\"\"\n        system = AccountingSystem()\n        with pytest.raises(ValueError, match=\"金额必须为正数\"):\n            system.add_expense(-50)\n\n    def test_add_income_string(self):\n        \"\"\"验证输入非数字金额（字符串）时，系统拒绝添加\"\"\"\n        system = AccountingSystem()\n        with pytest.raises(ValueError, match=\"金额必须为数字\"):\n            system.add_income(\"abc\")\n\n    def test_add_expense_string(self):\n        \"\"\"验证支出非数字金额（字符串）时，系统拒绝添加\"\"\"\n        system = AccountingSystem()\n        with pytest.raises(ValueError, match=\"金额必须为数字\"):\n            system.add_expense(\"xyz\")\n\n    def test_add_income_special_chars(self):\n        \"\"\"验证输入特殊字符时，系统拒绝添加\"\"\"\n        system = AccountingSystem()\n        with pytest.raises(ValueError, match=\"金额必须为数字\"):\n            system.add_income(\"@#$\")\n\n    def test_add_income_none(self):\n        \"\"\"验证输入None时，系统拒绝添加\"\"\"\n        system = AccountingSystem()\n        with pytest.raises(ValueError, match=\"金额必须为数字\"):\n            system.add_income(None)\n\n    def test_add_income_list(self):\n        \"\"\"验证输入列表时，系统拒绝添加\"\"\"\n        system = AccountingSystem()\n        with pytest.raises(ValueError, match=\"金额必须为数字\"):\n            system.add_income([100])\n\n\nclass TestInitialBalance:\n    \"\"\"测试初始状态\"\"\"\n\n    def test_initial_balance_is_zero(self):\n        \"\"\"验证无交易记录时，查询余额返回0\"\"\"\n        system = AccountingSystem()\n        assert system.get_balance() == 0\n\n    def test_initial_transactions_empty(self):\n        \"\"\"验证无交易记录时，列出交易记录返回空列表\"\"\"\n        system = AccountingSystem()\n        assert system.list_transactions() == []\n\n\nclass TestListTransactions:\n    \"\"\"测试列出交易记录\"\"\"\n\n    def test_list_transactions_after_income(self):\n        \"\"\"验证添加收入后，交易记录正确\"\"\"\n        system = AccountingSystem()\n        system.add_income(100)\n        transactions = system.list_transactions()\n        assert len(transactions) == 1\n        assert transactions[0][\"type\"] == \"income\"\n        assert transactions[0][\"amount\"] == 100\n\n    def test_list_transactions_after_expense(self):\n        \"\"\"验证添加支出后，交易记录正确\"\"\"\n        system = AccountingSystem()\n        system.add_expense(50)\n        transactions = system.list_transactions()\n        assert len(transactions) == 1\n        assert transactions[0][\"type\"] == \"expense\"\n        assert transactions[0][\"amount\"] == 50\n\n    def test_list_transactions_multiple_operations(self):\n        \"\"\"验证多次收支操作后，列出所有交易记录完整且准确\"\"\"\n        system = AccountingSystem()\n        system.add_income(1000)\n        system.add_expense(200)\n        system.add_income(500)\n        system.add_expense(100)\n\n        transactions = system.list_transactions()\n        assert len(transactions) == 4\n        assert transactions[0] == {\"type\": \"income\", \"amount\": 1000}\n        assert transactions[1] == {\"type\": \"expense\", \"amount\": 200}\n        assert transactions[2] == {\"type\": \"income\", \"amount\": 500}\n        assert transactions[3] == {\"type\": \"expense\", \"amount\": 100}\n\n    def test_list_transactions_returns_copy(self):\n        \"\"\"验证返回的交易列表是副本，修改不影响内部状态\"\"\"\n        system = AccountingSystem()\n        system.add_income(100)\n        transactions = system.list_transactions()\n        transactions.clear()\n        assert len(system.list_transactions()) == 1\n\n\nclass TestBalanceCalculation:\n    \"\"\"测试余额计算\"\"\"\n\n    def test_balance_after_multiple_operations(self):\n        \"\"\"验证多次收支操作后，查询余额计算结果正确\"\"\"\n        system = AccountingSystem()\n        system.add_income(1000)\n        system.add_expense(200)\n        system.add_income(500)\n        system.add_expense(100)\n        assert system.get_balance() == 1200\n\n    def test_balance_with_floats(self):\n        \"\"\"验证浮点数金额余额计算正确\"\"\"\n        system = AccountingSystem()\n        system.add_income(100.50)\n        system.add_expense(30.25)\n        assert abs(system.get_balance() - 70.25) < 1e-9\n\n    def test_balance_not_affected_by_failed_operations(self):\n        \"\"\"验证失败的操作不影响余额\"\"\"\n        system = AccountingSystem()\n        system.add_income(100)\n        with pytest.raises(ValueError):\n            system.add_income(-50)\n        with pytest.raises(ValueError):\n            system.add_expense(0)\n        assert system.get_balance() == 100\n\n    def test_transactions_not_affected_by_failed_operations(self):\n        \"\"\"验证失败的操作不影响交易记录\"\"\"\n        system = AccountingSystem()\n        system.add_income(100)\n        with pytest.raises(ValueError):\n            system.add_income(-50)\n        assert len(system.list_transactions()) == 1\n"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 24,
+        "passed_tests": 24,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "........................                                                 [100%]\n24 passed in 0.10s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_oq9ky22h",
+        "total_lines": 282,
+        "repo_mode": false
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件命令行记账系统",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 24,
+            "passed_tests": 24,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": "........................                                                 [100%]\n24 passed in 0.10s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_oq9ky22h",
+            "total_lines": 282,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "All syntax checks and pytest tests passed.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": [],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  },
+  {
+    "sample_id": "contact_manager",
+    "source": "custom",
+    "method": "Ours",
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 181.7151,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 29,
+      "passed_tests": 29,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".............................                                            [100%]\n29 passed in 0.18s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_tsk57qux",
+      "total_lines": 421,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的面向对象联系人管理器",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 29,
+          "passed_tests": 29,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".............................                                            [100%]\n29 passed in 0.18s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_tsk57qux",
+          "total_lines": 421,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "实现一个联系人管理器，支持添加联系人、删除联系人、根据姓名查询联系人、列出所有联系人。",
+    "raw_result": {
+      "success": true,
+      "requirement": "实现一个联系人管理器，支持添加联系人、删除联系人、根据姓名查询联系人、列出所有联系人。",
+      "requirement_analysis": {
+        "summary": "实现一个基础的联系人管理器，提供联系人的添加、删除、按姓名查询以及列表展示功能。",
+        "functional_requirements": [
+          "添加联系人",
+          "删除联系人",
+          "根据姓名查询联系人",
+          "列出所有联系人"
+        ],
+        "inputs": [
+          "联系人详细信息（如姓名、电话等）用于添加操作",
+          "联系人标识（如姓名或唯一ID）用于删除操作",
+          "查询关键字（姓名）用于查询操作"
+        ],
+        "outputs": [
+          "操作执行结果的状态反馈（成功或失败提示）",
+          "匹配查询条件的联系人信息或列表",
+          "系统中所有联系人的完整列表"
+        ],
+        "constraints": [
+          "联系人核心信息（如姓名）不能为空",
+          "系统需保证内存或持久化数据中联系人状态的一致性",
+          "需明确同名联系人的处理规则（如是否允许重名）"
+        ],
+        "edge_cases": [
+          "添加系统中已存在的联系人（重复添加）",
+          "删除系统中不存在的联系人",
+          "查询系统中不存在的姓名",
+          "在联系人列表为空时执行查询或列出操作",
+          "系统中存在多个同名联系人时，执行按姓名查询或删除操作",
+          "输入包含特殊字符或超长字符串的联系人信息"
+        ],
+        "testable_points": [
+          "验证添加有效联系人后，该联系人能成功存入并可被列出",
+          "验证删除已存在的联系人后，该联系人从列表中彻底移除",
+          "验证根据姓名查询能准确返回匹配的联系人信息",
+          "验证列出所有联系人功能能返回当前系统中的全部联系人",
+          "验证重复添加同一联系人时，系统能给出正确的错误提示或覆盖处理",
+          "验证删除不存在的联系人时，系统能给出明确的未找到提示",
+          "验证查询无匹配结果时，系统返回空列表或相应提示",
+          "验证在无任何联系人时，查询和列出功能不会崩溃并返回合理结果",
+          "验证输入空姓名或无效格式信息时，系统能拦截并提示错误"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_2",
+        "plan_name": "基于类的面向对象联系人管理器",
+        "description": "采用面向对象设计，定义 Contact 数据类和 ContactManager 管理类。ContactManager 封装所有增删查改的核心业务逻辑及数据校验，CLI 交互层仅负责调用管理类方法并格式化输出。支持 JSON 文件持久化。",
+        "architecture": "simple_class_based",
+        "covered_requirements": [
+          "添加联系人",
+          "删除联系人",
+          "根据姓名查询联系人",
+          "列出所有联系人"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.0,
+        "initial_score": 1.0
+      },
+      "final_files": {
+        "main.py": "import json\nimport os\n\n\nclass Contact:\n    \"\"\"联系人数据类\"\"\"\n\n    def __init__(self, name, phone, email=\"\"):\n        self.name = name\n        self.phone = phone\n        self.email = email\n\n    def to_dict(self):\n        return {\"name\": self.name, \"phone\": self.phone, \"email\": self.email}\n\n    @classmethod\n    def from_dict(cls, data):\n        return cls(data[\"name\"], data[\"phone\"], data.get(\"email\", \"\"))\n\n    def __eq__(self, other):\n        if not isinstance(other, Contact):\n            return False\n        return (self.name == other.name and\n                self.phone == other.phone and\n                self.email == other.email)\n\n    def __repr__(self):\n        return f\"Contact(name={self.name!r}, phone={self.phone!r}, email={self.email!r})\"\n\n\nclass ContactManager:\n    \"\"\"联系人管理器，支持增删查及持久化\"\"\"\n\n    def __init__(self, filepath=\"contacts.json\"):\n        self.filepath = filepath\n        self.contacts = []\n        self.load()\n\n    def add_contact(self, name, phone, email=\"\"):\n        \"\"\"添加联系人。姓名和电话不能为空。返回 (success: bool, message: str)\"\"\"\n        if not name or not name.strip():\n            return False, \"错误：联系人姓名不能为空\"\n        if not phone or not phone.strip():\n            return False, \"错误：联系人电话不能为空\"\n\n        name = name.strip()\n        phone = phone.strip()\n        email = email.strip() if email else \"\"\n\n        # 检查是否已存在完全相同的联系人（姓名+电话相同）\n        for c in self.contacts:\n            if c.name == name and c.phone == phone:\n                return False, f\"错误：联系人 '{name}' (电话: {phone}) 已存在\"\n\n        contact = Contact(name, phone, email)\n        self.contacts.append(contact)\n        self.save()\n        return True, f\"成功：已添加联系人 '{name}'\"\n\n    def delete_contact(self, name):\n        \"\"\"根据姓名删除联系人（删除所有同名联系人）。返回 (success: bool, message: str, deleted_count: int)\"\"\"\n        if not name or not name.strip():\n            return False, \"错误：姓名不能为空\", 0\n\n        name = name.strip()\n        original_count = len(self.contacts)\n        self.contacts = [c for c in self.contacts if c.name != name]\n        deleted_count = original_count - len(self.contacts)\n\n        if deleted_count == 0:\n            return False, f\"未找到：没有找到姓名为 '{name}' 的联系人\", 0\n\n        self.save()\n        return True, f\"成功：已删除 {deleted_count} 个姓名为 '{name}' 的联系人\", deleted_count\n\n    def search_by_name(self, name):\n        \"\"\"根据姓名查询联系人，返回匹配的联系人列表\"\"\"\n        if not name or not name.strip():\n            return []\n\n        name = name.strip()\n        return [c for c in self.contacts if c.name == name]\n\n    def list_all_contacts(self):\n        \"\"\"返回所有联系人的列表（副本）\"\"\"\n        return list(self.contacts)\n\n    def save(self):\n        \"\"\"将联系人数据持久化到 JSON 文件\"\"\"\n        data = [c.to_dict() for c in self.contacts]\n        with open(self.filepath, \"w\", encoding=\"utf-8\") as f:\n            json.dump(data, f, ensure_ascii=False, indent=2)\n\n    def load(self):\n        \"\"\"从 JSON 文件加载联系人数据\"\"\"\n        if os.path.exists(self.filepath):\n            try:\n                with open(self.filepath, \"r\", encoding=\"utf-8\") as f:\n                    data = json.load(f)\n                self.contacts = [Contact.from_dict(d) for d in data]\n            except (json.JSONDecodeError, KeyError):\n                self.contacts = []\n        else:\n            self.contacts = []\n\n    def clear(self):\n        \"\"\"清空所有联系人（用于测试）\"\"\"\n        self.contacts = []\n        self.save()\n\n\ndef main():\n    \"\"\"CLI 入口\"\"\"\n    manager = ContactManager()\n\n    while True:\n        print(\"\\n===== 联系人管理器 =====\")\n        print(\"1. 添加联系人\")\n        print(\"2. 删除联系人\")\n        print(\"3. 查询联系人\")\n        print(\"4. 列出所有联系人\")\n        print(\"5. 退出\")\n\n        choice = input(\"请选择操作 (1-5): \").strip()\n\n        if choice == \"1\":\n            name = input(\"请输入姓名: \").strip()\n            phone = input(\"请输入电话: \").strip()\n            email = input(\"请输入邮箱 (可选): \").strip()\n            success, msg = manager.add_contact(name, phone, email)\n            print(msg)\n\n        elif choice == \"2\":\n            name = input(\"请输入要删除的联系人姓名: \").strip()\n            success, msg, count = manager.delete_contact(name)\n            print(msg)\n\n        elif choice == \"3\":\n            name = input(\"请输入要查询的姓名: \").strip()\n            results = manager.search_by_name(name)\n            if results:\n                print(f\"找到 {len(results)} 个匹配的联系人:\")\n                for c in results:\n                    print(f\"  姓名: {c.name}, 电话: {c.phone}, 邮箱: {c.email}\")\n            else:\n                print(\"未找到匹配的联系人\")\n\n        elif choice == \"4\":\n            contacts = manager.list_all_contacts()\n            if contacts:\n                print(f\"共有 {len(contacts)} 个联系人:\")\n                for c in contacts:\n                    print(f\"  姓名: {c.name}, 电话: {c.phone}, 邮箱: {c.email}\")\n            else:\n                print(\"联系人列表为空\")\n\n        elif choice == \"5\":\n            print(\"再见！\")\n            break\n\n        else:\n            print(\"无效选择，请重新输入\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "test_main.py": "import os\nimport pytest\nfrom main import Contact, ContactManager\n\n\n@pytest.fixture\ndef manager(tmp_path):\n    \"\"\"创建一个使用临时文件的 ContactManager 实例\"\"\"\n    filepath = str(tmp_path / \"test_contacts.json\")\n    mgr = ContactManager(filepath=filepath)\n    return mgr\n\n\n# === 测试添加联系人 ===\n\nclass TestAddContact:\n    def test_add_valid_contact(self, manager):\n        \"\"\"验证添加有效联系人后，该联系人能成功存入并可被列出\"\"\"\n        success, msg = manager.add_contact(\"张三\", \"13800138000\", \"zhangsan@example.com\")\n        assert success is True\n        assert \"成功\" in msg\n\n        contacts = manager.list_all_contacts()\n        assert len(contacts) == 1\n        assert contacts[0].name == \"张三\"\n        assert contacts[0].phone == \"13800138000\"\n        assert contacts[0].email == \"zhangsan@example.com\"\n\n    def test_add_contact_without_email(self, manager):\n        \"\"\"添加联系人时邮箱为可选\"\"\"\n        success, msg = manager.add_contact(\"李四\", \"13900139000\")\n        assert success is True\n        contacts = manager.list_all_contacts()\n        assert len(contacts) == 1\n        assert contacts[0].email == \"\"\n\n    def test_add_multiple_contacts(self, manager):\n        \"\"\"可以添加多个不同的联系人\"\"\"\n        manager.add_contact(\"张三\", \"13800138000\")\n        manager.add_contact(\"李四\", \"13900139000\")\n        manager.add_contact(\"王五\", \"13700137000\")\n        contacts = manager.list_all_contacts()\n        assert len(contacts) == 3\n\n    def test_add_duplicate_contact(self, manager):\n        \"\"\"验证重复添加同一联系人时，系统能给出正确的错误提示\"\"\"\n        manager.add_contact(\"张三\", \"13800138000\")\n        success, msg = manager.add_contact(\"张三\", \"13800138000\")\n        assert success is False\n        assert \"已存在\" in msg\n\n    def test_add_same_name_different_phone(self, manager):\n        \"\"\"同名但不同电话的联系人应被视为不同联系人\"\"\"\n        success1, _ = manager.add_contact(\"张三\", \"13800138000\")\n        success2, _ = manager.add_contact(\"张三\", \"13900139000\")\n        assert success1 is True\n        assert success2 is True\n        contacts = manager.list_all_contacts()\n        assert len(contacts) == 2\n\n    def test_add_empty_name(self, manager):\n        \"\"\"验证输入空姓名时，系统能拦截并提示错误\"\"\"\n        success, msg = manager.add_contact(\"\", \"13800138000\")\n        assert success is False\n        assert \"姓名不能为空\" in msg\n\n    def test_add_whitespace_name(self, manager):\n        \"\"\"姓名只包含空格时应视为空\"\"\"\n        success, msg = manager.add_contact(\"   \", \"13800138000\")\n        assert success is False\n        assert \"姓名不能为空\" in msg\n\n    def test_add_empty_phone(self, manager):\n        \"\"\"电话不能为空\"\"\"\n        success, msg = manager.add_contact(\"张三\", \"\")\n        assert success is False\n        assert \"电话不能为空\" in msg\n\n    def test_add_contact_with_special_characters(self, manager):\n        \"\"\"输入包含特殊字符的联系人信息\"\"\"\n        success, msg = manager.add_contact(\"O'Brien\", \"123-456-7890\", \"obrien@test.com\")\n        assert success is True\n        contacts = manager.list_all_contacts()\n        assert len(contacts) == 1\n        assert contacts[0].name == \"O'Brien\"\n\n\n# === 测试删除联系人 ===\n\nclass TestDeleteContact:\n    def test_delete_existing_contact(self, manager):\n        \"\"\"验证删除已存在的联系人后，该联系人从列表中彻底移除\"\"\"\n        manager.add_contact(\"张三\", \"13800138000\")\n        success, msg, count = manager.delete_contact(\"张三\")\n        assert success is True\n        assert count == 1\n        contacts = manager.list_all_contacts()\n        assert len(contacts) == 0\n\n    def test_delete_nonexistent_contact(self, manager):\n        \"\"\"验证删除不存在的联系人时，系统能给出明确的未找到提示\"\"\"\n        success, msg, count = manager.delete_contact(\"不存在的人\")\n        assert success is False\n        assert \"未找到\" in msg\n        assert count == 0\n\n    def test_delete_multiple_same_name_contacts(self, manager):\n        \"\"\"系统中存在多个同名联系人时，删除操作应删除所有同名联系人\"\"\"\n        manager.add_contact(\"张三\", \"13800138000\")\n        manager.add_contact(\"张三\", \"13900139000\")\n        success, msg, count = manager.delete_contact(\"张三\")\n        assert success is True\n        assert count == 2\n        contacts = manager.list_all_contacts()\n        assert len(contacts) == 0\n\n    def test_delete_empty_name(self, manager):\n        \"\"\"删除时姓名为空应返回错误\"\"\"\n        success, msg, count = manager.delete_contact(\"\")\n        assert success is False\n        assert \"姓名不能为空\" in msg\n\n    def test_delete_preserves_other_contacts(self, manager):\n        \"\"\"删除某个联系人不应影响其他联系人\"\"\"\n        manager.add_contact(\"张三\", \"13800138000\")\n        manager.add_contact(\"李四\", \"13900139000\")\n        manager.delete_contact(\"张三\")\n        contacts = manager.list_all_contacts()\n        assert len(contacts) == 1\n        assert contacts[0].name == \"李四\"\n\n\n# === 测试查询联系人 ===\n\nclass TestSearchContact:\n    def test_search_existing_contact(self, manager):\n        \"\"\"验证根据姓名查询能准确返回匹配的联系人信息\"\"\"\n        manager.add_contact(\"张三\", \"13800138000\", \"zhangsan@example.com\")\n        results = manager.search_by_name(\"张三\")\n        assert len(results) == 1\n        assert results[0].name == \"张三\"\n        assert results[0].phone == \"13800138000\"\n\n    def test_search_multiple_matches(self, manager):\n        \"\"\"查询同名联系人应返回所有匹配结果\"\"\"\n        manager.add_contact(\"张三\", \"13800138000\")\n        manager.add_contact(\"张三\", \"13900139000\")\n        results = manager.search_by_name(\"张三\")\n        assert len(results) == 2\n\n    def test_search_nonexistent_contact(self, manager):\n        \"\"\"验证查询无匹配结果时，系统返回空列表\"\"\"\n        manager.add_contact(\"张三\", \"13800138000\")\n        results = manager.search_by_name(\"李四\")\n        assert len(results) == 0\n        assert results == []\n\n    def test_search_empty_name(self, manager):\n        \"\"\"查询空姓名应返回空列表\"\"\"\n        results = manager.search_by_name(\"\")\n        assert results == []\n\n    def test_search_in_empty_list(self, manager):\n        \"\"\"验证在无任何联系人时，查询功能不会崩溃并返回空列表\"\"\"\n        results = manager.search_by_name(\"张三\")\n        assert results == []\n\n\n# === 测试列出所有联系人 ===\n\nclass TestListAllContacts:\n    def test_list_all_contacts(self, manager):\n        \"\"\"验证列出所有联系人功能能返回当前系统中的全部联系人\"\"\"\n        manager.add_contact(\"张三\", \"13800138000\")\n        manager.add_contact(\"李四\", \"13900139000\")\n        manager.add_contact(\"王五\", \"13700137000\")\n        contacts = manager.list_all_contacts()\n        assert len(contacts) == 3\n        names = [c.name for c in contacts]\n        assert \"张三\" in names\n        assert \"李四\" in names\n        assert \"王五\" in names\n\n    def test_list_empty_contacts(self, manager):\n        \"\"\"验证在无任何联系人时，列出功能不会崩溃并返回空列表\"\"\"\n        contacts = manager.list_all_contacts()\n        assert contacts == []\n\n    def test_list_returns_copy(self, manager):\n        \"\"\"list_all_contacts 应返回列表副本，修改副本不影响内部数据\"\"\"\n        manager.add_contact(\"张三\", \"13800138000\")\n        contacts = manager.list_all_contacts()\n        contacts.clear()\n        assert len(manager.list_all_contacts()) == 1\n\n\n# === 测试持久化 ===\n\nclass TestPersistence:\n    def test_save_and_load(self, tmp_path):\n        \"\"\"验证数据持久化：保存后重新加载数据应一致\"\"\"\n        filepath = str(tmp_path / \"test_contacts.json\")\n        mgr1 = ContactManager(filepath=filepath)\n        mgr1.add_contact(\"张三\", \"13800138000\", \"zhangsan@example.com\")\n        mgr1.add_contact(\"李四\", \"13900139000\")\n\n        # 创建新的管理器实例，从同一文件加载\n        mgr2 = ContactManager(filepath=filepath)\n        contacts = mgr2.list_all_contacts()\n        assert len(contacts) == 2\n        assert contacts[0].name == \"张三\"\n        assert contacts[1].name == \"李四\"\n\n    def test_load_nonexistent_file(self, tmp_path):\n        \"\"\"加载不存在的文件时应初始化为空列表\"\"\"\n        filepath = str(tmp_path / \"nonexistent.json\")\n        mgr = ContactManager(filepath=filepath)\n        assert mgr.list_all_contacts() == []\n\n\n# === 测试 Contact 类 ===\n\nclass TestContact:\n    def test_contact_creation(self):\n        \"\"\"Contact 对象正确创建\"\"\"\n        c = Contact(\"张三\", \"13800138000\", \"zhangsan@example.com\")\n        assert c.name == \"张三\"\n        assert c.phone == \"13800138000\"\n        assert c.email == \"zhangsan@example.com\"\n\n    def test_contact_to_dict(self):\n        \"\"\"Contact 转字典\"\"\"\n        c = Contact(\"张三\", \"13800138000\", \"zhangsan@example.com\")\n        d = c.to_dict()\n        assert d == {\"name\": \"张三\", \"phone\": \"13800138000\", \"email\": \"zhangsan@example.com\"}\n\n    def test_contact_from_dict(self):\n        \"\"\"从字典创建 Contact\"\"\"\n        d = {\"name\": \"张三\", \"phone\": \"13800138000\", \"email\": \"zhangsan@example.com\"}\n        c = Contact.from_dict(d)\n        assert c.name == \"张三\"\n        assert c.phone == \"13800138000\"\n        assert c.email == \"zhangsan@example.com\"\n\n    def test_contact_equality(self):\n        \"\"\"相同属性的 Contact 对象应相等\"\"\"\n        c1 = Contact(\"张三\", \"13800138000\", \"zhangsan@example.com\")\n        c2 = Contact(\"张三\", \"13800138000\", \"zhangsan@example.com\")\n        assert c1 == c2\n\n    def test_contact_inequality(self):\n        \"\"\"不同属性的 Contact 对象应不相等\"\"\"\n        c1 = Contact(\"张三\", \"13800138000\")\n        c2 = Contact(\"李四\", \"13900139000\")\n        assert c1 != c2\n"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 29,
+        "passed_tests": 29,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".............................                                            [100%]\n29 passed in 0.18s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_tsk57qux",
+        "total_lines": 421,
+        "repo_mode": false
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_2",
+          "plan_name": "基于类的面向对象联系人管理器",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 29,
+            "passed_tests": 29,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".............................                                            [100%]\n29 passed in 0.18s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_tsk57qux",
+            "total_lines": 421,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "All syntax checks and pytest tests passed.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": [],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  }
+]

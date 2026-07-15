@@ -1,0 +1,49 @@
+[
+  {
+    "method": "Qwen3-Max",
+    "total_samples": 130,
+    "success_count": 109,
+    "success_rate": 0.8385,
+    "avg_test_pass_rate": 0.882,
+    "avg_plans_tried": 1.3538,
+    "avg_repair_count": 0.2846,
+    "avg_switch_count": 0.5154,
+    "avg_runtime_seconds": 52.7347,
+    "error_source_distribution": {
+      "Implementation-level Error": 160,
+      "Planning-level Error": 53
+    },
+    "error_type_distribution": {
+      "None": 109,
+      "IncompleteImplementation": 53,
+      "WrongOutput": 50,
+      "Timeout": 1
+    },
+    "suggested_decision_distribution": {
+      "success": 109,
+      "switch_plan": 54,
+      "repair_code": 50
+    },
+    "decision_distribution": {
+      "success": 109,
+      "switch_plan": 67,
+      "repair": 37
+    },
+    "severity_distribution": {
+      "small": 159,
+      "large": 54
+    },
+    "avg_confidence": 0.9148,
+    "repair_code_suggested_count": 50,
+    "switch_plan_suggested_count": 54,
+    "regenerate_tests_suggested_count": 0,
+    "timeout_count": 1,
+    "missing_symbols_count": 0,
+    "avg_history_steps": 1.6385,
+    "memory_record_count": 67,
+    "memory_hit_count": 0,
+    "avg_memory_hits_per_sample": 0.0,
+    "avg_failure_penalty": 0.0638,
+    "avg_memory_penalty": 0.0
+  }
+]

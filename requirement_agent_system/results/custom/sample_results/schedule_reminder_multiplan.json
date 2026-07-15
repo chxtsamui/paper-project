@@ -1,0 +1,308 @@
+{
+  "sample_id": "schedule_reminder",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 1,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 185.0046,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 11,
+    "passed_tests": 11,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "...........                                                              [100%]\n11 passed in 0.06s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ycltdw1d",
+    "total_lines": 331,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_with_json_persistence",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 16,
+        "passed_tests": 15,
+        "failed_tests": 1,
+        "test_pass_rate": 0.9375,
+        "stdout": ".............F..                                                         [100%]\n================================== FAILURES ===================================\n__________________________ test_query_by_date_bounds __________________________\n\n    def test_query_by_date_bounds():\n        now = datetime.now()\n        d = now.date()\n    \n        # One second before midnight of target date\n        t_before = datetime.combine(d, datetime.max.time()) - timedelta(seconds=1)\n        # One second after midnight of target date\n        t_after = datetime.combine(d, datetime.min.time()) + timedelta(seconds=1)\n    \n        # Add event just before midnight → should appear\n        add_schedule('Before Midnight', t_before.isoformat())\n        # Add event just after midnight → should appear\n        add_schedule('After Midnight', t_after.isoformat())\n        # Add event on previous day → should NOT appear\n        prev_d = d - timedelta(days=1)\n        t_prev = datetime.combine(prev_d, datetime.min.time()) + timedelta(hours=12)\n        add_schedule('Prev Day', t_prev.isoformat())\n    \n        result = query_by_date(d.isoformat())\n        assert result['success'] is True\n>       assert len(result['schedules']) == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = len([{'description': '', 'id': 'd8ccf8d2-229c-4689-ba58-b4cef0695089', 'start_time': '2026-06-08T23:59:58.999999', 'title': 'Before Midnight'}])\n\ntest_main.py:177: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_query_by_date_bounds - AssertionError: assert 1 == 2\n1 failed, 15 passed in 0.36s\n",
+        "stderr": "",
+        "error_log": ".............F..                                                         [100%]\n================================== FAILURES ===================================\n__________________________ test_query_by_date_bounds __________________________\n\n    def test_query_by_date_bounds():\n        now = datetime.now()\n        d = now.date()\n    \n        # One second before midnight of target date\n        t_before = datetime.combine(d, datetime.max.time()) - timedelta(seconds=1)\n        # One second after midnight of target date\n        t_after = datetime.combine(d, datetime.min.time()) + timedelta(seconds=1)\n    \n        # Add event just before midnight → should appear\n        add_schedule('Before Midnight', t_before.isoformat())\n        # Add event just after midnight → should appear\n        add_schedule('After Midnight', t_after.isoformat())\n        # Add event on previous day → should NOT appear\n        prev_d = d - timedelta(days=1)\n        t_prev = datetime.combine(prev_d, datetime.min.time()) + timedelta(hours=12)\n        add_schedule('Prev Day', t_prev.isoformat())\n    \n        result = query_by_date(d.isoformat())\n        assert result['success'] is True\n>       assert len(result['schedules']) == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = len([{'description': '', 'id': 'd8ccf8d2-229c-4689-ba58-b4cef0695089', 'start_time': '2026-06-08T23:59:58.999999', 'title': 'Before Midnight'}])\n\ntest_main.py:177: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_query_by_date_bounds - AssertionError: assert 1 == 2\n1 failed, 15 passed in 0.36s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9at3cyv9",
+        "total_lines": 404,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "modular_python_with_memory_and_file_fallback",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 11,
+        "passed_tests": 11,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "...........                                                              [100%]\n11 passed in 0.06s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ycltdw1d",
+        "total_lines": 331,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现日程提醒系统，支持添加日程、删除日程、按日期查询日程、列出所有日程。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现日程提醒系统，支持添加日程、删除日程、按日期查询日程、列出所有日程。",
+    "requirement_analysis": {
+      "summary": "日程提醒系统需支持日程的增删查功能，包括按日期查询和全量列出。",
+      "functional_requirements": [
+        "支持添加新日程（含标题、时间、描述等基本信息）",
+        "支持根据唯一标识或内容删除指定日程",
+        "支持按指定日期查询当日所有日程",
+        "支持列出系统中全部日程（按时间顺序排列）"
+      ],
+      "inputs": [
+        "添加日程：标题（字符串）、开始时间（ISO 8601 格式 datetime）、可选描述（字符串）",
+        "删除日程：日程ID（UUID 或整数）或匹配条件（如标题+时间）",
+        "按日期查询：日期（YYYY-MM-DD 格式字符串）",
+        "列出所有日程：无参数"
+      ],
+      "outputs": [
+        "添加日程：成功返回日程ID及创建时间；失败返回错误码及原因",
+        "删除日程：成功返回被删除日程摘要；失败返回错误码及原因",
+        "按日期查询：返回该日期下所有日程的列表（含标题、时间、描述）",
+        "列出所有日程：返回全部日程按开始时间升序排列的列表"
+      ],
+      "constraints": [
+        "日程时间必须为未来时间（不允许添加过去时刻的日程）",
+        "同一时间点允许存在多个日程",
+        "日程ID必须全局唯一",
+        "系统需保证数据在进程重启后不丢失（需持久化存储）",
+        "查询和列表操作响应时间应小于500ms（1000条以内数据）"
+      ],
+      "edge_cases": [
+        "添加重复时间但不同内容的日程",
+        "删除不存在的日程ID",
+        "查询一个没有任何日程的日期",
+        "系统中无任何日程时执行‘列出所有日程’",
+        "输入非法时间格式（如'2023-13-01'）或无效日期（如'2023-02-30'）",
+        "添加时间早于当前系统时间的日程"
+      ],
+      "testable_points": [
+        "验证添加日程后能通过ID检索到该日程",
+        "验证删除日程后无法再通过ID或日期查询到该日程",
+        "验证按日期查询结果仅包含该日期范围内的日程（00:00:00–23:59:59）",
+        "验证‘列出所有日程’结果按开始时间严格升序排列",
+        "验证添加过去时间日程时返回明确错误（如HTTP 400）",
+        "验证空日程列表返回空数组而非null或错误",
+        "验证持久化后重启应用，原有日程数据仍可查询"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "modular_python_with_memory_and_file_fallback",
+      "description": "模块化Python程序：核心逻辑（ScheduleManager）与持久化（JsonStorage）分离，支持内存模式（用于单元测试）和文件持久化（默认），无外部依赖，CLI入口独立，便于后续扩展为服务接口。",
+      "architecture": "modular_python",
+      "covered_requirements": [
+        "添加日程",
+        "删除日程",
+        "按日期查询日程",
+        "列出所有日程",
+        "日程时间必须为未来时间",
+        "日程ID全局唯一",
+        "数据进程重启后不丢失",
+        "按开始时间升序排列",
+        "空日程列表返回空数组",
+        "非法时间格式校验"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import json\nimport os\nimport uuid\nfrom datetime import datetime, date\nfrom typing import List, Dict, Optional, Any\n\n\nclass JsonStorage:\n    def __init__(self, file_path: str = 'schedules.json'):\n        self.file_path = file_path\n        self._ensure_file_exists()\n\n    def _ensure_file_exists(self):\n        if not os.path.exists(self.file_path):\n            with open(self.file_path, 'w', encoding='utf-8') as f:\n                json.dump([], f)\n\n    def load(self) -> List[Dict[str, Any]]:\n        try:\n            with open(self.file_path, 'r', encoding='utf-8') as f:\n                return json.load(f)\n        except (json.JSONDecodeError, OSError):\n            return []\n\n    def save(self, data: List[Dict[str, Any]]) -> None:\n        try:\n            with open(self.file_path, 'w', encoding='utf-8') as f:\n                json.dump(data, f, indent=2, ensure_ascii=False)\n        except OSError:\n            pass  # Best-effort persistence\n\n\nclass Schedule:\n    def __init__(self, title: str, start_time: str, description: str = ''):\n        self.id = str(uuid.uuid4())\n        self.title = title.strip()\n        self.start_time = start_time  # ISO 8601 string\n        self.description = description.strip()\n        self.created_at = datetime.now().isoformat()\n\n    def to_dict(self) -> Dict[str, Any]:\n        return {\n            'id': self.id,\n            'title': self.title,\n            'start_time': self.start_time,\n            'description': self.description,\n            'created_at': self.created_at\n        }\n\n    @classmethod\n    def from_dict(cls, data: Dict[str, Any]) -> 'Schedule':\n        s = cls(data['title'], data['start_time'], data['description'])\n        s.id = data['id']\n        s.created_at = data['created_at']\n        return s\n\n\nclass ScheduleManager:\n    def __init__(self, storage: Optional[JsonStorage] = None):\n        self.storage = storage or JsonStorage()\n        self.schedules = self._load_from_storage()\n\n    def _load_from_storage(self) -> List[Schedule]:\n        raw = self.storage.load()\n        schedules = []\n        for item in raw:\n            try:\n                # Validate required fields\n                if not all(k in item for k in ('id', 'title', 'start_time')):\n                    continue\n                # Parse and validate datetime\n                dt = datetime.fromisoformat(item['start_time'].replace('Z', '+00:00'))\n                if dt < datetime.now():\n                    continue  # Skip past schedules on load\n                schedules.append(Schedule.from_dict(item))\n            except (ValueError, TypeError):\n                continue\n        return sorted(schedules, key=lambda s: s.start_time)\n\n    def _save_to_storage(self):\n        self.storage.save([s.to_dict() for s in self.schedules])\n\n    def add_schedule(self, title: str, start_time: str, description: str = '') -> Dict[str, Any]:\n        try:\n            dt = datetime.fromisoformat(start_time.replace('Z', '+00:00'))\n        except ValueError:\n            return {'error': True, 'code': 400, 'message': 'Invalid datetime format'}\n\n        if dt < datetime.now():\n            return {'error': True, 'code': 400, 'message': 'Start time must be in the future'}\n\n        schedule = Schedule(title, start_time, description)\n        self.schedules.append(schedule)\n        self.schedules.sort(key=lambda s: s.start_time)\n        self._save_to_storage()\n        return {\n            'error': False,\n            'id': schedule.id,\n            'created_at': schedule.created_at\n        }\n\n    def delete_schedule(self, schedule_id: str) -> Dict[str, Any]:\n        original_len = len(self.schedules)\n        self.schedules = [s for s in self.schedules if s.id != schedule_id]\n        if len(self.schedules) == original_len:\n            return {'error': True, 'code': 404, 'message': 'Schedule not found'}\n        self._save_to_storage()\n        return {\n            'error': False,\n            'deleted': {'id': schedule_id}\n        }\n\n    def get_schedules_by_date(self, target_date: str) -> Dict[str, Any]:\n        try:\n            d = date.fromisoformat(target_date)\n        except ValueError:\n            return {'error': True, 'code': 400, 'message': 'Invalid date format'}\n\n        start_dt = datetime.combine(d, datetime.min.time())\n        end_dt = datetime.combine(d, datetime.max.time())\n\n        result = []\n        for s in self.schedules:\n            try:\n                s_dt = datetime.fromisoformat(s.start_time.replace('Z', '+00:00'))\n                if start_dt <= s_dt <= end_dt:\n                    result.append({\n                        'id': s.id,\n                        'title': s.title,\n                        'start_time': s.start_time,\n                        'description': s.description\n                    })\n            except ValueError:\n                continue\n\n        return {'error': False, 'schedules': result}\n\n    def list_all_schedules(self) -> Dict[str, Any]:\n        return {\n            'error': False,\n            'schedules': [\n                {\n                    'id': s.id,\n                    'title': s.title,\n                    'start_time': s.start_time,\n                    'description': s.description\n                }\n                for s in self.schedules\n            ]\n        }\n\n\n# CLI interface\nif __name__ == '__main__':\n    manager = ScheduleManager()\n\n    # Example usage (not interactive, for demo only)\n    # In real use, this would be replaced by argparse or similar\n    print('Schedule Manager CLI (non-interactive demo)')\n    print('Add example schedule...')\n    res = manager.add_schedule(\n        title='Team Meeting',\n        start_time=(datetime.now().replace(microsecond=0) + timedelta(minutes=5)).isoformat(),\n        description='Weekly sync'\n    )\n    print('Add result:', res)\n\n    print('List all:')\n    print(manager.list_all_schedules())\n\n    print('Get today\\'s schedules:')\n    today = date.today().isoformat()\n    print(manager.get_schedules_by_date(today))",
+      "test_main.py": "import os\nimport tempfile\nimport pytest\nfrom datetime import datetime, timedelta, date\nfrom main import JsonStorage, Schedule, ScheduleManager\n\n\ndef test_add_schedule_retrievable_by_id():\n    with tempfile.NamedTemporaryFile(delete=False, suffix='.json') as tmp:\n        tmp.close()\n        storage = JsonStorage(tmp.name)\n        manager = ScheduleManager(storage)\n\n        res = manager.add_schedule('Test', (datetime.now() + timedelta(hours=1)).isoformat())\n        assert not res['error']\n        sched_id = res['id']\n\n        all_schedules = manager.list_all_schedules()\n        assert not all_schedules['error']\n        assert any(s['id'] == sched_id for s in all_schedules['schedules'])\n\n\ndef test_delete_removes_from_queries():\n    with tempfile.NamedTemporaryFile(delete=False, suffix='.json') as tmp:\n        tmp.close()\n        storage = JsonStorage(tmp.name)\n        manager = ScheduleManager(storage)\n\n        future = datetime.now() + timedelta(hours=1)\n        res = manager.add_schedule('ToDelete', future.isoformat())\n        assert not res['error']\n        sched_id = res['id']\n\n        # Confirm present before deletion\n        today = date.today().isoformat()\n        before = manager.get_schedules_by_date(today)\n        assert not before['error']\n        assert len([s for s in before['schedules'] if s['id'] == sched_id]) == 1\n\n        # Delete\n        del_res = manager.delete_schedule(sched_id)\n        assert not del_res['error']\n\n        # Confirm absent after deletion\n        after = manager.get_schedules_by_date(today)\n        assert not after['error']\n        assert len([s for s in after['schedules'] if s['id'] == sched_id]) == 0\n\n        all_after = manager.list_all_schedules()\n        assert not all_after['error']\n        assert not any(s['id'] == sched_id for s in all_after['schedules'])\n\n\ndef test_get_schedules_by_date_filters_correctly():\n    with tempfile.NamedTemporaryFile(delete=False, suffix='.json') as tmp:\n        tmp.close()\n        storage = JsonStorage(tmp.name)\n        manager = ScheduleManager(storage)\n\n        now = datetime.now()\n        d1 = (now + timedelta(days=1)).replace(hour=10, minute=0, second=0, microsecond=0)\n        d2 = (now + timedelta(days=1)).replace(hour=14, minute=30, second=0, microsecond=0)\n        d3 = (now + timedelta(days=2)).replace(hour=9, minute=0, second=0, microsecond=0)\n\n        manager.add_schedule('Day1-1', d1.isoformat())\n        manager.add_schedule('Day1-2', d2.isoformat())\n        manager.add_schedule('Day2', d3.isoformat())\n\n        day1 = d1.date().isoformat()\n        result = manager.get_schedules_by_date(day1)\n        assert not result['error']\n        assert len(result['schedules']) == 2\n        titles = {s['title'] for s in result['schedules']}\n        assert titles == {'Day1-1', 'Day1-2'}\n\n\ndef test_list_all_schedules_sorted_by_start_time():\n    with tempfile.NamedTemporaryFile(delete=False, suffix='.json') as tmp:\n        tmp.close()\n        storage = JsonStorage(tmp.name)\n        manager = ScheduleManager(storage)\n\n        now = datetime.now()\n        t1 = (now + timedelta(hours=3)).isoformat()\n        t2 = (now + timedelta(hours=1)).isoformat()\n        t3 = (now + timedelta(hours=2)).isoformat()\n\n        manager.add_schedule('First', t2)\n        manager.add_schedule('Second', t3)\n        manager.add_schedule('Third', t1)\n\n        res = manager.list_all_schedules()\n        assert not res['error']\n        times = [s['start_time'] for s in res['schedules']]\n        # Should be sorted ascending\n        assert times == sorted(times)\n\n\ndef test_add_past_time_returns_error():\n    manager = ScheduleManager()\n    past = (datetime.now() - timedelta(hours=1)).isoformat()\n    res = manager.add_schedule('Past', past)\n    assert res['error'] is True\n    assert res['code'] == 400\n\n\ndef test_empty_list_returns_empty_array():\n    manager = ScheduleManager()\n    res = manager.list_all_schedules()\n    assert not res['error']\n    assert res['schedules'] == []\n\n\ndef test_persistence_across_instances():\n    with tempfile.NamedTemporaryFile(delete=False, suffix='.json') as tmp:\n        tmp.close()\n        file_path = tmp.name\n\n        # First instance\n        storage1 = JsonStorage(file_path)\n        manager1 = ScheduleManager(storage1)\n        res1 = manager1.add_schedule('Persistent', (datetime.now() + timedelta(hours=1)).isoformat())\n        assert not res1['error']\n\n        # Second instance\n        storage2 = JsonStorage(file_path)\n        manager2 = ScheduleManager(storage2)\n        res2 = manager2.list_all_schedules()\n        assert not res2['error']\n        assert len(res2['schedules']) == 1\n\n\ndef test_invalid_date_format_in_query():\n    manager = ScheduleManager()\n    res = manager.get_schedules_by_date('2023-13-01')\n    assert res['error'] is True\n    assert res['code'] == 400\n\n\ndef test_invalid_iso_datetime_format():\n    manager = ScheduleManager()\n    res = manager.add_schedule('BadTime', '2023-01-01T25:00:00')\n    assert res['error'] is True\n    assert res['code'] == 400\n\n\ndef test_query_nonexistent_date_returns_empty():\n    manager = ScheduleManager()\n    res = manager.get_schedules_by_date('2000-01-01')\n    assert not res['error']\n    assert res['schedules'] == []\n\n\ndef test_delete_nonexistent_id_returns_error():\n    manager = ScheduleManager()\n    res = manager.delete_schedule('nonexistent-id-123')\n    assert res['error'] is True\n    assert res['code'] == 404"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 11,
+      "passed_tests": 11,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "...........                                                              [100%]\n11 passed in 0.06s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ycltdw1d",
+      "total_lines": 331,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_with_json_persistence",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 16,
+          "passed_tests": 15,
+          "failed_tests": 1,
+          "test_pass_rate": 0.9375,
+          "stdout": ".............F..                                                         [100%]\n================================== FAILURES ===================================\n__________________________ test_query_by_date_bounds __________________________\n\n    def test_query_by_date_bounds():\n        now = datetime.now()\n        d = now.date()\n    \n        # One second before midnight of target date\n        t_before = datetime.combine(d, datetime.max.time()) - timedelta(seconds=1)\n        # One second after midnight of target date\n        t_after = datetime.combine(d, datetime.min.time()) + timedelta(seconds=1)\n    \n        # Add event just before midnight → should appear\n        add_schedule('Before Midnight', t_before.isoformat())\n        # Add event just after midnight → should appear\n        add_schedule('After Midnight', t_after.isoformat())\n        # Add event on previous day → should NOT appear\n        prev_d = d - timedelta(days=1)\n        t_prev = datetime.combine(prev_d, datetime.min.time()) + timedelta(hours=12)\n        add_schedule('Prev Day', t_prev.isoformat())\n    \n        result = query_by_date(d.isoformat())\n        assert result['success'] is True\n>       assert len(result['schedules']) == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = len([{'description': '', 'id': 'd8ccf8d2-229c-4689-ba58-b4cef0695089', 'start_time': '2026-06-08T23:59:58.999999', 'title': 'Before Midnight'}])\n\ntest_main.py:177: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_query_by_date_bounds - AssertionError: assert 1 == 2\n1 failed, 15 passed in 0.36s\n",
+          "stderr": "",
+          "error_log": ".............F..                                                         [100%]\n================================== FAILURES ===================================\n__________________________ test_query_by_date_bounds __________________________\n\n    def test_query_by_date_bounds():\n        now = datetime.now()\n        d = now.date()\n    \n        # One second before midnight of target date\n        t_before = datetime.combine(d, datetime.max.time()) - timedelta(seconds=1)\n        # One second after midnight of target date\n        t_after = datetime.combine(d, datetime.min.time()) + timedelta(seconds=1)\n    \n        # Add event just before midnight → should appear\n        add_schedule('Before Midnight', t_before.isoformat())\n        # Add event just after midnight → should appear\n        add_schedule('After Midnight', t_after.isoformat())\n        # Add event on previous day → should NOT appear\n        prev_d = d - timedelta(days=1)\n        t_prev = datetime.combine(prev_d, datetime.min.time()) + timedelta(hours=12)\n        add_schedule('Prev Day', t_prev.isoformat())\n    \n        result = query_by_date(d.isoformat())\n        assert result['success'] is True\n>       assert len(result['schedules']) == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = len([{'description': '', 'id': 'd8ccf8d2-229c-4689-ba58-b4cef0695089', 'start_time': '2026-06-08T23:59:58.999999', 'title': 'Before Midnight'}])\n\ntest_main.py:177: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_query_by_date_bounds - AssertionError: assert 1 == 2\n1 failed, 15 passed in 0.36s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9at3cyv9",
+          "total_lines": 404,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "modular_python_with_memory_and_file_fallback",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 11,
+          "passed_tests": 11,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...........                                                              [100%]\n11 passed in 0.06s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ycltdw1d",
+          "total_lines": 331,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_with_json_persistence",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 16,
+          "passed_tests": 15,
+          "failed_tests": 1,
+          "test_pass_rate": 0.9375,
+          "stdout": ".............F..                                                         [100%]\n================================== FAILURES ===================================\n__________________________ test_query_by_date_bounds __________________________\n\n    def test_query_by_date_bounds():\n        now = datetime.now()\n        d = now.date()\n    \n        # One second before midnight of target date\n        t_before = datetime.combine(d, datetime.max.time()) - timedelta(seconds=1)\n        # One second after midnight of target date\n        t_after = datetime.combine(d, datetime.min.time()) + timedelta(seconds=1)\n    \n        # Add event just before midnight → should appear\n        add_schedule('Before Midnight', t_before.isoformat())\n        # Add event just after midnight → should appear\n        add_schedule('After Midnight', t_after.isoformat())\n        # Add event on previous day → should NOT appear\n        prev_d = d - timedelta(days=1)\n        t_prev = datetime.combine(prev_d, datetime.min.time()) + timedelta(hours=12)\n        add_schedule('Prev Day', t_prev.isoformat())\n    \n        result = query_by_date(d.isoformat())\n        assert result['success'] is True\n>       assert len(result['schedules']) == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = len([{'description': '', 'id': 'd8ccf8d2-229c-4689-ba58-b4cef0695089', 'start_time': '2026-06-08T23:59:58.999999', 'title': 'Before Midnight'}])\n\ntest_main.py:177: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_query_by_date_bounds - AssertionError: assert 1 == 2\n1 failed, 15 passed in 0.36s\n",
+          "stderr": "",
+          "error_log": ".............F..                                                         [100%]\n================================== FAILURES ===================================\n__________________________ test_query_by_date_bounds __________________________\n\n    def test_query_by_date_bounds():\n        now = datetime.now()\n        d = now.date()\n    \n        # One second before midnight of target date\n        t_before = datetime.combine(d, datetime.max.time()) - timedelta(seconds=1)\n        # One second after midnight of target date\n        t_after = datetime.combine(d, datetime.min.time()) + timedelta(seconds=1)\n    \n        # Add event just before midnight → should appear\n        add_schedule('Before Midnight', t_before.isoformat())\n        # Add event just after midnight → should appear\n        add_schedule('After Midnight', t_after.isoformat())\n        # Add event on previous day → should NOT appear\n        prev_d = d - timedelta(days=1)\n        t_prev = datetime.combine(prev_d, datetime.min.time()) + timedelta(hours=12)\n        add_schedule('Prev Day', t_prev.isoformat())\n    \n        result = query_by_date(d.isoformat())\n        assert result['success'] is True\n>       assert len(result['schedules']) == 2\nE       AssertionError: assert 1 == 2\nE        +  where 1 = len([{'description': '', 'id': 'd8ccf8d2-229c-4689-ba58-b4cef0695089', 'start_time': '2026-06-08T23:59:58.999999', 'title': 'Before Midnight'}])\n\ntest_main.py:177: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_query_by_date_bounds - AssertionError: assert 1 == 2\n1 failed, 15 passed in 0.36s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9at3cyv9",
+          "total_lines": 404,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "modular_python_with_memory_and_file_fallback",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 11,
+          "passed_tests": 11,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...........                                                              [100%]\n11 passed in 0.06s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ycltdw1d",
+          "total_lines": 331,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

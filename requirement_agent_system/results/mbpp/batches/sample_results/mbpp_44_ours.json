@@ -1,0 +1,252 @@
+{
+  "sample_id": "mbpp_44",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "AssertionError",
+  "runtime_seconds": 52.8416,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.22s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.22s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_t8l97rcl",
+    "total_lines": 19,
+    "repo_mode": false,
+    "final_score": 0.0186
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_t8l97rcl",
+        "total_lines": 19,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化Python程序",
+      "initial_score": 0.48,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.20s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.20s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_z_s_49d0",
+        "total_lines": 16,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function that matches a word at the beginning of a string.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert text_match_string(\" python\")==('Not matched!')\nassert text_match_string(\"python\")==('Found a match!')\nassert text_match_string(\"  lang\")==('Not matched!')\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function that matches a word at the beginning of a string.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert text_match_string(\" python\")==('Not matched!')\nassert text_match_string(\"python\")==('Found a match!')\nassert text_match_string(\"  lang\")==('Not matched!')\n",
+    "requirement_analysis": {
+      "summary": "编写一个函数，该函数能够匹配字符串开头的单词。",
+      "functional_requirements": [
+        "创建一个函数来检查给定字符串是否以特定单词开始。"
+      ],
+      "inputs": [
+        "一个字符串作为输入参数"
+      ],
+      "outputs": [
+        "如果字符串以指定单词开始，则返回'Found a match!'",
+        "如果字符串不以指定单词开始，则返回'Not matched!'"
+      ],
+      "constraints": [
+        "函数名必须是 text_match_string",
+        "代码不能包含 input() 函数调用",
+        "程序不应为交互式的",
+        "代码需要兼容 pytest 测试框架"
+      ],
+      "edge_cases": [
+        "空字符串作为输入",
+        "仅由空白字符组成的字符串作为输入",
+        "字符串以多个空格后跟目标单词开始"
+      ],
+      "testable_points": [
+        "当输入字符串为空时的行为",
+        "当输入字符串只包含空白字符时的行为",
+        "当输入字符串以正确单词开始时的行为",
+        "当输入字符串不以正确单词开始时的行为",
+        "当输入字符串以多个空格后跟正确单词开始时的行为"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "description": "在单个Python文件中实现text_match_string函数，直接满足需求描述和测试用例要求。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "创建一个函数来检查给定字符串是否以特定单词开始。"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.35,
+      "initial_score": 0.65
+    },
+    "final_files": {
+      "main.py": "import re\ndef text_match_string(text):\n    pattern = r'^\\s*python$'\n    if re.match(pattern, text, re.IGNORECASE):\n        return 'Found a match!'\n    else:\n        return 'Not matched!'\n\nif __name__ == \"__main__\":\n    print(text_match_string(\" python\"))\n    print(text_match_string(\"python\"))\n    print(text_match_string(\"  lang\"))",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert text_match_string(\" python\")==('Not matched!')\n    assert text_match_string(\"python\")==('Found a match!')\n    assert text_match_string(\"  lang\")==('Not matched!')\n"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.22s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.22s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_t8l97rcl",
+      "total_lines": 19,
+      "repo_mode": false,
+      "final_score": 0.0186
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_t8l97rcl",
+          "total_lines": 19,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化Python程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.20s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert text_match_string(\" python\")==('Not matched!')\nE       AssertionError: assert 'Found a match!' == 'Not matched!'\nE         \nE         - Not matched!\nE         + Found a match!\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - AssertionError: assert 'Found a match...\n1 failed in 0.20s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_z_s_49d0",
+          "total_lines": 16,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "编写一个函数，该函数能够匹配字符串开头的单词。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "编写一个函数，该函数能够匹配字符串开头的单词。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "模块化Python程序",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

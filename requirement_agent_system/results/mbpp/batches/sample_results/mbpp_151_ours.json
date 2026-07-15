@@ -1,0 +1,240 @@
+{
+  "sample_id": "mbpp_151",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": true,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 1,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 36.287,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ss43me45",
+    "total_lines": 17,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "initial_score": 0.705,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_coprime(17,13) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_coprime' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_coprime' is not d...\n1 failed in 0.23s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_coprime(17,13) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_coprime' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_coprime' is not d...\n1 failed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_clf67cd4",
+        "total_lines": 15,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "NameError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.1
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ss43me45",
+        "total_lines": 17,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to check whether the given number is co-prime or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_coprime(17,13) == True\nassert is_coprime(15,21) == False\nassert is_coprime(25,45) == False\n",
+  "raw_result": {
+    "success": true,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to check whether the given number is co-prime or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_coprime(17,13) == True\nassert is_coprime(15,21) == False\nassert is_coprime(25,45) == False\n",
+    "requirement_analysis": {
+      "summary": "编写一个Python函数，用于判断给定的两个数是否互质。",
+      "functional_requirements": [
+        "定义一个名为is_coprime的函数",
+        "该函数接收两个整数作为参数",
+        "函数需要返回一个布尔值，表示这两个数是否互质"
+      ],
+      "inputs": [
+        "两个整数a和b"
+      ],
+      "outputs": [
+        "布尔值：如果两数互质则返回True，否则返回False"
+      ],
+      "constraints": [
+        "不要使用input()函数",
+        "程序不应是交互式的",
+        "代码必须能够通过pytest进行测试"
+      ],
+      "edge_cases": [
+        "当输入为相同的数时（例如10, 10），应返回False",
+        "当其中一个数为1时，总是返回True",
+        "处理非常大的数字的情况"
+      ],
+      "testable_points": [
+        "检查is_coprime(17, 13)是否返回True",
+        "检查is_coprime(15, 21)是否返回False",
+        "检查is_coprime(25, 45)是否返回False",
+        "检查is_coprime(1, 任意数)是否总是返回True",
+        "检查is_coprime(相同的大数, 相同的大数)是否返回False"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "description": "在单个Python文件中实现is_coprime函数，该文件可以直接运行或作为模块导入。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "定义一个名为is_coprime的函数",
+        "该函数接收两个整数作为参数",
+        "函数需要返回一个布尔值，表示这两个数是否互质"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.35,
+      "initial_score": 0.65
+    },
+    "final_files": {
+      "main.py": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef is_coprime(a, b):\n    return gcd(a, b) == 1\n\nif __name__ == \"__main__\":\n    print(is_coprime(17, 13))",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert is_coprime(17,13) == True\n    assert is_coprime(15,21) == False\n    assert is_coprime(25,45) == False\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ss43me45",
+      "total_lines": 17,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 0.705,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_coprime(17,13) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_coprime' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_coprime' is not d...\n1 failed in 0.23s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_coprime(17,13) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_coprime' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_coprime' is not d...\n1 failed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_clf67cd4",
+          "total_lines": 15,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "NameError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.1
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ss43me45",
+          "total_lines": 17,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "编写一个Python函数，用于判断给定的两个数是否互质。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "基于类的简单 Python 程序",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_type": "NameError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.1,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

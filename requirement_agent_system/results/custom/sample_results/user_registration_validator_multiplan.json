@@ -1,0 +1,206 @@
+{
+  "sample_id": "user_registration_validator",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 58.6758,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 13,
+    "passed_tests": 13,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".............                                                            [100%]\n13 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y5_irnnx",
+    "total_lines": 138,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 13,
+        "passed_tests": 13,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".............                                                            [100%]\n13 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y5_irnnx",
+        "total_lines": 138,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现用户注册校验器，校验用户名长度、邮箱格式、密码长度，并返回校验错误列表。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现用户注册校验器，校验用户名长度、邮箱格式、密码长度，并返回校验错误列表。",
+    "requirement_analysis": {
+      "summary": "实现一个用户注册校验器，对用户名长度、邮箱格式、密码长度进行校验，并汇总返回所有校验错误。",
+      "functional_requirements": [
+        "校验用户名长度是否在指定范围内（如最小3字符，最大20字符）",
+        "校验邮箱格式是否符合标准RFC 5322或常用正则表达式规范",
+        "校验密码长度是否满足最小长度要求（如至少8字符）",
+        "收集所有不通过的校验项并返回错误消息列表"
+      ],
+      "inputs": [
+        "username: 字符串，表示待校验的用户名",
+        "email: 字符串，表示待校验的邮箱地址",
+        "password: 字符串，表示待校验的密码"
+      ],
+      "outputs": [
+        "errors: 字符串数组，包含所有校验失败的错误消息；若全部通过则返回空数组"
+      ],
+      "constraints": [
+        "用户名长度必须为3–20个UTF-8字符",
+        "邮箱必须包含且仅包含一个'@'符号，且'@'前后均有非空字符，域名部分需含至少一个点",
+        "密码长度不得少于8个字符",
+        "所有输入字段均为必填，空字符串或null应触发对应错误"
+      ],
+      "edge_cases": [
+        "用户名为纯空白字符（如'   '）",
+        "邮箱为'@example.com'、'user@'、'user@@example.com'或无点域名（如'user@localhost'）",
+        "密码为null、undefined、空字符串或仅空白字符",
+        "用户名或邮箱含Unicode控制字符或特殊分隔符",
+        "超长输入（如用户名2000字符）可能影响性能或引发截断"
+      ],
+      "testable_points": [
+        "当username='ab'时，errors包含'用户名长度不能少于3个字符'",
+        "当username='a'.repeat(21)时，errors包含'用户名长度不能超过20个字符'",
+        "当email='invalid-email'时，errors包含'邮箱格式不正确'",
+        "当email=''时，errors包含'邮箱不能为空'",
+        "当password='1234567'时，errors包含'密码长度不能少于8个字符'",
+        "当username='abc'、email='test@example.com'、password='12345678'时，errors为空数组",
+        "当username=null时，errors包含'用户名不能为空'"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "description": "单文件命令行校验器，提供函数 validate_registration(username, email, password) 返回错误列表；支持直接导入使用或通过命令行调用（如 python validator.py --username abc --email x@y.z --password 12345678）。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "校验用户名长度是否在指定范围内",
+        "校验邮箱格式是否符合标准RFC 5322或常用正则表达式规范",
+        "校验密码长度是否满足最小长度要求",
+        "收集所有不通过的校验项并返回错误消息列表"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import re\nimport sys\nimport argparse\n\n\ndef validate_registration(username, email, password):\n    errors = []\n    \n    # Username checks\n    if username is None or (isinstance(username, str) and username.strip() == ''):\n        errors.append('用户名不能为空')\n    else:\n        username_stripped = username.strip()\n        if len(username_stripped) < 3:\n            errors.append('用户名长度不能少于3个字符')\n        if len(username_stripped) > 20:\n            errors.append('用户名长度不能超过20个字符')\n    \n    # Email checks\n    if email is None or (isinstance(email, str) and email.strip() == ''):\n        errors.append('邮箱不能为空')\n    else:\n        email_stripped = email.strip()\n        # Basic RFC 5322-inspired check: exactly one '@', non-empty local and domain parts, domain has at least one dot\n        if '@' not in email_stripped:\n            errors.append('邮箱格式不正确')\n        else:\n            parts = email_stripped.split('@')\n            if len(parts) != 2:\n                errors.append('邮箱格式不正确')\n            else:\n                local, domain = parts\n                if not local or not domain:\n                    errors.append('邮箱格式不正确')\n                elif '.' not in domain:\n                    errors.append('邮箱格式不正确')\n    \n    # Password checks\n    if password is None or (isinstance(password, str) and password.strip() == ''):\n        errors.append('密码不能为空')\n    else:\n        password_stripped = password.strip()\n        if len(password_stripped) < 8:\n            errors.append('密码长度不能少于8个字符')\n    \n    return errors\n\n\ndef main():\n    parser = argparse.ArgumentParser(description='用户注册校验器')\n    parser.add_argument('--username', type=str, help='用户名')\n    parser.add_argument('--email', type=str, help='邮箱地址')\n    parser.add_argument('--password', type=str, help='密码')\n    \n    args = parser.parse_args()\n    \n    errors = validate_registration(args.username, args.email, args.password)\n    \n    if errors:\n        for error in errors:\n            print(error)\n        sys.exit(1)\n    else:\n        print('校验通过')\n        sys.exit(0)\n\n\nif __name__ == \"__main__\":\n    main()",
+      "test_main.py": "import pytest\nfrom main import validate_registration\n\n\ndef test_username_too_short():\n    errors = validate_registration('ab', 'test@example.com', '12345678')\n    assert '用户名长度不能少于3个字符' in errors\n\n\ndef test_username_too_long():\n    username_21 = 'a' * 21\n    errors = validate_registration(username_21, 'test@example.com', '12345678')\n    assert '用户名长度不能超过20个字符' in errors\n\n\ndef test_invalid_email_format():\n    errors = validate_registration('abc', 'invalid-email', '12345678')\n    assert '邮箱格式不正确' in errors\n\n\ndef test_empty_email():\n    errors = validate_registration('abc', '', '12345678')\n    assert '邮箱不能为空' in errors\n\n\ndef test_password_too_short():\n    errors = validate_registration('abc', 'test@example.com', '1234567')\n    assert '密码长度不能少于8个字符' in errors\n\n\ndef test_valid_input():\n    errors = validate_registration('abc', 'test@example.com', '12345678')\n    assert errors == []\n\n\ndef test_null_username():\n    errors = validate_registration(None, 'test@example.com', '12345678')\n    assert '用户名不能为空' in errors\n\n# Additional edge case tests per analysis\n\ndef test_username_only_whitespace():\n    errors = validate_registration('   ', 'test@example.com', '12345678')\n    assert '用户名不能为空' in errors\n\n\ndef test_email_no_at():\n    errors = validate_registration('abc', 'example.com', '12345678')\n    assert '邮箱格式不正确' in errors\n\n\ndef test_email_double_at():\n    errors = validate_registration('abc', 'user@@example.com', '12345678')\n    assert '邮箱格式不正确' in errors\n\n\ndef test_email_missing_domain_dot():\n    errors = validate_registration('abc', 'user@localhost', '12345678')\n    assert '邮箱格式不正确' in errors\n\n\ndef test_password_only_whitespace():\n    errors = validate_registration('abc', 'test@example.com', '        ')\n    assert '密码不能为空' in errors\n\n\ndef test_empty_password_string():\n    errors = validate_registration('abc', 'test@example.com', '')\n    assert '密码不能为空' in errors"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 13,
+      "passed_tests": 13,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".............                                                            [100%]\n13 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y5_irnnx",
+      "total_lines": 138,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 13,
+          "passed_tests": 13,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".............                                                            [100%]\n13 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y5_irnnx",
+          "total_lines": 138,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 13,
+          "passed_tests": 13,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".............                                                            [100%]\n13 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y5_irnnx",
+          "total_lines": 138,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

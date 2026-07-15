@@ -1,0 +1,489 @@
+{
+  "sample_id": "mbpp_194",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 6,
+  "plans_tried": 2,
+  "repair_count": 4,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.75,
+  "final_error_type": "AssertionError",
+  "runtime_seconds": 78.7493,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 4,
+    "passed_tests": 3,
+    "failed_tests": 1,
+    "test_pass_rate": 0.75,
+    "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.26s\n",
+    "stderr": "",
+    "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.26s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_0rn05ehc",
+    "total_lines": 32,
+    "repo_mode": false,
+    "final_score": 0.6137
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 3,
+        "failed_tests": 1,
+        "test_pass_rate": 0.75,
+        "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.26s\n",
+        "stderr": "",
+        "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.26s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_0rn05ehc",
+        "total_lines": 32,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "The error appears localized and repair attempts remain.",
+        "failure_penalty": 0.15
+      }
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 3,
+        "failed_tests": 1,
+        "test_pass_rate": 0.75,
+        "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.22s\n",
+        "stderr": "",
+        "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_khu8ip5e",
+        "total_lines": 32,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "The error appears localized and repair attempts remain.",
+        "failure_penalty": 0.15
+      }
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 2,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 3,
+        "failed_tests": 1,
+        "test_pass_rate": 0.75,
+        "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+        "stderr": "",
+        "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_v2xhf_gp",
+        "total_lines": 32,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Maximum repair attempts reached.",
+        "failure_penalty": 0.35
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.52,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 3,
+        "failed_tests": 1,
+        "test_pass_rate": 0.75,
+        "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.22s\n",
+        "stderr": "",
+        "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_2x8wwfqw",
+        "total_lines": 32,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "The error appears localized and repair attempts remain.",
+        "failure_penalty": 0.15
+      }
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.52,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 3,
+        "failed_tests": 1,
+        "test_pass_rate": 0.75,
+        "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+        "stderr": "",
+        "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent__afqeil5",
+        "total_lines": 32,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "The error appears localized and repair attempts remain.",
+        "failure_penalty": 0.15
+      }
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.52,
+      "repair_attempt": 2,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 3,
+        "failed_tests": 1,
+        "test_pass_rate": 0.75,
+        "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+        "stderr": "",
+        "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ca5l29ha",
+        "total_lines": 32,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Maximum repair attempts reached.",
+        "failure_penalty": 0.35
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to convert octal number to decimal number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert octal_To_Decimal(25) == 21\nassert octal_To_Decimal(30) == 24\nassert octal_To_Decimal(40) == 32\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to convert octal number to decimal number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert octal_To_Decimal(25) == 21\nassert octal_To_Decimal(30) == 24\nassert octal_To_Decimal(40) == 32\n",
+    "requirement_analysis": {
+      "summary": "编写一个将八进制数转换为十进制数的Python函数。",
+      "functional_requirements": [
+        "实现一个函数，该函数接收一个八进制数值作为输入，并返回对应的十进制数值。"
+      ],
+      "inputs": [
+        "一个表示八进制数的整数或字符串"
+      ],
+      "outputs": [
+        "与输入八进制数相对应的十进制整数值"
+      ],
+      "constraints": [
+        "函数名必须是 octal_To_Decimal",
+        "代码不应包含 input() 函数调用",
+        "程序不是交互式的",
+        "代码需要能够通过 pytest 进行测试"
+      ],
+      "edge_cases": [
+        "处理非八进制数字（例如：9, 10）作为输入的情况",
+        "处理空字符串或非数字字符作为输入的情况",
+        "处理非常大的八进制数"
+      ],
+      "testable_points": [
+        "当输入有效的八进制数时，输出正确的十进制值",
+        "当输入无效的八进制数时，函数的行为（如抛出异常或返回特定错误信息）",
+        "函数对于边界情况（如最小和最大可能的八进制数）的处理"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "description": "在单个Python文件中实现octal_To_Decimal函数，该文件直接包含所有必要的逻辑以满足需求。此方案简单且易于测试。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "实现一个函数，该函数接收一个八进制数值作为输入，并返回对应的十进制数值。"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.35,
+      "initial_score": 0.65
+    },
+    "final_files": {
+      "main.py": "def octal_To_Decimal(octal_num):\n    try:\n        decimal = int(str(octal_num), 8)\n        return decimal\n    except ValueError:\n        raise ValueError('Invalid octal number')\n\nif __name__ == \"__main__\":\n    print(octal_To_Decimal(25))  # Example usage, should print 21",
+      "test_main.py": "import pytest\nfrom main import octal_To_Decimal\n\n# Given test cases\nassert octal_To_Decimal(25) == 21\nassert octal_To_Decimal(30) == 24\nassert octal_To_Decimal(40) == 32\n\n# Additional test cases for edge conditions\ndef test_invalid_octal():\n    with pytest.raises(ValueError):\n        octal_To_Decimal('9')\n\ndef test_non_numeric_input():\n    with pytest.raises(ValueError):\n        octal_To_Decimal('abc')\n\ndef test_empty_string():\n    with pytest.raises(ValueError):\n        octal_To_Decimal('')\n\ndef test_large_octal_number():\n    assert octal_To_Decimal('777777777777') == 2**48 - 1"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 4,
+      "passed_tests": 3,
+      "failed_tests": 1,
+      "test_pass_rate": 0.75,
+      "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.26s\n",
+      "stderr": "",
+      "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.26s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_0rn05ehc",
+      "total_lines": 32,
+      "repo_mode": false,
+      "final_score": 0.6137
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 3,
+          "failed_tests": 1,
+          "test_pass_rate": 0.75,
+          "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.26s\n",
+          "stderr": "",
+          "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.26s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_0rn05ehc",
+          "total_lines": 32,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "The error appears localized and repair attempts remain.",
+          "failure_penalty": 0.15
+        }
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 3,
+          "failed_tests": 1,
+          "test_pass_rate": 0.75,
+          "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.22s\n",
+          "stderr": "",
+          "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_khu8ip5e",
+          "total_lines": 32,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "The error appears localized and repair attempts remain.",
+          "failure_penalty": 0.15
+        }
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 2,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 3,
+          "failed_tests": 1,
+          "test_pass_rate": 0.75,
+          "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+          "stderr": "",
+          "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_v2xhf_gp",
+          "total_lines": 32,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Maximum repair attempts reached.",
+          "failure_penalty": 0.35
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.52,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 3,
+          "failed_tests": 1,
+          "test_pass_rate": 0.75,
+          "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.22s\n",
+          "stderr": "",
+          "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_2x8wwfqw",
+          "total_lines": 32,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "The error appears localized and repair attempts remain.",
+          "failure_penalty": 0.15
+        }
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_2",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.52,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 3,
+          "failed_tests": 1,
+          "test_pass_rate": 0.75,
+          "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+          "stderr": "",
+          "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent__afqeil5",
+          "total_lines": 32,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "The error appears localized and repair attempts remain.",
+          "failure_penalty": 0.15
+        }
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_2",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.52,
+        "repair_attempt": 2,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 3,
+          "failed_tests": 1,
+          "test_pass_rate": 0.75,
+          "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+          "stderr": "",
+          "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n___________________________ test_large_octal_number ___________________________\n\n    def test_large_octal_number():\n>       assert octal_To_Decimal('777777777777') == 2**48 - 1\nE       AssertionError: assert 68719476735 == ((2 ** 48) - 1)\nE        +  where 68719476735 = octal_To_Decimal('777777777777')\n\ntest_main.py:23: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_large_octal_number - AssertionError: assert 6871947...\n1 failed, 3 passed in 0.21s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ca5l29ha",
+          "total_lines": 32,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Maximum repair attempts reached.",
+          "failure_penalty": 0.35
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "编写一个将八进制数转换为十进制数的Python函数。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Maximum repair attempts reached.",
+        "penalty": 0.35,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "编写一个将八进制数转换为十进制数的Python函数。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "模块化 Python 程序",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Maximum repair attempts reached.",
+        "penalty": 0.35,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

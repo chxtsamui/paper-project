@@ -1,0 +1,597 @@
+{
+  "sample_id": "mbpp_124",
+  "source": "mbpp",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": false,
+  "total_history_steps": 3,
+  "plans_tried": 3,
+  "repair_count": 0,
+  "switch_count": 3,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "IncompleteImplementation",
+  "runtime_seconds": 67.7262,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_p7vjg0hu",
+    "total_lines": 25,
+    "repo_mode": false,
+    "failed_test_names": [
+      "test_given_cases"
+    ],
+    "traceback_summary": [
+      "E       TypeError: must be real number, not complex"
+    ],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [
+      "assert angle_complex(0,1j)==1.5707963267948966"
+    ],
+    "timeout": false,
+    "returncode": 1,
+    "final_score": 0.2333
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Single-file CLI with core function",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_p7vjg0hu",
+        "total_lines": 25,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       TypeError: must be real number, not complex"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert angle_complex(0,1j)==1.5707963267948966"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.1,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert angle_complex(0,1j)==1.5707963267948966",
+          "E       TypeError: must be real number, not complex",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "Simple class-based implementation",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    @staticmethod\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians in the range (-π, π].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:16: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    @staticmethod\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians in the range (-π, π].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:16: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_7qhl4_u3",
+        "total_lines": 30,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       TypeError: must be real number, not complex"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert angle_complex(0,1j)==1.5707963267948966"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.1,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert angle_complex(0,1j)==1.5707963267948966",
+          "E       TypeError: must be real number, not complex",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_3",
+      "plan_name": "Modular Python structure",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle in radians) of a complex number given its real and imaginary parts.\n    \n        Parameters:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.21s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle in radians) of a complex number given its real and imaginary parts.\n    \n        Parameters:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.21s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent__6a22mpv",
+        "total_lines": 25,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       TypeError: must be real number, not complex"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert angle_complex(0,1j)==1.5707963267948966"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.1,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert angle_complex(0,1j)==1.5707963267948966",
+          "E       TypeError: must be real number, not complex",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to get the angle of a complex number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert angle_complex(0,1j)==1.5707963267948966 \nassert angle_complex(2,1j)==0.4636476090008061\nassert angle_complex(0,2j)==1.5707963267948966\n",
+  "raw_result": {
+    "success": false,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to get the angle of a complex number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert angle_complex(0,1j)==1.5707963267948966 \nassert angle_complex(2,1j)==0.4636476090008061\nassert angle_complex(0,2j)==1.5707963267948966\n",
+    "requirement_analysis": {
+      "summary": "实现一个函数，用于计算复数的辐角（以弧度表示）。",
+      "functional_requirements": [
+        "提供一个函数 angle_complex，接收两个参数，分别表示复数的实部和虚部",
+        "函数应返回该复数的辐角（主值，范围为 (-π, π]）"
+      ],
+      "inputs": [
+        "实部（实数，类型为 float 或 int）",
+        "虚部（实数，类型为 float 或 int）"
+      ],
+      "outputs": [
+        "复数的辐角（弧度，float 类型）"
+      ],
+      "constraints": [
+        "函数名必须为 angle_complex",
+        "不能使用 input() 或任何交互式输入",
+        "代码必须兼容 pytest 测试框架",
+        "必须通过 math.atan2 或等效方法正确处理所有象限"
+      ],
+      "edge_cases": [
+        "实部为 0，虚部为正（如 0+1j）",
+        "实部为 0，虚部为负（如 0-1j）",
+        "虚部为 0，实部为正（如 1+0j）",
+        "虚部为 0，实部为负（如 -1+0j）",
+        "实部和虚部均为 0（应返回 0.0 或引发异常，但测试用例未覆盖）"
+      ],
+      "testable_points": [
+        "验证 angle_complex(0, 1) 返回 π/2（约 1.5708）",
+        "验证 angle_complex(2, 1) 返回 atan(1/2)（约 0.4636）",
+        "验证 angle_complex(0, 2) 返回 π/2（约 1.5708）",
+        "验证 angle_complex(-1, 0) 返回 π（约 3.1416）",
+        "验证 angle_complex(0, -1) 返回 -π/2（约 -1.5708）"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "Single-file CLI with core function",
+      "description": "Implement the angle_complex function in a single Python file with no additional structure, suitable for direct pytest testing.",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "提供一个函数 angle_complex，接收两个参数，分别表示复数的实部和虚部",
+        "函数应返回该复数的辐角（主值，范围为 (-π, π]）",
+        "函数名必须为 angle_complex",
+        "不能使用 input() 或任何交互式输入",
+        "代码必须兼容 pytest 测试框架",
+        "必须通过 math.atan2 或等效方法正确处理所有象限"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import math\n\ndef angle_complex(real, imag):\n    \"\"\"\n    Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n    Args:\n        real (float or int): The real part of the complex number.\n        imag (float or int): The imaginary part of the complex number.\n        \n    Returns:\n        float: The angle in radians, in the range (-pi, pi].\n    \"\"\"\n    return math.atan2(imag, real)\n\nif __name__ == \"__main__\":\n    # Example usage (not required for testing)\n    pass",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert angle_complex(0,1j)==1.5707963267948966\n    assert angle_complex(2,1j)==0.4636476090008061\n    assert angle_complex(0,2j)==1.5707963267948966\n"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_p7vjg0hu",
+      "total_lines": 25,
+      "repo_mode": false,
+      "failed_test_names": [
+        "test_given_cases"
+      ],
+      "traceback_summary": [
+        "E       TypeError: must be real number, not complex"
+      ],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [
+        "assert angle_complex(0,1j)==1.5707963267948966"
+      ],
+      "timeout": false,
+      "returncode": 1,
+      "final_score": 0.2333
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single-file CLI with core function",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_p7vjg0hu",
+          "total_lines": 25,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       TypeError: must be real number, not complex"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert angle_complex(0,1j)==1.5707963267948966"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.1,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert angle_complex(0,1j)==1.5707963267948966",
+            "E       TypeError: must be real number, not complex",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "Simple class-based implementation",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    @staticmethod\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians in the range (-π, π].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:16: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    @staticmethod\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle) of a complex number given its real and imaginary parts.\n    \n        Args:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians in the range (-π, π].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:16: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.24s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_7qhl4_u3",
+          "total_lines": 30,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       TypeError: must be real number, not complex"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert angle_complex(0,1j)==1.5707963267948966"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.1,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert angle_complex(0,1j)==1.5707963267948966",
+            "E       TypeError: must be real number, not complex",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_3",
+        "plan_name": "Modular Python structure",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle in radians) of a complex number given its real and imaginary parts.\n    \n        Parameters:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.21s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert angle_complex(0,1j)==1.5707963267948966\n               ^^^^^^^^^^^^^^^^^^^\n\ntest_main.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nreal = 0, imag = 1j\n\n    def angle_complex(real, imag):\n        \"\"\"\n        Calculate the argument (angle in radians) of a complex number given its real and imaginary parts.\n    \n        Parameters:\n            real (float or int): The real part of the complex number.\n            imag (float or int): The imaginary part of the complex number.\n    \n        Returns:\n            float: The angle in radians, in the range (-pi, pi].\n        \"\"\"\n>       return math.atan2(imag, real)\n               ^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: must be real number, not complex\n\nmain.py:14: TypeError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - TypeError: must be real number, not c...\n1 failed in 0.21s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent__6a22mpv",
+          "total_lines": 25,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       TypeError: must be real number, not complex"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert angle_complex(0,1j)==1.5707963267948966"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.1,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert angle_complex(0,1j)==1.5707963267948966",
+            "E       TypeError: must be real number, not complex",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "memory_id": "mem_038",
+        "task_type": "unknown",
+        "requirement_summary": "实现一个函数，用于计算复数的辐角（以弧度表示）。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "Single-file CLI with core function",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting single_file_cli.",
+        "penalty": 0.1,
+        "created_at": "2026-07-06T07:42:00.268450+00:00",
+        "repo_mode": false
+      },
+      {
+        "memory_id": "mem_039",
+        "task_type": "unknown",
+        "requirement_summary": "实现一个函数，用于计算复数的辐角（以弧度表示）。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "Simple class-based implementation",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting simple_class_based.",
+        "penalty": 0.1,
+        "created_at": "2026-07-06T07:42:16.343047+00:00",
+        "repo_mode": false
+      },
+      {
+        "memory_id": "mem_040",
+        "task_type": "unknown",
+        "requirement_summary": "实现一个函数，用于计算复数的辐角（以弧度表示）。",
+        "failed_plan_id": "plan_3",
+        "failed_plan_name": "Modular Python structure",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting modular_python.",
+        "penalty": 0.1,
+        "created_at": "2026-07-06T07:42:28.621513+00:00",
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

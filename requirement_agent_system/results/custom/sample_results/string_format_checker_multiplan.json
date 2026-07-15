@@ -1,0 +1,208 @@
+{
+  "sample_id": "string_format_checker",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 51.3263,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 4,
+    "passed_tests": 4,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "....                                                                     [100%]\n4 passed in 0.09s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_evafsvxn",
+    "total_lines": 106,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 4,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "....                                                                     [100%]\n4 passed in 0.09s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_evafsvxn",
+        "total_lines": 106,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现字符串格式检查器，支持检查是否为纯数字、是否为字母数字组合、是否为指定前缀开头。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现字符串格式检查器，支持检查是否为纯数字、是否为字母数字组合、是否为指定前缀开头。",
+    "requirement_analysis": {
+      "summary": "实现一个字符串格式检查器，提供三种校验能力：纯数字判断、字母数字组合判断、指定前缀开头判断。",
+      "functional_requirements": [
+        "支持判断输入字符串是否仅由数字字符组成（不含空格、符号、字母）",
+        "支持判断输入字符串是否仅由字母和数字字符组成（允许混合，不允许空格、符号、下划线等）",
+        "支持判断输入字符串是否以用户指定的前缀字符串开头"
+      ],
+      "inputs": [
+        "待检查的字符串（必填，类型：string）",
+        "可选的前缀字符串（仅用于前缀检查，类型：string，可为空或null）"
+      ],
+      "outputs": [
+        "布尔值，表示是否满足纯数字条件",
+        "布尔值，表示是否满足字母数字组合条件",
+        "布尔值，表示是否满足指定前缀开头条件"
+      ],
+      "constraints": [
+        "纯数字检查应拒绝空字符串、null、仅空白字符、含小数点或正负号的字符串",
+        "字母数字组合检查应拒绝空字符串、null、仅空白字符、含空格、标点符号、下划线、汉字等非ASCII字母数字字符",
+        "前缀检查应对前缀参数做空安全处理（null或空字符串时视为不启用该检查或返回false）",
+        "所有检查应区分大小写（即前缀匹配和字母判断均大小写敏感）"
+      ],
+      "edge_cases": [
+        "输入为空字符串（\"\"）",
+        "输入为null或undefined",
+        "输入仅包含空白字符（如\"\\t\\n  \"）",
+        "前缀参数为null、undefined或空字符串",
+        "前缀长度大于输入字符串长度",
+        "输入字符串含Unicode字母（如中文、日文）——应视为非法字母数字字符",
+        "输入为超长字符串（性能边界）"
+      ],
+      "testable_points": [
+        "给定\"123\"，纯数字检查返回true",
+        "给定\"abc123\"，字母数字组合检查返回true",
+        "给定\"abc123!\"，字母数字组合检查返回false",
+        "给定\"test123\"与前缀\"test\"，前缀检查返回true",
+        "给定\"hello\"与前缀\"HEL\"，前缀检查返回false（大小写敏感）",
+        "给定\"\"（空字符串），所有检查均返回false",
+        "给定null输入，所有检查均返回false或抛出明确错误（依设计约定）",
+        "给定前缀为null，前缀检查返回false"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "description": "单文件命令行工具，提供三个独立函数：is_digits_only、is_alnum_ascii_only、starts_with_prefix；主函数解析sys.argv输入并输出JSON格式结果。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "纯数字判断",
+        "字母数字组合判断",
+        "指定前缀开头判断"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import sys\n\n\ndef is_digits_only(s):\n    if not isinstance(s, str):\n        return False\n    if not s:\n        return False\n    return s.isdigit()\n\n\ndef is_alnum_ascii_only(s):\n    if not isinstance(s, str):\n        return False\n    if not s:\n        return False\n    # Check each char is ASCII letter or digit\n    for c in s:\n        if not ((c >= 'a' and c <= 'z') or (c >= 'A' and c <= 'Z') or (c >= '0' and c <= '9')):\n            return False\n    return True\n\n\ndef starts_with_prefix(s, prefix):\n    if not isinstance(s, str) or not isinstance(prefix, str):\n        return False\n    if not prefix:\n        return False\n    if len(prefix) > len(s):\n        return False\n    return s.startswith(prefix)\n\n\ndef main():\n    if len(sys.argv) < 2:\n        print(\"Usage: python main.py <string> [prefix]\")\n        sys.exit(1)\n    \n    s = sys.argv[1]\n    prefix = sys.argv[2] if len(sys.argv) > 2 else None\n    \n    # Ensure s is string; if None passed via CLI it won't happen, but guard against non-str\n    # CLI always gives str, but we still handle type per spec\n    digit_ok = is_digits_only(s)\n    alnum_ok = is_alnum_ascii_only(s)\n    prefix_ok = starts_with_prefix(s, prefix) if prefix is not None else False\n    \n    result = {\n        \"is_digits_only\": digit_ok,\n        \"is_alnum_ascii_only\": alnum_ok,\n        \"starts_with_prefix\": prefix_ok\n    }\n    print(result)\n\n\nif __name__ == \"__main__\":\n    main()",
+      "test_main.py": "import pytest\nfrom main import is_digits_only, is_alnum_ascii_only, starts_with_prefix\n\n\ndef test_is_digits_only():\n    assert is_digits_only(\"123\") == True\n    assert is_digits_only(\"\") == False\n    assert is_digits_only(\"12.3\") == False\n    assert is_digits_only(\"-123\") == False\n    assert is_digits_only(\" 123 \") == False\n    assert is_digits_only(\"abc\") == False\n    assert is_digits_only(None) == False\n\n\ndef test_is_alnum_ascii_only():\n    assert is_alnum_ascii_only(\"abc123\") == True\n    assert is_alnum_ascii_only(\"abc123!\") == False\n    assert is_alnum_ascii_only(\"\") == False\n    assert is_alnum_ascii_only(\" \") == False\n    assert is_alnum_ascii_only(\"abc_123\") == False\n    assert is_alnum_ascii_only(\"中文\") == False\n    assert is_alnum_ascii_only(\"a b\") == False\n    assert is_alnum_ascii_only(None) == False\n\n\ndef test_starts_with_prefix():\n    assert starts_with_prefix(\"test123\", \"test\") == True\n    assert starts_with_prefix(\"hello\", \"HEL\") == False\n    assert starts_with_prefix(\"\", \"test\") == False\n    assert starts_with_prefix(\"short\", \"longerprefix\") == False\n    assert starts_with_prefix(\"abc\", \"\") == False\n    assert starts_with_prefix(\"abc\", None) == False\n    assert starts_with_prefix(None, \"test\") == False\n    assert starts_with_prefix(\"test123\", \"\") == False\n\n# Given test cases from requirements\n\ndef test_given_test_cases():\n    assert is_digits_only(\"123\") == True\n    assert is_alnum_ascii_only(\"abc123\") == True\n    assert is_alnum_ascii_only(\"abc123!\") == False\n    assert starts_with_prefix(\"test123\", \"test\") == True\n    assert starts_with_prefix(\"hello\", \"HEL\") == False\n    assert is_digits_only(\"\") == False\n    assert is_alnum_ascii_only(\"\") == False\n    assert starts_with_prefix(\"\", \"test\") == False\n    assert is_digits_only(None) == False\n    assert is_alnum_ascii_only(None) == False\n    assert starts_with_prefix(\"hello\", None) == False"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 4,
+      "passed_tests": 4,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "....                                                                     [100%]\n4 passed in 0.09s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_evafsvxn",
+      "total_lines": 106,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "....                                                                     [100%]\n4 passed in 0.09s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_evafsvxn",
+          "total_lines": 106,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "....                                                                     [100%]\n4 passed in 0.09s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_evafsvxn",
+          "total_lines": 106,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "sample_id": "number_statistics",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 52.1986,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 6,
+    "passed_tests": 6,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_i1fq4ppb",
+    "total_lines": 95,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 6,
+        "passed_tests": 6,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_i1fq4ppb",
+        "total_lines": 95,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现数字统计工具，输入数字列表，返回最小值、最大值、平均值、总和，空列表时抛出 ValueError。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现数字统计工具，输入数字列表，返回最小值、最大值、平均值、总和，空列表时抛出 ValueError。",
+    "requirement_analysis": {
+      "summary": "实现一个数字统计工具，接收数字列表作为输入，输出最小值、最大值、平均值和总和；空列表输入应抛出 ValueError。",
+      "functional_requirements": [
+        "计算输入数字列表的最小值",
+        "计算输入数字列表的最大值",
+        "计算输入数字列表的平均值",
+        "计算输入数字列表的总和",
+        "对空列表输入进行校验并抛出 ValueError"
+      ],
+      "inputs": [
+        "数字列表（非空时包含至少一个数值，支持 int 或 float）"
+      ],
+      "outputs": [
+        "最小值（数值类型，与输入元素类型一致或可推导）",
+        "最大值（数值类型，与输入元素类型一致或可推导）",
+        "平均值（float 类型）",
+        "总和（数值类型，与输入元素类型一致或可推导）"
+      ],
+      "constraints": [
+        "输入必须为可迭代的数字序列（如 list、tuple）",
+        "列表中所有元素必须为数值类型（int 或 float），否则行为未定义",
+        "空列表必须触发 ValueError 异常，不返回任何统计结果",
+        "平均值应为浮点数，即使输入全为 int"
+      ],
+      "edge_cases": [
+        "输入为空列表 []",
+        "输入为单个数字的列表 [x]",
+        "输入包含负数、零、正数混合",
+        "输入包含浮点数和整数混合",
+        "输入包含极大或极小数值（可能引发浮点精度或溢出问题）",
+        "输入为非列表可迭代对象（如 generator、set），需明确是否支持"
+      ],
+      "testable_points": [
+        "传入 [] 时是否准确抛出 ValueError",
+        "传入 [1, 2, 3] 时是否返回 min=1, max=3, avg=2.0, sum=6",
+        "传入 [-5, 0, 5] 时是否返回 min=-5, max=5, avg=0.0, sum=0",
+        "传入 [42] 时是否返回 min=42, max=42, avg=42.0, sum=42",
+        "传入 [1.5, 2.5] 时是否返回 min=1.5, max=2.5, avg=2.0, sum=4.0",
+        "传入 [1, 2.0, 3] 时是否正确处理混合类型并返回合理数值结果"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "description": "单文件命令行工具，定义一个函数 compute_stats 接收数字列表并返回命名元组形式的统计结果；主程序处理 sys.argv 输入或提供简单测试入口。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "计算输入数字列表的最小值",
+        "计算输入数字列表的最大值",
+        "计算输入数字列表的平均值",
+        "计算输入数字列表的总和",
+        "对空列表输入进行校验并抛出 ValueError"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "from collections import namedtuple\nimport sys\n\nStats = namedtuple('Stats', ['min', 'max', 'avg', 'sum'])\n\ndef compute_stats(numbers):\n    if not numbers:\n        raise ValueError(\"List is empty\")\n    \n    nums = list(numbers)\n    min_val = min(nums)\n    max_val = max(nums)\n    sum_val = sum(nums)\n    avg_val = float(sum_val) / len(nums)\n    \n    return Stats(min=min_val, max=max_val, avg=avg_val, sum=sum_val)\n\nif __name__ == \"__main__\":\n    # Simple CLI: expects space-separated numbers as args, e.g., python main.py 1 2 3\n    if len(sys.argv) < 2:\n        print(\"Usage: python main.py <number> [number] ...\")\n        sys.exit(1)\n    \n    try:\n        numbers = [float(x) if '.' in x else int(x) for x in sys.argv[1:]]\n        # Convert back to int where possible to preserve type in output (e.g., [1, 2, 3] stays int)\n        # But computation uses numeric coercion; final result types follow input element types as much as possible.\n        # However, since we allow mixed int/float and avg must be float, we rely on Python's natural behavior.\n        # For consistency, parse as float then cast int-only floats to int only for display? Not required per spec.\n        # Instead: use original parsing logic — but simpler: just convert all to float for uniformity in calculation,\n        # yet preserve int when all are int and no decimal point was given? Not needed.\n        # Per constraints: avg must be float, others follow natural type. So we do minimal coercion.\n        # Let's re-parse conservatively: try int first, fallback to float.\n        parsed = []\n        for x in sys.argv[1:]:\n            try:\n                if '.' not in x and 'e' not in x.lower():\n                    parsed.append(int(x))\n                else:\n                    parsed.append(float(x))\n            except ValueError:\n                parsed.append(float(x))\n        result = compute_stats(parsed)\n        print(f\"min={result.min}, max={result.max}, avg={result.avg}, sum={result.sum}\")\n    except ValueError as e:\n        if str(e) == \"List is empty\":\n            print(\"Error: List is empty\")\n            sys.exit(1)\n        else:\n            print(f\"Error: {e}\")\n            sys.exit(1)\n    except Exception as e:\n        print(f\"Error: {e}\")\n        sys.exit(1)",
+      "test_main.py": "import pytest\nfrom main import compute_stats\n\ndef test_empty_list():\n    with pytest.raises(ValueError, match=\"List is empty\"):\n        compute_stats([])\n\ndef test_simple_list():\n    result = compute_stats([1, 2, 3])\n    assert result.min == 1\n    assert result.max == 3\n    assert result.avg == 2.0\n    assert result.sum == 6\n\ndef test_negative_zero_positive():\n    result = compute_stats([-5, 0, 5])\n    assert result.min == -5\n    assert result.max == 5\n    assert result.avg == 0.0\n    assert result.sum == 0\n\ndef test_single_element():\n    result = compute_stats([42])\n    assert result.min == 42\n    assert result.max == 42\n    assert result.avg == 42.0\n    assert result.sum == 42\n\ndef test_floats_only():\n    result = compute_stats([1.5, 2.5])\n    assert result.min == 1.5\n    assert result.max == 2.5\n    assert result.avg == 2.0\n    assert result.sum == 4.0\n\ndef test_mixed_int_float():\n    result = compute_stats([1, 2.0, 3])\n    assert result.min == 1\n    assert result.max == 3\n    assert result.avg == 2.0\n    assert result.sum == 6.0"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 6,
+      "passed_tests": 6,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_i1fq4ppb",
+      "total_lines": 95,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 6,
+          "passed_tests": 6,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_i1fq4ppb",
+          "total_lines": 95,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 6,
+          "passed_tests": 6,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_i1fq4ppb",
+          "total_lines": 95,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

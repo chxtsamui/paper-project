@@ -1,0 +1,253 @@
+{
+  "sample_id": "mbpp_210",
+  "source": "mbpp",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 34.254,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 2,
+    "passed_tests": 2,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4kfojmfo",
+    "total_lines": 33,
+    "repo_mode": false,
+    "failed_test_names": [],
+    "traceback_summary": [],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [],
+    "timeout": false,
+    "returncode": 0
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Single-file regex validation function",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 2,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4kfojmfo",
+        "total_lines": 33,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "Unknown",
+        "suggested_decision": "success",
+        "affected_requirements": [],
+        "evidence": [],
+        "confidence": 1.0
+      },
+      "suggested_decision": "success",
+      "actual_decision": "success",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check that the given string contains only a certain set of characters(in this case a-z, a-z and 0-9) by using regex.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_allowed_specific_char(\"ABCDEFabcdef123450\") == True\nassert is_allowed_specific_char(\"*&%@#!}{\") == False\nassert is_allowed_specific_char(\"HELLOhowareyou98765\") == True\n",
+  "raw_result": {
+    "success": true,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check that the given string contains only a certain set of characters(in this case a-z, a-z and 0-9) by using regex.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_allowed_specific_char(\"ABCDEFabcdef123450\") == True\nassert is_allowed_specific_char(\"*&%@#!}{\") == False\nassert is_allowed_specific_char(\"HELLOhowareyou98765\") == True\n",
+    "requirement_analysis": {
+      "summary": "实现一个函数，使用正则表达式检查字符串是否仅包含小写字母 a-z、大写字母 A-Z 和数字 0-9。",
+      "functional_requirements": [
+        "函数应使用正则表达式验证输入字符串是否仅由字母（大小写）和数字组成",
+        "函数应返回布尔值：True 表示字符串仅包含允许的字符，False 表示包含其他字符"
+      ],
+      "inputs": [
+        "一个字符串，可能包含任意字符"
+      ],
+      "outputs": [
+        "布尔值：True 或 False"
+      ],
+      "constraints": [
+        "函数名必须为 is_allowed_specific_char",
+        "不能使用 input() 或任何交互式输入",
+        "代码必须可被 pytest 测试",
+        "只能使用正则表达式进行字符集验证"
+      ],
+      "edge_cases": [
+        "空字符串",
+        "仅包含允许字符的字符串（如全字母、全数字、混合）",
+        "包含不允许字符的字符串（如标点符号、空格、特殊符号）",
+        "仅包含不允许字符的字符串",
+        "单个允许字符或单个不允许字符"
+      ],
+      "testable_points": [
+        "输入 'ABCDEFabcdef123450' 应返回 True",
+        "输入 '*&%@#!}{' 应返回 False",
+        "输入 'HELLOhowareyou98765' 应返回 True",
+        "输入空字符串应返回 True",
+        "输入 'a1B2c3!' 应返回 False",
+        "输入 ' '（空格）应返回 False"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "Single-file regex validation function",
+      "description": "Implement the required function in a single Python file with no additional structure. The function uses re.fullmatch to validate that the input string contains only a-z, A-Z, and 0-9.",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "函数应使用正则表达式验证输入字符串是否仅由字母（大小写）和数字组成",
+        "函数应返回布尔值：True 表示字符串仅包含允许的字符，False 表示包含其他字符",
+        "函数名必须为 is_allowed_specific_char",
+        "不能使用 input() 或任何交互式输入",
+        "代码必须可被 pytest 测试",
+        "只能使用正则表达式进行字符集验证"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import re\n\ndef is_allowed_specific_char(string):\n    \"\"\"\n    Check if the given string contains only a-z, A-Z and 0-9 characters.\n    \n    Args:\n        string (str): The input string to validate.\n        \n    Returns:\n        bool: True if string contains only allowed characters, False otherwise.\n    \"\"\"\n    pattern = r'^[a-zA-Z0-9]*$'\n    return bool(re.fullmatch(pattern, string))\n\nif __name__ == \"__main__\":\n    # Example usage\n    print(is_allowed_specific_char(\"ABCDEFabcdef123450\"))",
+      "test_main.py": "from main import is_allowed_specific_char\n\ndef test_given_cases():\n    assert is_allowed_specific_char(\"ABCDEFabcdef123450\") == True\n    assert is_allowed_specific_char(\"*&%@#!}{\") == False\n    assert is_allowed_specific_char(\"HELLOhowareyou98765\") == True\n\ndef test_edge_cases():\n    assert is_allowed_specific_char(\"\") == True\n    assert is_allowed_specific_char(\"a1B2c3!\") == False\n    assert is_allowed_specific_char(\" \") == False\n    assert is_allowed_specific_char(\"a\") == True\n    assert is_allowed_specific_char(\"Z\") == True\n    assert is_allowed_specific_char(\"9\") == True\n    assert is_allowed_specific_char(\"!\") == False"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 2,
+      "passed_tests": 2,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4kfojmfo",
+      "total_lines": 33,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single-file regex validation function",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4kfojmfo",
+          "total_lines": 33,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "success",
+          "affected_requirements": [],
+          "evidence": [],
+          "confidence": 1.0
+        },
+        "suggested_decision": "success",
+        "actual_decision": "success",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "method": "Direct",
+    "total_samples": 30,
+    "success_count": 24,
+    "success_rate": 0.8,
+    "avg_test_pass_rate": 0.9019,
+    "avg_plans_tried": 1.0,
+    "avg_repair_count": 0.0,
+    "avg_switch_count": 0.0,
+    "avg_runtime_seconds": 20.3527,
+    "error_type_distribution": {
+      "Unknown": 6,
+      "None": 24
+    },
+    "avg_history_steps": 1.0
+  },
+  {
+    "method": "MultiPlan",
+    "total_samples": 30,
+    "success_count": 26,
+    "success_rate": 0.8667,
+    "avg_test_pass_rate": 0.9347,
+    "avg_plans_tried": 1.4,
+    "avg_repair_count": 0.0,
+    "avg_switch_count": 0.5333,
+    "avg_runtime_seconds": 76.48,
+    "error_type_distribution": {
+      "None": 26,
+      "TestFailure": 4
+    },
+    "avg_history_steps": 1.4
+  },
+  {
+    "method": "Ours",
+    "total_samples": 5,
+    "success_count": 5,
+    "success_rate": 1.0,
+    "avg_test_pass_rate": 1.0,
+    "avg_plans_tried": 1.0,
+    "avg_repair_count": 0.0,
+    "avg_switch_count": 0.0,
+    "avg_runtime_seconds": 150.6523,
+    "error_type_distribution": {
+      "None": 5
+    },
+    "avg_history_steps": 1.0
+  }
+]

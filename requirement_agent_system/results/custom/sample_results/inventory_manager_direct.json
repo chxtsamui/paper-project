@@ -1,0 +1,130 @@
+{
+  "sample_id": "inventory_manager",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 36.7699,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 14,
+    "passed_tests": 14,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..............                                                           [100%]\n14 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8ewhg8ah",
+    "total_lines": 153,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 14,
+        "passed_tests": 14,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..............                                                           [100%]\n14 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8ewhg8ah",
+        "total_lines": 153,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现简单库存管理器，支持添加商品、增加库存、减少库存、查询库存，库存不能为负数。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现简单库存管理器，支持添加商品、增加库存、减少库存、查询库存，库存不能为负数。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class InventoryManager:\n    def __init__(self):\n        self.inventory = {}\n\n    def add_item(self, name: str, quantity: int) -> None:\n        if name in self.inventory:\n            raise ValueError(f\"Item '{name}' already exists.\")\n        if quantity < 0:\n            raise ValueError(\"Initial quantity cannot be negative.\")\n        self.inventory[name] = quantity\n\n    def increase_stock(self, name: str, quantity: int) -> None:\n        if name not in self.inventory:\n            raise KeyError(f\"Item '{name}' does not exist.\")\n        if quantity < 0:\n            raise ValueError(\"Increase quantity cannot be negative.\")\n        self.inventory[name] += quantity\n\n    def decrease_stock(self, name: str, quantity: int) -> None:\n        if name not in self.inventory:\n            raise KeyError(f\"Item '{name}' does not exist.\")\n        if quantity < 0:\n            raise ValueError(\"Decrease quantity cannot be negative.\")\n        new_quantity = self.inventory[name] - quantity\n        if new_quantity < 0:\n            raise ValueError(f\"Cannot decrease stock of '{name}' by {quantity}: insufficient stock.\")\n        self.inventory[name] = new_quantity\n\n    def get_stock(self, name: str) -> int:\n        if name not in self.inventory:\n            raise KeyError(f\"Item '{name}' does not exist.\")\n        return self.inventory[name]\n\n    def list_all(self) -> dict:\n        return self.inventory.copy()\n\n# CLI interface (optional, for direct execution)\nif __name__ == \"__main__\":\n    import sys\n    if len(sys.argv) < 2:\n        print(\"Usage: python main.py <command> [args...]\")\n        print(\"Commands: add <name> <qty>, inc <name> <qty>, dec <name> <qty>, get <name>, list\")\n        sys.exit(1)\n\n    manager = InventoryManager()\n    cmd = sys.argv[1]\n\n    try:\n        if cmd == \"add\" and len(sys.argv) == 4:\n            manager.add_item(sys.argv[2], int(sys.argv[3]))\n            print(f\"Added '{sys.argv[2]}' with quantity {sys.argv[3]}\")\n        elif cmd == \"inc\" and len(sys.argv) == 4:\n            manager.increase_stock(sys.argv[2], int(sys.argv[3]))\n            print(f\"Increased '{sys.argv[2]}' by {sys.argv[3]}\")\n        elif cmd == \"dec\" and len(sys.argv) == 4:\n            manager.decrease_stock(sys.argv[2], int(sys.argv[3]))\n            print(f\"Decreased '{sys.argv[2]}' by {sys.argv[3]}\")\n        elif cmd == \"get\" and len(sys.argv) == 3:\n            qty = manager.get_stock(sys.argv[2])\n            print(f\"'{sys.argv[2]}' stock: {qty}\")\n        elif cmd == \"list\" and len(sys.argv) == 2:\n            items = manager.list_all()\n            if items:\n                for name, qty in items.items():\n                    print(f\"{name}: {qty}\")\n            else:\n                print(\"Inventory is empty.\")\n        else:\n            print(\"Invalid command or arguments.\")\n    except Exception as e:\n        print(f\"Error: {e}\")",
+      "test_main.py": "import pytest\nfrom main import InventoryManager\n\ndef test_add_item():\n    manager = InventoryManager()\n    manager.add_item(\"apple\", 10)\n    assert manager.get_stock(\"apple\") == 10\n\ndef test_add_duplicate_item():\n    manager = InventoryManager()\n    manager.add_item(\"banana\", 5)\n    with pytest.raises(ValueError, match=\"already exists\"):\n        manager.add_item(\"banana\", 3)\n\ndef test_add_negative_initial_quantity():\n    manager = InventoryManager()\n    with pytest.raises(ValueError, match=\"negative\"):\n        manager.add_item(\"orange\", -1)\n\ndef test_increase_stock():\n    manager = InventoryManager()\n    manager.add_item(\"apple\", 10)\n    manager.increase_stock(\"apple\", 5)\n    assert manager.get_stock(\"apple\") == 15\n\ndef test_increase_nonexistent_item():\n    manager = InventoryManager()\n    with pytest.raises(KeyError, match=\"does not exist\"):\n        manager.increase_stock(\"grape\", 3)\n\ndef test_increase_negative_quantity():\n    manager = InventoryManager()\n    manager.add_item(\"apple\", 10)\n    with pytest.raises(ValueError, match=\"negative\"):\n        manager.increase_stock(\"apple\", -2)\n\ndef test_decrease_stock():\n    manager = InventoryManager()\n    manager.add_item(\"apple\", 10)\n    manager.decrease_stock(\"apple\", 3)\n    assert manager.get_stock(\"apple\") == 7\n\ndef test_decrease_to_zero():\n    manager = InventoryManager()\n    manager.add_item(\"apple\", 5)\n    manager.decrease_stock(\"apple\", 5)\n    assert manager.get_stock(\"apple\") == 0\n\ndef test_decrease_insufficient_stock():\n    manager = InventoryManager()\n    manager.add_item(\"apple\", 3)\n    with pytest.raises(ValueError, match=\"insufficient stock\"):\n        manager.decrease_stock(\"apple\", 5)\n\ndef test_decrease_nonexistent_item():\n    manager = InventoryManager()\n    with pytest.raises(KeyError, match=\"does not exist\"):\n        manager.decrease_stock(\"grape\", 1)\n\ndef test_decrease_negative_quantity():\n    manager = InventoryManager()\n    manager.add_item(\"apple\", 10)\n    with pytest.raises(ValueError, match=\"negative\"):\n        manager.decrease_stock(\"apple\", -2)\n\ndef test_get_nonexistent_item():\n    manager = InventoryManager()\n    with pytest.raises(KeyError, match=\"does not exist\"):\n        manager.get_stock(\"unknown\")\n\ndef test_list_all():\n    manager = InventoryManager()\n    manager.add_item(\"apple\", 10)\n    manager.add_item(\"banana\", 5)\n    result = manager.list_all()\n    assert result == {\"apple\": 10, \"banana\": 5}\n\ndef test_list_empty():\n    manager = InventoryManager()\n    assert manager.list_all() == {}\n\n# Given test cases — none explicitly provided, so no additional asserts required."
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 14,
+      "passed_tests": 14,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..............                                                           [100%]\n14 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8ewhg8ah",
+      "total_lines": 153,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 14,
+          "passed_tests": 14,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..............                                                           [100%]\n14 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8ewhg8ah",
+          "total_lines": 153,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

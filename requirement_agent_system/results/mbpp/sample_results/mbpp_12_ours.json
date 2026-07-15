@@ -1,0 +1,178 @@
+{
+  "sample_id": "mbpp_12",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 116.5677,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b0an7hu4",
+    "total_lines": 10,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "极简单文件纯函数实现",
+      "initial_score": 0.9,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b0an7hu4",
+        "total_lines": 10,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to sort a given matrix in ascending order according to the sum of its rows.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]\nassert sort_matrix([[1, 2, 3], [-2, 4, -5], [1, -1, 1]])==[[-2, 4, -5], [1, -1, 1], [1, 2, 3]]\nassert sort_matrix([[5,8,9],[6,4,3],[2,1,4]])==[[2, 1, 4], [6, 4, 3], [5, 8, 9]]\n",
+  "raw_result": {
+    "success": true,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to sort a given matrix in ascending order according to the sum of its rows.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]\nassert sort_matrix([[1, 2, 3], [-2, 4, -5], [1, -1, 1]])==[[-2, 4, -5], [1, -1, 1], [1, 2, 3]]\nassert sort_matrix([[5,8,9],[6,4,3],[2,1,4]])==[[2, 1, 4], [6, 4, 3], [5, 8, 9]]\n",
+    "requirement_analysis": {
+      "summary": "实现一个名为 sort_matrix 的 Python 函数，接收一个二维整数列表（矩阵），根据每一行元素的总和进行升序排序，并返回排序后的矩阵。代码需满足无交互式输入且可被 pytest 测试的约束。",
+      "functional_requirements": [
+        "实现名为 sort_matrix 的核心函数",
+        "计算矩阵中每一行所有元素的总和",
+        "根据计算出的行总和对矩阵的行进行升序排序",
+        "返回排序后的二维列表"
+      ],
+      "inputs": [
+        "一个二维列表（矩阵），元素为整数（包含正数、负数和零）"
+      ],
+      "outputs": [
+        "一个二维列表，表示按行元素总和升序排列后的矩阵"
+      ],
+      "constraints": [
+        "函数名必须严格为 sort_matrix",
+        "禁止使用 input() 函数",
+        "禁止编写交互式程序",
+        "代码结构必须支持被 pytest 直接测试（避免顶层副作用代码）",
+        "排序规则必须为升序（ascending order）"
+      ],
+      "edge_cases": [
+        "输入为空矩阵 []",
+        "输入矩阵包含空行 [[]]",
+        "输入矩阵只有一行",
+        "所有行的元素总和相等",
+        "行元素总和包含负数"
+      ],
+      "testable_points": [
+        "验证函数 sort_matrix 存在且可调用",
+        "验证全正数矩阵按行和升序排序的正确性（测试用例1）",
+        "验证包含负数矩阵按行和升序排序的正确性（测试用例2）",
+        "验证乱序矩阵按行和升序排序的正确性（测试用例3）",
+        "验证代码源码中不包含 input() 调用",
+        "验证代码不包含交互式执行逻辑",
+        "验证代码文件能够被 pytest 成功收集和运行"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "极简单文件纯函数实现",
+      "description": "在单个 Python 文件中直接实现 sort_matrix 函数。利用 Python 内置的 sorted 函数和 sum 函数作为排序键。不包含任何顶层执行代码或 input()，确保 pytest 导入时零副作用，最大程度避免语法和运行时错误。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "实现名为 sort_matrix 的核心函数",
+        "计算矩阵中每一行所有元素的总和",
+        "根据计算出的行总和对矩阵的行进行升序排序",
+        "返回排序后的二维列表",
+        "禁止使用 input() 函数",
+        "禁止编写交互式程序",
+        "代码结构必须支持被 pytest 直接测试"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.1,
+      "initial_score": 0.9
+    },
+    "final_files": {
+      "main.py": "def sort_matrix(matrix):\n    \"\"\"Sort a given matrix in ascending order according to the sum of its rows.\"\"\"\n    return sorted(matrix, key=sum)\n",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]\n    assert sort_matrix([[1, 2, 3], [-2, 4, -5], [1, -1, 1]])==[[-2, 4, -5], [1, -1, 1], [1, 2, 3]]\n    assert sort_matrix([[5,8,9],[6,4,3],[2,1,4]])==[[2, 1, 4], [6, 4, 3], [5, 8, 9]]\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b0an7hu4",
+      "total_lines": 10,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "极简单文件纯函数实现",
+        "initial_score": 0.9,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b0an7hu4",
+          "total_lines": 10,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "sample_id": "url_parser",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 18.2386,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_1bzr03pf",
+    "total_lines": 67,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 5,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_1bzr03pf",
+        "total_lines": 67,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现 URL 解析工具，输入 URL 字符串，返回 scheme、host、path、query 字段。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现 URL 解析工具，输入 URL 字符串，返回 scheme、host、path、query 字段。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "from urllib.parse import urlparse\n\ndef parse_url(url):\n    \"\"\"\n    Parse a URL string and return a dictionary with scheme, host, path, and query.\n    \n    Args:\n        url (str): The URL string to parse.\n    \n    Returns:\n        dict: A dictionary containing keys 'scheme', 'host', 'path', 'query'.\n              'host' is the netloc (e.g., 'example.com:8080'), not just hostname.\n    \"\"\"\n    parsed = urlparse(url)\n    return {\n        'scheme': parsed.scheme,\n        'host': parsed.netloc,\n        'path': parsed.path,\n        'query': parsed.query\n    }\n\nif __name__ == \"__main__\":\n    # Example usage\n    import sys\n    if len(sys.argv) > 1:\n        url = sys.argv[1]\n        result = parse_url(url)\n        print(result)\n    else:\n        print(\"Usage: python main.py <url>\")",
+      "test_main.py": "import pytest\nfrom main import parse_url\n\ndef test_parse_url_basic():\n    result = parse_url(\"https://example.com/path/to/page?name=value&other=123\")\n    assert result['scheme'] == 'https'\n    assert result['host'] == 'example.com'\n    assert result['path'] == '/path/to/page'\n    assert result['query'] == 'name=value&other=123'\n\ndef test_parse_url_http_with_port():\n    result = parse_url(\"http://localhost:8080/api/data?format=json\")\n    assert result['scheme'] == 'http'\n    assert result['host'] == 'localhost:8080'\n    assert result['path'] == '/api/data'\n    assert result['query'] == 'format=json'\n\ndef test_parse_url_no_query():\n    result = parse_url(\"https://test.org/about\")\n    assert result['scheme'] == 'https'\n    assert result['host'] == 'test.org'\n    assert result['path'] == '/about'\n    assert result['query'] == ''\n\ndef test_parse_url_empty_path():\n    result = parse_url(\"ftp://files.example.com/\")\n    assert result['scheme'] == 'ftp'\n    assert result['host'] == 'files.example.com'\n    assert result['path'] == '/'\n    assert result['query'] == ''\n\ndef test_parse_url_with_userinfo():\n    result = parse_url(\"https://user:pass@example.com:443/path?x=1\")\n    assert result['scheme'] == 'https'\n    assert result['host'] == 'user:pass@example.com:443'\n    assert result['path'] == '/path'\n    assert result['query'] == 'x=1'"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 5,
+      "passed_tests": 5,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_1bzr03pf",
+      "total_lines": 67,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_1bzr03pf",
+          "total_lines": 67,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "sample_id": "shopping_cart",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 24.0981,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 8,
+    "passed_tests": 8,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "........                                                                 [100%]\n8 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_xlltmdo6",
+    "total_lines": 98,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 8,
+        "passed_tests": 8,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "........                                                                 [100%]\n8 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_xlltmdo6",
+        "total_lines": 98,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现购物车系统，支持添加商品、删除商品、计算总价、清空购物车。商品包含名称、单价和数量。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现购物车系统，支持添加商品、删除商品、计算总价、清空购物车。商品包含名称、单价和数量。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class ShoppingCart:\n    def __init__(self):\n        self.items = []  # list of dicts: {\"name\": str, \"price\": float, \"quantity\": int}\n\n    def add_item(self, name: str, price: float, quantity: int = 1):\n        if quantity <= 0 or price < 0:\n            raise ValueError(\"Quantity must be positive and price must be non-negative\")\n        # Check if item already exists\n        for item in self.items:\n            if item[\"name\"] == name:\n                item[\"quantity\"] += quantity\n                return\n        self.items.append({\"name\": name, \"price\": price, \"quantity\": quantity})\n\n    def remove_item(self, name: str, quantity: int = None):\n        for i, item in enumerate(self.items):\n            if item[\"name\"] == name:\n                if quantity is None or quantity >= item[\"quantity\"]:\n                    self.items.pop(i)\n                    return True\n                elif quantity > 0:\n                    item[\"quantity\"] -= quantity\n                    return True\n        return False\n\n    def total_price(self) -> float:\n        return sum(item[\"price\"] * item[\"quantity\"] for item in self.items)\n\n    def clear(self):\n        self.items.clear()\n\n    def get_items(self):\n        return self.items.copy()\n\nif __name__ == \"__main__\":\n    # Example usage\n    cart = ShoppingCart()\n    cart.add_item(\"Apple\", 1.5, 2)\n    cart.add_item(\"Banana\", 0.8, 3)\n    print(f\"Total: ${cart.total_price():.2f}\")\n    cart.remove_item(\"Apple\", 1)\n    print(f\"After removing 1 Apple: ${cart.total_price():.2f}\")\n    cart.clear()\n    print(f\"After clear: ${cart.total_price():.2f}\")",
+      "test_main.py": "import pytest\nfrom main import ShoppingCart\n\ndef test_add_item():\n    cart = ShoppingCart()\n    cart.add_item(\"Apple\", 1.5, 2)\n    assert len(cart.get_items()) == 1\n    assert cart.get_items()[0][\"name\"] == \"Apple\"\n    assert cart.get_items()[0][\"quantity\"] == 2\n\ndef test_add_duplicate_item():\n    cart = ShoppingCart()\n    cart.add_item(\"Apple\", 1.5, 2)\n    cart.add_item(\"Apple\", 1.5, 3)\n    assert cart.get_items()[0][\"quantity\"] == 5\n\ndef test_remove_item_full():\n    cart = ShoppingCart()\n    cart.add_item(\"Apple\", 1.5, 2)\n    result = cart.remove_item(\"Apple\")\n    assert result is True\n    assert len(cart.get_items()) == 0\n\ndef test_remove_item_partial():\n    cart = ShoppingCart()\n    cart.add_item(\"Apple\", 1.5, 5)\n    result = cart.remove_item(\"Apple\", 2)\n    assert result is True\n    assert cart.get_items()[0][\"quantity\"] == 3\n\ndef test_remove_nonexistent_item():\n    cart = ShoppingCart()\n    result = cart.remove_item(\"Orange\")\n    assert result is False\n\ndef test_total_price():\n    cart = ShoppingCart()\n    cart.add_item(\"Apple\", 1.5, 2)\n    cart.add_item(\"Banana\", 0.8, 3)\n    assert cart.total_price() == 5.4\n\ndef test_clear():\n    cart = ShoppingCart()\n    cart.add_item(\"Apple\", 1.5, 2)\n    cart.clear()\n    assert cart.total_price() == 0.0\n    assert len(cart.get_items()) == 0\n\ndef test_invalid_quantity_or_price():\n    cart = ShoppingCart()\n    with pytest.raises(ValueError):\n        cart.add_item(\"Apple\", 1.5, 0)\n    with pytest.raises(ValueError):\n        cart.add_item(\"Apple\", -1.0, 1)"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 8,
+      "passed_tests": 8,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "........                                                                 [100%]\n8 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_xlltmdo6",
+      "total_lines": 98,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 8,
+          "passed_tests": 8,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "........                                                                 [100%]\n8 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_xlltmdo6",
+          "total_lines": 98,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "sample_id": "mbpp_56",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": true,
+  "total_history_steps": 3,
+  "plans_tried": 2,
+  "repair_count": 1,
+  "switch_count": 1,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 81.566,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_paa4n06p",
+    "total_lines": 31,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_________________________________ test_check __________________________________\n\n    def test_check():\n        assert check(70) == False\n        assert check(23) == False\n        assert check(73) == True\n    \n        # Additional tests for edge cases\n>       assert check(-1) == False  # Negative number\n               ^^^^^^^^^\n\ntest_main.py:11: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    return (n + 1) == 2 * reverse_number(n)\n                          ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -1\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '1-'\n\nmain.py:2: ValueError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_check - ValueError: invalid literal for int() with ...\n1 failed in 0.23s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_________________________________ test_check __________________________________\n\n    def test_check():\n        assert check(70) == False\n        assert check(23) == False\n        assert check(73) == True\n    \n        # Additional tests for edge cases\n>       assert check(-1) == False  # Negative number\n               ^^^^^^^^^\n\ntest_main.py:11: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    return (n + 1) == 2 * reverse_number(n)\n                          ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -1\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '1-'\n\nmain.py:2: ValueError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_check - ValueError: invalid literal for int() with ...\n1 failed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4c1yd4o8",
+        "total_lines": 26,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化Python程序",
+      "initial_score": 0.48,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 3,
+        "failed_tests": 2,
+        "test_pass_rate": 0.6,
+        "stdout": ".F..F                                                                    [100%]\n================================== FAILURES ===================================\n__________________________ test_edge_cases[-1-False] __________________________\n\ninput_value = -1, expected_output = False\n\n    @pytest.mark.parametrize(\"input_value, expected_output\", [\n        (-1, False),  # Negative number\n        (0, False),   # Zero\n        (123456789, False),  # Large positive integer\n        (-987654321, False)  # Large negative integer\n    ])\n    def test_edge_cases(input_value, expected_output):\n>       assert check(input_value) == expected_output\n               ^^^^^^^^^^^^^^^^^^\n\ntest_main.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    reversed_n = reverse_number(n)\n                 ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -1\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '1-'\n\nmain.py:2: ValueError\n______________________ test_edge_cases[-987654321-False] ______________________\n\ninput_value = -987654321, expected_output = False\n\n    @pytest.mark.parametrize(\"input_value, expected_output\", [\n        (-1, False),  # Negative number\n        (0, False),   # Zero\n        (123456789, False),  # Large positive integer\n        (-987654321, False)  # Large negative integer\n    ])\n    def test_edge_cases(input_value, expected_output):\n>       assert check(input_value) == expected_output\n               ^^^^^^^^^^^^^^^^^^\n\ntest_main.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    reversed_n = reverse_number(n)\n                 ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -987654321\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '123456789-'\n\nmain.py:2: ValueError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_edge_cases[-1-False] - ValueError: invalid literal ...\nFAILED test_main.py::test_edge_cases[-987654321-False] - ValueError: invalid ...\n2 failed, 3 passed in 0.33s\n",
+        "stderr": "",
+        "error_log": ".F..F                                                                    [100%]\n================================== FAILURES ===================================\n__________________________ test_edge_cases[-1-False] __________________________\n\ninput_value = -1, expected_output = False\n\n    @pytest.mark.parametrize(\"input_value, expected_output\", [\n        (-1, False),  # Negative number\n        (0, False),   # Zero\n        (123456789, False),  # Large positive integer\n        (-987654321, False)  # Large negative integer\n    ])\n    def test_edge_cases(input_value, expected_output):\n>       assert check(input_value) == expected_output\n               ^^^^^^^^^^^^^^^^^^\n\ntest_main.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    reversed_n = reverse_number(n)\n                 ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -1\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '1-'\n\nmain.py:2: ValueError\n______________________ test_edge_cases[-987654321-False] ______________________\n\ninput_value = -987654321, expected_output = False\n\n    @pytest.mark.parametrize(\"input_value, expected_output\", [\n        (-1, False),  # Negative number\n        (0, False),   # Zero\n        (123456789, False),  # Large positive integer\n        (-987654321, False)  # Large negative integer\n    ])\n    def test_edge_cases(input_value, expected_output):\n>       assert check(input_value) == expected_output\n               ^^^^^^^^^^^^^^^^^^\n\ntest_main.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    reversed_n = reverse_number(n)\n                 ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -987654321\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '123456789-'\n\nmain.py:2: ValueError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_edge_cases[-1-False] - ValueError: invalid literal ...\nFAILED test_main.py::test_edge_cases[-987654321-False] - ValueError: invalid ...\n2 failed, 3 passed in 0.33s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_z1353e61",
+        "total_lines": 29,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TestFailure",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "The error appears localized and repair attempts remain.",
+        "failure_penalty": 0.15
+      }
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_2",
+      "plan_name": "模块化Python程序",
+      "initial_score": 0.48,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 5,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_paa4n06p",
+        "total_lines": 31,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to check if a given number is one less than twice its reverse.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert check(70) == False\nassert check(23) == False\nassert check(73) == True\n",
+  "raw_result": {
+    "success": true,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to check if a given number is one less than twice its reverse.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert check(70) == False\nassert check(23) == False\nassert check(73) == True\n",
+    "requirement_analysis": {
+      "summary": "编写一个Python函数，用于检查给定的数字是否比其反转后的两倍少1。",
+      "functional_requirements": [
+        "定义一个函数来判断给定数字是否满足条件：该数字加1后等于其反转数的两倍。"
+      ],
+      "inputs": [
+        "整数 n - 待检查的数字"
+      ],
+      "outputs": [
+        "布尔值 - 如果给定数字满足条件则返回True，否则返回False"
+      ],
+      "constraints": [
+        "函数名必须为 check",
+        "参数列表必须接受一个整数作为输入",
+        "代码不能包含 input() 函数调用",
+        "程序不应是交互式的",
+        "代码应该能够通过 pytest 进行测试"
+      ],
+      "edge_cases": [
+        "当输入为负数时的行为",
+        "当输入为0时的行为",
+        "当输入非常大或非常小的正整数时的行为"
+      ],
+      "testable_points": [
+        "对于特定数值（如70, 23, 73）的正确性验证",
+        "处理边界情况的能力，例如最小/最大整数、零等",
+        "确保函数对所有类型的整数输入都能给出正确的布尔输出"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "模块化Python程序",
+      "description": "将功能分解为多个模块，如数字处理和逻辑判断等，以提高代码的可维护性和测试性。",
+      "architecture": "modular_python",
+      "covered_requirements": [
+        "定义一个函数来判断给定数字是否满足条件：该数字加1后等于其反转数的两倍。"
+      ],
+      "risk": "medium",
+      "testability": "high",
+      "simplicity": "medium",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.4,
+      "initial_score": 0.48
+    },
+    "final_files": {
+      "main.py": "def reverse_number(n):\n    if n < 0:\n        return -int(str(-n)[::-1])\n    return int(str(n)[::-1])\n\n\ndef check(n):\n    reversed_n = reverse_number(n)\n    return (2 * reversed_n) - 1 == n\n\nif __name__ == \"__main__\":\n    print(check(70))  # Example usage, should be False\n    print(check(23))  # Example usage, should be False\n    print(check(73))  # Example usage, should be True",
+      "test_main.py": "import pytest\nfrom main import *\n\ndef test_check():\n    assert check(70) == False\n    assert check(23) == False\n    assert check(73) == True\n\n# Edge cases\n@pytest.mark.parametrize(\"input_value, expected_output\", [\n    (-1, False),  # Negative number\n    (0, False),   # Zero\n    (123456789, False),  # Large positive integer\n    (-987654321, False)  # Large negative integer\n])\ndef test_edge_cases(input_value, expected_output):\n    assert check(input_value) == expected_output"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 5,
+      "passed_tests": 5,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_paa4n06p",
+      "total_lines": 31,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_________________________________ test_check __________________________________\n\n    def test_check():\n        assert check(70) == False\n        assert check(23) == False\n        assert check(73) == True\n    \n        # Additional tests for edge cases\n>       assert check(-1) == False  # Negative number\n               ^^^^^^^^^\n\ntest_main.py:11: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    return (n + 1) == 2 * reverse_number(n)\n                          ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -1\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '1-'\n\nmain.py:2: ValueError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_check - ValueError: invalid literal for int() with ...\n1 failed in 0.23s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_________________________________ test_check __________________________________\n\n    def test_check():\n        assert check(70) == False\n        assert check(23) == False\n        assert check(73) == True\n    \n        # Additional tests for edge cases\n>       assert check(-1) == False  # Negative number\n               ^^^^^^^^^\n\ntest_main.py:11: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    return (n + 1) == 2 * reverse_number(n)\n                          ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -1\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '1-'\n\nmain.py:2: ValueError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_check - ValueError: invalid literal for int() with ...\n1 failed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4c1yd4o8",
+          "total_lines": 26,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化Python程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 3,
+          "failed_tests": 2,
+          "test_pass_rate": 0.6,
+          "stdout": ".F..F                                                                    [100%]\n================================== FAILURES ===================================\n__________________________ test_edge_cases[-1-False] __________________________\n\ninput_value = -1, expected_output = False\n\n    @pytest.mark.parametrize(\"input_value, expected_output\", [\n        (-1, False),  # Negative number\n        (0, False),   # Zero\n        (123456789, False),  # Large positive integer\n        (-987654321, False)  # Large negative integer\n    ])\n    def test_edge_cases(input_value, expected_output):\n>       assert check(input_value) == expected_output\n               ^^^^^^^^^^^^^^^^^^\n\ntest_main.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    reversed_n = reverse_number(n)\n                 ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -1\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '1-'\n\nmain.py:2: ValueError\n______________________ test_edge_cases[-987654321-False] ______________________\n\ninput_value = -987654321, expected_output = False\n\n    @pytest.mark.parametrize(\"input_value, expected_output\", [\n        (-1, False),  # Negative number\n        (0, False),   # Zero\n        (123456789, False),  # Large positive integer\n        (-987654321, False)  # Large negative integer\n    ])\n    def test_edge_cases(input_value, expected_output):\n>       assert check(input_value) == expected_output\n               ^^^^^^^^^^^^^^^^^^\n\ntest_main.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    reversed_n = reverse_number(n)\n                 ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -987654321\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '123456789-'\n\nmain.py:2: ValueError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_edge_cases[-1-False] - ValueError: invalid literal ...\nFAILED test_main.py::test_edge_cases[-987654321-False] - ValueError: invalid ...\n2 failed, 3 passed in 0.33s\n",
+          "stderr": "",
+          "error_log": ".F..F                                                                    [100%]\n================================== FAILURES ===================================\n__________________________ test_edge_cases[-1-False] __________________________\n\ninput_value = -1, expected_output = False\n\n    @pytest.mark.parametrize(\"input_value, expected_output\", [\n        (-1, False),  # Negative number\n        (0, False),   # Zero\n        (123456789, False),  # Large positive integer\n        (-987654321, False)  # Large negative integer\n    ])\n    def test_edge_cases(input_value, expected_output):\n>       assert check(input_value) == expected_output\n               ^^^^^^^^^^^^^^^^^^\n\ntest_main.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    reversed_n = reverse_number(n)\n                 ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -1\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '1-'\n\nmain.py:2: ValueError\n______________________ test_edge_cases[-987654321-False] ______________________\n\ninput_value = -987654321, expected_output = False\n\n    @pytest.mark.parametrize(\"input_value, expected_output\", [\n        (-1, False),  # Negative number\n        (0, False),   # Zero\n        (123456789, False),  # Large positive integer\n        (-987654321, False)  # Large negative integer\n    ])\n    def test_edge_cases(input_value, expected_output):\n>       assert check(input_value) == expected_output\n               ^^^^^^^^^^^^^^^^^^\n\ntest_main.py:17: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:6: in check\n    reversed_n = reverse_number(n)\n                 ^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nn = -987654321\n\n    def reverse_number(n):\n>       return int(str(n)[::-1])\n               ^^^^^^^^^^^^^^^^^\nE       ValueError: invalid literal for int() with base 10: '123456789-'\n\nmain.py:2: ValueError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_edge_cases[-1-False] - ValueError: invalid literal ...\nFAILED test_main.py::test_edge_cases[-987654321-False] - ValueError: invalid ...\n2 failed, 3 passed in 0.33s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_z1353e61",
+          "total_lines": 29,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "The error appears localized and repair attempts remain.",
+          "failure_penalty": 0.15
+        }
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_2",
+        "plan_name": "模块化Python程序",
+        "initial_score": 0.48,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_paa4n06p",
+          "total_lines": 31,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "编写一个Python函数，用于检查给定的数字是否比其反转后的两倍少1。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

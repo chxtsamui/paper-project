@@ -1,0 +1,212 @@
+{
+  "sample_id": "order_amount_calculator",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 73.6773,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 11,
+    "passed_tests": 11,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "...........                                                              [100%]\n============================== warnings summary ===============================\ntest_main.py:73\n  C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5kp415j1\\test_main.py:73: SyntaxWarning: invalid escape sequence '\\['\n    with pytest.raises(ValueError, match=\"税率必须在 \\[0.0, 1.0\\] 范围内\"):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n11 passed, 1 warning in 0.11s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5kp415j1",
+    "total_lines": 143,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_order_calculator",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 11,
+        "passed_tests": 11,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "...........                                                              [100%]\n============================== warnings summary ===============================\ntest_main.py:73\n  C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5kp415j1\\test_main.py:73: SyntaxWarning: invalid escape sequence '\\['\n    with pytest.raises(ValueError, match=\"税率必须在 \\[0.0, 1.0\\] 范围内\"):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n11 passed, 1 warning in 0.11s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5kp415j1",
+        "total_lines": 143,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现订单金额计算器，根据商品单价和数量计算小计，支持折扣和税率，返回最终金额。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现订单金额计算器，根据商品单价和数量计算小计，支持折扣和税率，返回最终金额。",
+    "requirement_analysis": {
+      "summary": "订单金额计算器，基于商品单价、数量、折扣率和税率计算最终应付金额。",
+      "functional_requirements": [
+        "计算商品小计（单价 × 数量）",
+        "应用折扣（支持百分比折扣或固定金额折扣）",
+        "应用税率（百分比）",
+        "返回含税、折后最终金额"
+      ],
+      "inputs": [
+        "商品单价（正数浮点数）",
+        "商品数量（正整数）",
+        "折扣（可选：百分比如0.1或固定金额如10.0）",
+        "税率（可选：百分比如0.08，默认0）"
+      ],
+      "outputs": [
+        "小计（单价 × 数量）",
+        "折扣后金额（小计 − 折扣）",
+        "含税金额（折扣后金额 × (1 + 税率)）",
+        "最终应付金额（四舍五入至小数点后两位）"
+      ],
+      "constraints": [
+        "单价和数量必须为非负值，数量必须为整数",
+        "折扣不能超过小计金额",
+        "税率范围为[0, 1]（即0%–100%）",
+        "所有金额输出保留两位小数",
+        "折扣和税率不可同时为负"
+      ],
+      "edge_cases": [
+        "单价或数量为0",
+        "折扣为100%或等于小计",
+        "税率为0%",
+        "无折扣且无税率",
+        "高精度浮点输入（如0.1 + 0.2）导致的舍入误差"
+      ],
+      "testable_points": [
+        "输入单价=10.0、数量=3 → 小计=30.00",
+        "小计=100.00、折扣=10% → 折扣后=90.00",
+        "小计=100.00、折扣=15.0 → 折扣后=85.00",
+        "折扣后=100.00、税率=8% → 含税=108.00",
+        "最终金额始终精确到小数点后两位（如100.004→100.00，100.005→100.01）",
+        "输入数量=0 → 小计=0.00，后续金额均为0.00",
+        "折扣>小计时应拒绝或截断为小计（需明确策略）",
+        "税率=1.0（100%）时，含税金额=折扣后×2"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_order_calculator",
+      "description": "单文件命令行程序，接收单价、数量、折扣（支持百分比或固定金额）、税率作为参数，输出小计、折扣后金额、含税金额和最终应付金额，所有金额保留两位小数。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "计算商品小计",
+        "应用折扣",
+        "应用税率",
+        "返回含税、折后最终金额"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "def calculate_order_amount(unit_price, quantity, discount=0.0, tax_rate=0.0):\n    \"\"\"\n    计算订单最终应付金额。\n    \n    Args:\n        unit_price (float): 商品单价，非负\n        quantity (int): 商品数量，非负整数\n        discount (float): 折扣，若 < 1.0 视为百分比折扣（如 0.1 表示 10%），否则视为固定金额折扣\n        tax_rate (float): 税率，范围 [0.0, 1.0]，表示百分比（如 0.08 表示 8%）\n    \n    Returns:\n        dict: 包含 'subtotal', 'discounted_amount', 'taxed_amount', 'final_amount' 的字典，所有值保留两位小数\n    \"\"\"\n    # 输入验证\n    if unit_price < 0 or quantity < 0 or not isinstance(quantity, int):\n        raise ValueError(\"单价必须为非负数，数量必须为非负整数\")\n    if not (0.0 <= tax_rate <= 1.0):\n        raise ValueError(\"税率必须在 [0.0, 1.0] 范围内\")\n    if discount < 0:\n        raise ValueError(\"折扣不能为负\")\n\n    subtotal = unit_price * quantity\n\n    # 应用折扣\n    if discount < 1.0:  # 百分比折扣\n        discount_amount = subtotal * discount\n    else:  # 固定金额折扣\n        discount_amount = min(discount, subtotal)  # 不允许折扣超过小计\n    discounted_amount = subtotal - discount_amount\n\n    # 应用税率\n    taxed_amount = discounted_amount * (1 + tax_rate)\n\n    # 四舍五入到小数点后两位（使用 round 避免浮点误差，符合金融惯例）\n    def round_to_two(x):\n        return round(x + 1e-9, 2)  # 加极小偏移避免 round(100.005) -> 100.0 due to float representation\n    \n    return {\n        \"subtotal\": round_to_two(subtotal),\n        \"discounted_amount\": round_to_two(discounted_amount),\n        \"taxed_amount\": round_to_two(taxed_amount),\n        \"final_amount\": round_to_two(taxed_amount)\n    }\n\n\nif __name__ == \"__main__\":\n    import sys\n    if len(sys.argv) < 3:\n        print(\"Usage: python main.py <unit_price> <quantity> [discount] [tax_rate]\")\n        print(\"Example: python main.py 10.0 3 0.1 0.08\")\n        sys.exit(1)\n    \n    try:\n        unit_price = float(sys.argv[1])\n        quantity = int(sys.argv[2])\n        discount = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0\n        tax_rate = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0\n        \n        result = calculate_order_amount(unit_price, quantity, discount, tax_rate)\n        print(f\"小计: {result['subtotal']:.2f}\")\n        print(f\"折扣后金额: {result['discounted_amount']:.2f}\")\n        print(f\"含税金额: {result['taxed_amount']:.2f}\")\n        print(f\"最终应付金额: {result['final_amount']:.2f}\")\n    except Exception as e:\n        print(f\"错误: {e}\")\n        sys.exit(1)",
+      "test_main.py": "import pytest\nfrom main import calculate_order_amount\n\ndef test_subtotal_10_3():\n    result = calculate_order_amount(10.0, 3)\n    assert result['subtotal'] == 30.00\n\ndef test_discount_percent_100_10():\n    result = calculate_order_amount(100.0, 1, 0.1)\n    assert result['discounted_amount'] == 90.00\n\ndef test_discount_fixed_100_15():\n    result = calculate_order_amount(100.0, 1, 15.0)\n    assert result['discounted_amount'] == 85.00\n\ndef test_tax_100_8percent():\n    # First get discounted amount without tax, then apply tax\n    # Use intermediate calculation: 100.00 discounted → 100.00 * 1.08 = 108.00\n    result = calculate_order_amount(100.0, 1, 0.0, 0.08)\n    assert result['taxed_amount'] == 108.00\n\ndef test_rounding_precision():\n    # 100.004 should round to 100.00, 100.005 to 100.01\n    # Test via internal rounding behavior — use known edge cases\n    # Since we use round(x + 1e-9, 2), verify 100.005 becomes 100.01\n    # We'll test final_amount for a value that should round up\n    # Construct: subtotal=100.005, no discount, no tax → final=100.01\n    # But inputs are unit_price and quantity; use unit_price=100.005, qty=1\n    result = calculate_order_amount(100.005, 1)\n    assert result['final_amount'] == 100.01\n    \n    # And 100.004 → 100.00\n    result = calculate_order_amount(100.004, 1)\n    assert result['final_amount'] == 100.00\n\ndef test_quantity_zero():\n    result = calculate_order_amount(5.5, 0)\n    assert result['subtotal'] == 0.00\n    assert result['discounted_amount'] == 0.00\n    assert result['taxed_amount'] == 0.00\n    assert result['final_amount'] == 0.00\n\ndef test_discount_exceeds_subtotal():\n    # discount = 200 on subtotal=100 → capped at 100\n    result = calculate_order_amount(100.0, 1, 200.0)\n    assert result['discounted_amount'] == 0.00\n\ndef test_tax_rate_100_percent():\n    # discount=0, tax_rate=1.0 → taxed_amount = discounted * 2\n    result = calculate_order_amount(50.0, 1, 0.0, 1.0)\n    assert result['taxed_amount'] == 100.00\n\ndef test_no_discount_no_tax():\n    result = calculate_order_amount(25.99, 2)\n    assert result['subtotal'] == 51.98\n    assert result['discounted_amount'] == 51.98\n    assert result['taxed_amount'] == 51.98\n    assert result['final_amount'] == 51.98\n\ndef test_float_precision_edge_case():\n    # 0.1 + 0.2 issue: ensure subtotal of 0.1*3 is handled correctly\n    result = calculate_order_amount(0.1, 3)\n    # 0.1 * 3 = 0.3 exactly in decimal context; round should yield 0.30\n    assert result['subtotal'] == 0.30\n\ndef test_invalid_inputs():\n    with pytest.raises(ValueError, match=\"单价必须为非负数\"):\n        calculate_order_amount(-1.0, 1)\n    \n    with pytest.raises(ValueError, match=\"单价必须为非负数\"):\n        calculate_order_amount(1.0, -1)\n    \n    with pytest.raises(ValueError, match=\"税率必须在 \\[0.0, 1.0\\] 范围内\"):\n        calculate_order_amount(10.0, 1, 0.0, 1.5)\n    \n    with pytest.raises(ValueError, match=\"折扣不能为负\"):\n        calculate_order_amount(10.0, 1, -5.0)"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 11,
+      "passed_tests": 11,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "...........                                                              [100%]\n============================== warnings summary ===============================\ntest_main.py:73\n  C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5kp415j1\\test_main.py:73: SyntaxWarning: invalid escape sequence '\\['\n    with pytest.raises(ValueError, match=\"税率必须在 \\[0.0, 1.0\\] 范围内\"):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n11 passed, 1 warning in 0.11s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5kp415j1",
+      "total_lines": 143,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_order_calculator",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 11,
+          "passed_tests": 11,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...........                                                              [100%]\n============================== warnings summary ===============================\ntest_main.py:73\n  C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5kp415j1\\test_main.py:73: SyntaxWarning: invalid escape sequence '\\['\n    with pytest.raises(ValueError, match=\"税率必须在 \\[0.0, 1.0\\] 范围内\"):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n11 passed, 1 warning in 0.11s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5kp415j1",
+          "total_lines": 143,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_order_calculator",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 11,
+          "passed_tests": 11,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...........                                                              [100%]\n============================== warnings summary ===============================\ntest_main.py:73\n  C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5kp415j1\\test_main.py:73: SyntaxWarning: invalid escape sequence '\\['\n    with pytest.raises(ValueError, match=\"税率必须在 \\[0.0, 1.0\\] 范围内\"):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n11 passed, 1 warning in 0.11s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5kp415j1",
+          "total_lines": 143,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

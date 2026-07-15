@@ -1,0 +1,13 @@
+[
+  {
+    "id": "mbpp_42",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the sum of repeated elements in a given array.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert find_Sum([1,2,3,1,1,4,5,6],8) == 3\nassert find_Sum([1,2,3,1,1],5) == 3\nassert find_Sum([1,1,2],3) == 2\n",
+    "source": "mbpp",
+    "tests": [
+      "assert find_Sum([1,2,3,1,1,4,5,6],8) == 3",
+      "assert find_Sum([1,2,3,1,1],5) == 3",
+      "assert find_Sum([1,1,2],3) == 2"
+    ],
+    "entry_point": ""
+  }
+]

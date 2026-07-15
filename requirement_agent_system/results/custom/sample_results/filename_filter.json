@@ -1,0 +1,121 @@
+{
+  "sample_id": "filename_filter",
+  "source": "custom",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 1.5514,
+  "requirement": "实现文件名过滤工具，输入文件名列表和扩展名，返回匹配该扩展名的文件名，匹配时忽略大小写。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现文件名过滤工具，输入文件名列表和扩展名，返回匹配该扩展名的文件名，匹配时忽略大小写。",
+    "requirement_analysis": {
+      "summary": "实现文件名过滤工具，输入文件名列表和扩展名，返回匹配该扩展名的文件名，匹配时忽略大小写。",
+      "functional_requirements": [
+        "添加任务",
+        "完成任务",
+        "删除任务",
+        "列出所有任务"
+      ],
+      "inputs": [
+        "自然语言需求中描述的实体和操作参数"
+      ],
+      "outputs": [
+        "操作结果",
+        "查询结果"
+      ],
+      "constraints": [
+        "任务状态需要可追踪"
+      ],
+      "edge_cases": [
+        "完成不存在的任务",
+        "删除不存在的任务",
+        "空任务列表"
+      ],
+      "testable_points": [
+        "添加任务",
+        "完成任务",
+        "删除任务",
+        "列出所有任务",
+        "完成不存在的任务",
+        "删除不存在的任务"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件函数式实现",
+      "description": "在 main.py 中用轻量数据结构和函数实现核心功能，并提供 pytest 测试。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "添加任务",
+        "完成任务",
+        "删除任务",
+        "列出所有任务"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class TodoManager:\n    def __init__(self):\n        self._tasks = []\n        self._next_id = 1\n\n    def add_task(self, title):\n        task = {\"id\": self._next_id, \"title\": title, \"completed\": False}\n        self._tasks.append(task)\n        self._next_id += 1\n        return task[\"id\"]\n\n    def complete_task(self, task_id):\n        for task in self._tasks:\n            if task[\"id\"] == task_id:\n                task[\"completed\"] = True\n                return True\n        return False\n\n    def delete_task(self, task_id):\n        for index, task in enumerate(self._tasks):\n            if task[\"id\"] == task_id:\n                del self._tasks[index]\n                return True\n        return False\n\n    def list_tasks(self):\n        return [task.copy() for task in self._tasks]\n\n\nif __name__ == \"__main__\":\n    manager = TodoManager()\n    manager.add_task(\"example\")\n    print(manager.list_tasks())\n",
+      "test_main.py": "from main import TodoManager\n\n\ndef test_add_complete_delete_and_list_tasks():\n    manager = TodoManager()\n    first_id = manager.add_task(\"write tests\")\n    second_id = manager.add_task(\"ship code\")\n\n    assert [task[\"title\"] for task in manager.list_tasks()] == [\"write tests\", \"ship code\"]\n    assert manager.complete_task(first_id) is True\n    assert manager.list_tasks()[0][\"completed\"] is True\n    assert manager.delete_task(second_id) is True\n    assert len(manager.list_tasks()) == 1\n\n\ndef test_missing_task_operations_return_false():\n    manager = TodoManager()\n    assert manager.complete_task(999) is False\n    assert manager.delete_task(999) is False\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 2,
+      "passed_tests": 2,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_qytych5o",
+      "total_lines": 52,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件函数式实现",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_qytych5o",
+          "total_lines": 52,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

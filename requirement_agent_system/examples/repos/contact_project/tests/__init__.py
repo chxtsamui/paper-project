@@ -1,0 +1,2 @@
+"""Tests for contact project."""
+

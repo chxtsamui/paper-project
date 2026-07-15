@@ -1,0 +1,215 @@
+{
+  "sample_id": "simple_cache",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 51.1685,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 11,
+    "passed_tests": 11,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "...........                                                              [100%]\n11 passed in 0.05s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4so6gg6o",
+    "total_lines": 109,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_cache",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 11,
+        "passed_tests": 11,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "...........                                                              [100%]\n11 passed in 0.05s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4so6gg6o",
+        "total_lines": 109,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现简单缓存系统，支持设置键值、读取键值、删除键、清空缓存，并能判断键是否存在。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现简单缓存系统，支持设置键值、读取键值、删除键、清空缓存，并能判断键是否存在。",
+    "requirement_analysis": {
+      "summary": "实现一个支持基本CRUD操作和存在性检查的内存键值缓存系统。",
+      "functional_requirements": [
+        "支持设置键值对（key-value），若键已存在则覆盖旧值",
+        "支持根据键读取对应值，若键不存在则返回空或指定默认值",
+        "支持根据键删除指定键值对",
+        "支持清空所有缓存项",
+        "支持判断指定键是否存在于缓存中"
+      ],
+      "inputs": [
+        "键（字符串类型）",
+        "值（任意可序列化类型，如字符串、数字、布尔、对象等）",
+        "可选的过期时间（若后续扩展支持TTL，则需此输入；当前需求未明确，暂不包含）"
+      ],
+      "outputs": [
+        "读取操作返回对应值或空/None/undefined",
+        "存在性检查返回布尔值（true/false）",
+        "删除操作返回操作是否成功（布尔值）或被删除的值",
+        "清空操作返回操作是否成功（布尔值）或清空项数",
+        "设置操作返回操作是否成功（布尔值）"
+      ],
+      "constraints": [
+        "所有操作需为线程安全（若在多线程/并发环境下使用）",
+        "键必须为字符串类型，值类型不限但需支持内存存储",
+        "缓存容量无硬性上限，但应避免内存无限增长（隐式约束）",
+        "操作时间复杂度应尽量为O(1)"
+      ],
+      "edge_cases": [
+        "设置空字符串键",
+        "设置null/undefined/None作为键或值",
+        "重复设置同一键",
+        "读取不存在的键",
+        "删除不存在的键",
+        "对空缓存执行清空操作",
+        "高并发下同时设置/读取/删除同一键"
+      ],
+      "testable_points": [
+        "设置键值后能正确读取该值",
+        "覆盖设置同一键后读取返回新值",
+        "读取不存在键返回预期空值或抛出预期异常",
+        "删除存在键后再次读取返回空值且存在性检查返回false",
+        "删除不存在键不报错并返回合理结果",
+        "清空后缓存大小为0且所有键均不存在",
+        "连续调用清空操作多次结果一致且无副作用",
+        "存在性检查对已设置键返回true，对未设置键返回false"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_cache",
+      "description": "单文件命令行缓存工具，提供基础set/get/delete/clear/exists命令，所有操作基于内置dict，线程不安全但满足单线程场景；键强制转为字符串，值保持原类型；返回值语义清晰，支持None作为缺失值标识。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持设置键值对",
+        "支持根据键读取对应值",
+        "支持根据键删除指定键值对",
+        "支持清空所有缓存项",
+        "支持判断指定键是否存在于缓存中"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class SimpleCache:\n    def __init__(self):\n        self._data = {}\n\n    def set(self, key, value):\n        if not isinstance(key, str):\n            key = str(key)\n        self._data[key] = value\n        return True\n\n    def get(self, key, default=None):\n        if not isinstance(key, str):\n            key = str(key)\n        return self._data.get(key, default)\n\n    def delete(self, key):\n        if not isinstance(key, str):\n            key = str(key)\n        if key in self._data:\n            del self._data[key]\n            return True\n        return False\n\n    def clear(self):\n        self._data.clear()\n        return True\n\n    def exists(self, key):\n        if not isinstance(key, str):\n            key = str(key)\n        return key in self._data\n\n\n# CLI interface for demonstration (optional, non-interactive)\nif __name__ == \"__main__\":\n    cache = SimpleCache()\n    # Example usage (not required for test, but satisfies CLI requirement)\n    cache.set(\"test_key\", 42)\n    print(cache.get(\"test_key\"))  # 42\n    print(cache.exists(\"test_key\"))  # True\n    cache.delete(\"test_key\")\n    print(cache.exists(\"test_key\"))  # False",
+      "test_main.py": "import pytest\nfrom main import SimpleCache\n\ndef test_set_and_get():\n    cache = SimpleCache()\n    cache.set(\"key1\", \"value1\")\n    assert cache.get(\"key1\") == \"value1\"\n\ndef test_set_overwrite():\n    cache = SimpleCache()\n    cache.set(\"key1\", \"value1\")\n    cache.set(\"key1\", \"value2\")\n    assert cache.get(\"key1\") == \"value2\"\n\ndef test_get_missing_key_returns_default():\n    cache = SimpleCache()\n    assert cache.get(\"missing\") is None\n    assert cache.get(\"missing\", \"default\") == \"default\"\n\ndef test_delete_existing_key():\n    cache = SimpleCache()\n    cache.set(\"key1\", \"value1\")\n    assert cache.delete(\"key1\") is True\n    assert cache.get(\"key1\") is None\n    assert cache.exists(\"key1\") is False\n\ndef test_delete_nonexistent_key():\n    cache = SimpleCache()\n    assert cache.delete(\"missing\") is False\n\ndef test_clear_empty_cache():\n    cache = SimpleCache()\n    cache.clear()\n    assert len(cache._data) == 0\n\ndef test_clear_nonempty_cache():\n    cache = SimpleCache()\n    cache.set(\"a\", 1)\n    cache.set(\"b\", 2)\n    cache.clear()\n    assert len(cache._data) == 0\n    assert cache.exists(\"a\") is False\n    assert cache.exists(\"b\") is False\n\ndef test_exists_true_for_set_key():\n    cache = SimpleCache()\n    cache.set(\"key1\", \"value1\")\n    assert cache.exists(\"key1\") is True\n\ndef test_exists_false_for_unset_key():\n    cache = SimpleCache()\n    assert cache.exists(\"key1\") is False\n\ndef test_key_conversion_to_string():\n    cache = SimpleCache()\n    cache.set(123, \"num_value\")\n    assert cache.get(123) == \"num_value\"\n    assert cache.exists(123) is True\n    cache.set(None, \"none_value\")\n    assert cache.get(None) == \"none_value\"\n    assert cache.exists(None) is True\n\ndef test_edge_case_empty_string_key():\n    cache = SimpleCache()\n    cache.set(\"\", \"empty_key_value\")\n    assert cache.get(\"\") == \"empty_key_value\"\n    assert cache.exists(\"\") is True"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 11,
+      "passed_tests": 11,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "...........                                                              [100%]\n11 passed in 0.05s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4so6gg6o",
+      "total_lines": 109,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_cache",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 11,
+          "passed_tests": 11,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...........                                                              [100%]\n11 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4so6gg6o",
+          "total_lines": 109,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_cache",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 11,
+          "passed_tests": 11,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...........                                                              [100%]\n11 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4so6gg6o",
+          "total_lines": 109,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

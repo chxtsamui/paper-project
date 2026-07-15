@@ -1,0 +1,25 @@
+[
+  {
+    "method": "MissingInput",
+    "total_samples": 0,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "avg_test_pass_rate": 0.0,
+    "avg_plans_tried": 0.0,
+    "avg_repair_count": 0.0,
+    "avg_switch_count": 0.0,
+    "avg_runtime_seconds": 0.0,
+    "error_source_distribution": {},
+    "error_type_distribution": {},
+    "suggested_decision_distribution": {},
+    "decision_distribution": {},
+    "severity_distribution": {},
+    "avg_confidence": 0.0,
+    "repair_code_suggested_count": 0,
+    "switch_plan_suggested_count": 0,
+    "regenerate_tests_suggested_count": 0,
+    "timeout_count": 0,
+    "missing_symbols_count": 0,
+    "avg_history_steps": 0.0
+  }
+]

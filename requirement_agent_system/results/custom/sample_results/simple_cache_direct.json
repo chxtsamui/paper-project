@@ -1,0 +1,130 @@
+{
+  "sample_id": "simple_cache",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 20.0476,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".....                                                                    [100%]\n5 passed in 0.06s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_wpp9po99",
+    "total_lines": 82,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 5,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".....                                                                    [100%]\n5 passed in 0.06s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_wpp9po99",
+        "total_lines": 82,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现简单缓存系统，支持设置键值、读取键值、删除键、清空缓存，并能判断键是否存在。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现简单缓存系统，支持设置键值、读取键值、删除键、清空缓存，并能判断键是否存在。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class SimpleCache:\n    def __init__(self):\n        self._data = {}\n\n    def set(self, key, value):\n        \"\"\"Set a key-value pair in the cache.\"\"\"\n        self._data[key] = value\n\n    def get(self, key, default=None):\n        \"\"\"Get the value for key, or default if not found.\"\"\"\n        return self._data.get(key, default)\n\n    def delete(self, key):\n        \"\"\"Delete a key from the cache. Does nothing if key does not exist.\"\"\"\n        self._data.pop(key, None)\n\n    def clear(self):\n        \"\"\"Clear all entries from the cache.\"\"\"\n        self._data.clear()\n\n    def exists(self, key):\n        \"\"\"Check if a key exists in the cache.\"\"\"\n        return key in self._data\n\n\n# CLI interface (optional, but included for completeness)\nif __name__ == \"__main__\":\n    cache = SimpleCache()\n    # Example usage (not required for tests)\n    cache.set('a', 1)\n    print(cache.get('a'))  # 1\n    print(cache.exists('a'))  # True\n    cache.delete('a')\n    print(cache.exists('a'))  # False",
+      "test_main.py": "import pytest\nfrom main import SimpleCache\n\ndef test_set_and_get():\n    cache = SimpleCache()\n    cache.set('key1', 'value1')\n    assert cache.get('key1') == 'value1'\n    assert cache.get('missing') is None\n    assert cache.get('missing', 'default') == 'default'\n\ndef test_exists():\n    cache = SimpleCache()\n    assert not cache.exists('key1')\n    cache.set('key1', 'value1')\n    assert cache.exists('key1')\n    cache.delete('key1')\n    assert not cache.exists('key1')\n\ndef test_delete():\n    cache = SimpleCache()\n    cache.set('key1', 'value1')\n    cache.delete('key1')\n    assert not cache.exists('key1')\n    # Deleting non-existent key should not raise error\n    cache.delete('nonexistent')\n    assert True  # no exception\n\ndef test_clear():\n    cache = SimpleCache()\n    cache.set('key1', 'value1')\n    cache.set('key2', 'value2')\n    assert cache.exists('key1')\n    assert cache.exists('key2')\n    cache.clear()\n    assert not cache.exists('key1')\n    assert not cache.exists('key2')\n\ndef test_edge_cases():\n    cache = SimpleCache()\n    # Test with None, empty string, zero, etc.\n    cache.set('none_key', None)\n    assert cache.get('none_key') is None\n    cache.set('', 'empty_string')\n    assert cache.get('') == 'empty_string'\n    cache.set(0, 'zero')\n    assert cache.get(0) == 'zero'\n    cache.set(True, 'bool_true')\n    assert cache.get(True) == 'bool_true'"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 5,
+      "passed_tests": 5,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".....                                                                    [100%]\n5 passed in 0.06s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_wpp9po99",
+      "total_lines": 82,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....                                                                    [100%]\n5 passed in 0.06s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_wpp9po99",
+          "total_lines": 82,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

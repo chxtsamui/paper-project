@@ -1,0 +1,168 @@
+{
+  "sample_id": "expense_tracker",
+  "source": "custom",
+  "method": "Ours",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 1.6988,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 2,
+    "passed_tests": 2,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_p3ocfmhl",
+    "total_lines": 50,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件函数式实现",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 2,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_p3ocfmhl",
+        "total_lines": 50,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额、列出所有交易记录。金额必须为正数。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额、列出所有交易记录。金额必须为正数。",
+    "requirement_analysis": {
+      "summary": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额、列出所有交易记录。金额必须为正数。",
+      "functional_requirements": [
+        "添加收入",
+        "添加支出",
+        "查询当前余额",
+        "列出所有交易记录"
+      ],
+      "inputs": [
+        "自然语言需求中描述的实体和操作参数"
+      ],
+      "outputs": [
+        "操作结果",
+        "查询结果"
+      ],
+      "constraints": [
+        "金额必须为正数"
+      ],
+      "edge_cases": [
+        "非法金额",
+        "没有交易记录"
+      ],
+      "testable_points": [
+        "添加收入",
+        "添加支出",
+        "查询当前余额",
+        "列出所有交易记录",
+        "非法金额",
+        "没有交易记录"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件函数式实现",
+      "description": "在 main.py 中用轻量数据结构和函数实现核心功能，并提供 pytest 测试。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "添加收入",
+        "添加支出",
+        "查询当前余额",
+        "列出所有交易记录"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class ExpenseTracker:\n    def __init__(self):\n        self._transactions = []\n\n    def _add_transaction(self, kind, amount, description=\"\"):\n        if amount <= 0:\n            raise ValueError(\"amount must be positive\")\n        signed_amount = amount if kind == \"income\" else -amount\n        transaction = {\"type\": kind, \"amount\": amount, \"description\": description, \"signed_amount\": signed_amount}\n        self._transactions.append(transaction)\n        return transaction.copy()\n\n    def add_income(self, amount, description=\"\"):\n        return self._add_transaction(\"income\", amount, description)\n\n    def add_expense(self, amount, description=\"\"):\n        return self._add_transaction(\"expense\", amount, description)\n\n    def balance(self):\n        return sum(item[\"signed_amount\"] for item in self._transactions)\n\n    def list_transactions(self):\n        return [item.copy() for item in self._transactions]\n\n\nif __name__ == \"__main__\":\n    tracker = ExpenseTracker()\n    tracker.add_income(100)\n    tracker.add_expense(30)\n    print(tracker.balance())\n",
+      "test_main.py": "from main import ExpenseTracker\n\n\ndef test_income_expense_balance_and_records():\n    tracker = ExpenseTracker()\n    tracker.add_income(100, \"salary\")\n    tracker.add_expense(35, \"food\")\n\n    assert tracker.balance() == 65\n    assert [item[\"type\"] for item in tracker.list_transactions()] == [\"income\", \"expense\"]\n\n\ndef test_amount_must_be_positive():\n    tracker = ExpenseTracker()\n    try:\n        tracker.add_income(0)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"expected ValueError for invalid amount\")\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 2,
+      "passed_tests": 2,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_p3ocfmhl",
+      "total_lines": 50,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件函数式实现",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_p3ocfmhl",
+          "total_lines": 50,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

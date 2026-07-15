@@ -1,0 +1,252 @@
+{
+  "sample_id": "mbpp_148",
+  "source": "mbpp",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 32.5633,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8lvgmpfi",
+    "total_lines": 29,
+    "repo_mode": false,
+    "failed_test_names": [],
+    "traceback_summary": [],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [],
+    "timeout": false,
+    "returncode": 0
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Single File CLI with Core Function",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8lvgmpfi",
+        "total_lines": 29,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "Unknown",
+        "suggested_decision": "success",
+        "affected_requirements": [],
+        "evidence": [],
+        "confidence": 1.0
+      },
+      "suggested_decision": "success",
+      "actual_decision": "success",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to divide a number into two parts such that the sum of digits is maximum.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert sum_digits_twoparts(35)==17\nassert sum_digits_twoparts(7)==7\nassert sum_digits_twoparts(100)==19\n",
+  "raw_result": {
+    "success": true,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to divide a number into two parts such that the sum of digits is maximum.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert sum_digits_twoparts(35)==17\nassert sum_digits_twoparts(7)==7\nassert sum_digits_twoparts(100)==19\n",
+    "requirement_analysis": {
+      "summary": "将一个正整数拆分为两个非负整数之和，使得这两个部分的各位数字之和最大。",
+      "functional_requirements": [
+        "实现一个函数 sum_digits_twoparts(n)，接收一个非负整数 n",
+        "将 n 拆分为两个非负整数 a 和 b，满足 a + b = n",
+        "在所有可能的拆分中，选择使 sum_of_digits(a) + sum_of_digits(b) 最大的拆分",
+        "返回该最大数字和"
+      ],
+      "inputs": [
+        "n: 非负整数（例如 35, 7, 100）"
+      ],
+      "outputs": [
+        "最大可能的两个部分的数字和（整数）"
+      ],
+      "constraints": [
+        "函数名必须为 sum_digits_twoparts",
+        "不能使用 input() 或任何交互式输入",
+        "代码必须可被 pytest 测试",
+        "输入 n 为非负整数"
+      ],
+      "edge_cases": [
+        "n = 0",
+        "n 为个位数（如 7）",
+        "n 为 10 的幂（如 100）",
+        "n 为全 9 组成的数（如 99）"
+      ],
+      "testable_points": [
+        "sum_digits_twoparts(35) == 17",
+        "sum_digits_twoparts(7) == 7",
+        "sum_digits_twoparts(100) == 19",
+        "sum_digits_twoparts(0) == 0",
+        "sum_digits_twoparts(99) == 18"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "Single File CLI with Core Function",
+      "description": "Implement the function sum_digits_twoparts in a single Python file with helper functions. No CLI execution logic is included, only the core function and supporting utilities, making it directly testable by pytest.",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "实现满足需求的核心函数",
+        "函数名和参数必须符合给定测试用例",
+        "不要写 input()",
+        "不要写交互式程序",
+        "代码需要能被 pytest 测试"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "def sum_of_digits(x):\n    \"\"\"Calculate the sum of digits of a non-negative integer x.\"\"\"\n    s = 0\n    while x:\n        s += x % 10\n        x //= 10\n    return s\n\ndef sum_digits_twoparts(n):\n    \"\"\"Divide n into two non-negative integers a and b (a + b = n) such that\n    the sum of digits of a and b is maximized. Return that maximum sum.\n    \"\"\"\n    if n == 0:\n        return 0\n    max_sum = 0\n    # Try all possible splits: a from 0 to n, b = n - a\n    for a in range(n + 1):\n        b = n - a\n        total = sum_of_digits(a) + sum_of_digits(b)\n        if total > max_sum:\n            max_sum = total\n    return max_sum\n",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert sum_digits_twoparts(35)==17\n    assert sum_digits_twoparts(7)==7\n    assert sum_digits_twoparts(100)==19\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8lvgmpfi",
+      "total_lines": 29,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single File CLI with Core Function",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8lvgmpfi",
+          "total_lines": 29,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "success",
+          "affected_requirements": [],
+          "evidence": [],
+          "confidence": 1.0
+        },
+        "suggested_decision": "success",
+        "actual_decision": "success",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

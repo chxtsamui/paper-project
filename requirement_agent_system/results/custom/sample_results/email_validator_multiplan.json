@@ -1,0 +1,215 @@
+{
+  "sample_id": "email_validator",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 61.8498,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 2,
+    "passed_tests": 2,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d73nz2ne",
+    "total_lines": 143,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_email_validator",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 2,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d73nz2ne",
+        "total_lines": 143,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现邮箱格式校验器，输入邮箱字符串，判断是否符合常见邮箱格式，返回布尔值。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现邮箱格式校验器，输入邮箱字符串，判断是否符合常见邮箱格式，返回布尔值。",
+    "requirement_analysis": {
+      "summary": "实现一个邮箱格式校验器，接收字符串输入，返回布尔值表示是否符合常见邮箱格式。",
+      "functional_requirements": [
+        "校验输入字符串是否符合常见邮箱格式规范",
+        "支持标准ASCII字符构成的邮箱地址",
+        "区分大小写不敏感的域名部分（但本地部分可能区分）"
+      ],
+      "inputs": [
+        "字符串类型，表示待校验的邮箱地址"
+      ],
+      "outputs": [
+        "布尔值：true 表示格式有效，false 表示格式无效"
+      ],
+      "constraints": [
+        "不需验证邮箱域名是否存在或可送达",
+        "不需连接SMTP服务器或进行DNS查询",
+        "不支持国际化域名（IDN）或Unicode邮箱地址",
+        "本地部分（@前）长度不超过64字符",
+        "域名部分（@后）长度不超过255字符",
+        "整体邮箱字符串长度不超过320字符"
+      ],
+      "edge_cases": [
+        "空字符串或null/undefined输入",
+        "仅含空白字符的字符串",
+        "无@符号的字符串",
+        "多个@符号的字符串",
+        "以@开头或结尾的字符串",
+        "包含连续点号（..）的本地部分",
+        "以点号开头或结尾的本地部分",
+        "域名部分含非法字符（如空格、中文、下划线等）",
+        "顶级域名长度小于2字符（如'a'）"
+      ],
+      "testable_points": [
+        "输入'abc@example.com'应返回true",
+        "输入'abc@.com'应返回false",
+        "输入'@example.com'应返回false",
+        "输入'abc@'应返回false",
+        "输入'abc..def@example.com'应返回false",
+        "输入'abc@example.c'应返回false",
+        "输入''（空字符串）应返回false",
+        "输入' abc@example.com '（首尾空格）应返回false（严格匹配）",
+        "输入'ABC@EXAMPLE.COM'应返回true（域名不区分大小写）"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_email_validator",
+      "description": "单文件命令行程序，定义一个纯函数 validate_email(s: str) -> bool，使用正则表达式和长度/结构检查实现邮箱格式校验，无外部依赖，直接运行可测试。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "校验输入字符串是否符合常见邮箱格式规范",
+        "支持标准ASCII字符构成的邮箱地址",
+        "不需验证邮箱域名是否存在或可送达",
+        "不需连接SMTP服务器或进行DNS查询",
+        "不支持国际化域名（IDN）或Unicode邮箱地址",
+        "本地部分（@前）长度不超过64字符",
+        "域名部分（@后）长度不超过255字符",
+        "整体邮箱字符串长度不超过320字符"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import re\n\n\ndef validate_email(s):\n    \"\"\"\n    Validate email string format.\n    Returns True if the string matches common email format, False otherwise.\n    \"\"\"\n    if not isinstance(s, str):\n        return False\n    \n    # Trim whitespace? No: requirement says ' abc@example.com ' -> False (strict)\n    if len(s) == 0:\n        return False\n    \n    # Overall length constraint: <= 320\n    if len(s) > 320:\n        return False\n    \n    # Must contain exactly one '@'\n    if s.count('@') != 1:\n        return False\n    \n    local, domain = s.split('@')\n    \n    # Local part constraints\n    if len(local) == 0:\n        return False\n    if len(local) > 64:\n        return False\n    if local.startswith('.') or local.endswith('.'):\n        return False\n    if '..' in local:\n        return False\n    # Local part must contain only allowed ASCII chars\n    # RFC 5322 allows more, but we follow common practice: alphanum + !#$%&'*+/=?^_`{|}~-. \n    # However, requirement says 'standard ASCII characters', and edge cases mention underscore as illegal in domain,\n    # but for local part, common validators allow some specials. Let's use conservative set per typical usage:\n    # Allow letters, digits, and .!#$%&'*+/=?^_`{|}~-  but NOT space, control chars, or @ itself.\n    # But note: testable point doesn't require complex local validation beyond structure; focus on structural rules given.\n    # We'll check for any non-printable or space in local\n    if ' ' in local:\n        return False\n    if '\\t' in local or '\\n' in local or '\\r' in local:\n        return False\n    \n    # Domain part constraints\n    if len(domain) == 0:\n        return False\n    if len(domain) > 255:\n        return False\n    if domain.startswith('.') or domain.endswith('.'):\n        return False\n    if '..' in domain:\n        return False\n    if ' ' in domain:\n        return False\n    if '\\t' in domain or '\\n' in domain or '\\r' in domain:\n        return False\n    \n    # Domain labels must be non-empty, start/end with alnum, and contain only alnum + '-'\n    labels = domain.split('.')\n    if len(labels) < 2:\n        return False\n    for label in labels:\n        if len(label) == 0:\n            return False\n        if len(label) > 63:  # per DNS label limit\n            return False\n        if not re.match(r'^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$', label):\n            return False\n    \n    # Top-level domain must be at least 2 chars\n    tld = labels[-1]\n    if len(tld) < 2:\n        return False\n    \n    # Also ensure domain has no underscore or other illegal chars (already covered by regex above)\n    \n    return True\n\n\nif __name__ == \"__main__\":\n    # Example usage\n    import sys\n    if len(sys.argv) > 1:\n        email = sys.argv[1]\n        print(validate_email(email))\n    else:\n        print(\"Usage: python main.py <email>\")",
+      "test_main.py": "import pytest\nfrom main import validate_email\n\ndef test_given_test_cases():\n    assert validate_email('abc@example.com') == True\n    assert validate_email('abc@.com') == False\n    assert validate_email('@example.com') == False\n    assert validate_email('abc@') == False\n    assert validate_email('abc..def@example.com') == False\n    assert validate_email('abc@example.c') == False\n    assert validate_email('') == False\n    assert validate_email(' abc@example.com ') == False\n    assert validate_email('ABC@EXAMPLE.COM') == True\n\ndef test_edge_cases():\n    # Null/None input\n    assert validate_email(None) == False\n    # Non-string\n    assert validate_email(123) == False\n    assert validate_email([]) == False\n    # Whitespace only\n    assert validate_email('   ') == False\n    # Multiple @\n    assert validate_email('a@b@c.com') == False\n    # Starts/ends with @\n    assert validate_email('@example.com') == False\n    assert validate_email('abc@') == False\n    # Leading/trailing dot in local\n    assert validate_email('.abc@example.com') == False\n    assert validate_email('abc.@example.com') == False\n    # Consecutive dots in local\n    assert validate_email('ab..cd@example.com') == False\n    # Domain with consecutive dots\n    assert validate_email('abc@ex..ample.com') == False\n    # Domain starts/ends with dot\n    assert validate_email('abc@.example.com') == False\n    assert validate_email('abc@example.com.') == False\n    # TLD too short\n    assert validate_email('abc@example.a') == False\n    # Length limits\n    assert validate_email('a' * 65 + '@example.com') == False  # local too long\n    assert validate_email('abc@' + 'a' * 256 + '.com') == False  # domain too long\n    assert validate_email('a' * 321 + '@example.com') == False  # total too long\n    # Uppercase domain is OK\n    assert validate_email('abc@EXAMPLE.COM') == True\n    # Mixed case domain\n    assert validate_email('abc@ExAmPlE.CoM') == True\n    # Valid special chars in local (per common practice)\n    assert validate_email('a.b+c-d_e@example.com') == True\n    # Invalid char in domain (underscore)\n    assert validate_email('abc@ex_ample.com') == False\n    # Invalid char in local (space)\n    assert validate_email('ab c@example.com') == False"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 2,
+      "passed_tests": 2,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d73nz2ne",
+      "total_lines": 143,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_email_validator",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d73nz2ne",
+          "total_lines": 143,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_email_validator",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d73nz2ne",
+          "total_lines": 143,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

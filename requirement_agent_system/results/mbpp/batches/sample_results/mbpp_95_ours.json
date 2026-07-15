@@ -1,0 +1,238 @@
+{
+  "sample_id": "mbpp_95",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": true,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 1,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 49.4263,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 3,
+    "passed_tests": 3,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_z66d1j4d",
+    "total_lines": 20,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "initial_score": 0.82,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert Find_Min_Length([[1],[1,2]]) == 1\n               ^^^^^^^^^^^^^^^\nE       NameError: name 'Find_Min_Length' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'Find_Min_Length' is ...\n1 failed in 0.21s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert Find_Min_Length([[1],[1,2]]) == 1\n               ^^^^^^^^^^^^^^^\nE       NameError: name 'Find_Min_Length' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'Find_Min_Length' is ...\n1 failed in 0.21s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c3ofb64b",
+        "total_lines": 16,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "NameError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.1
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 3,
+        "passed_tests": 3,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_z66d1j4d",
+        "total_lines": 20,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the minimum length of sublist.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert Find_Min_Length([[1],[1,2]]) == 1\nassert Find_Min_Length([[1,2],[1,2,3],[1,2,3,4]]) == 2\nassert Find_Min_Length([[3,3,3],[4,4,4,4]]) == 3\n",
+  "raw_result": {
+    "success": true,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the minimum length of sublist.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert Find_Min_Length([[1],[1,2]]) == 1\nassert Find_Min_Length([[1,2],[1,2,3],[1,2,3,4]]) == 2\nassert Find_Min_Length([[3,3,3],[4,4,4,4]]) == 3\n",
+    "requirement_analysis": {
+      "summary": "编写一个Python函数，用于找出列表中子列表的最小长度。",
+      "functional_requirements": [
+        "定义一个函数Find_Min_Length，该函数接收一个参数，即包含多个子列表的列表。",
+        "函数需要计算并返回这些子列表中最短的那个子列表的长度。"
+      ],
+      "inputs": [
+        "一个列表，其中每个元素也是一个列表（即二维列表）。"
+      ],
+      "outputs": [
+        "整数，表示输入列表中所有子列表里最短的一个的长度。"
+      ],
+      "constraints": [
+        "输入必须是一个非空列表，且列表中的每个元素也必须是非空列表。",
+        "函数名必须为Find_Min_Length。",
+        "代码不能包含input()调用或任何形式的用户交互。",
+        "代码应该能够通过pytest进行测试。"
+      ],
+      "edge_cases": [
+        "当输入列表仅含一个子列表时的情况。",
+        "当所有子列表长度相同时的情况。",
+        "当存在长度为1的子列表时的情况。"
+      ],
+      "testable_points": [
+        "给定不同长度的子列表时，能否正确找到最短子列表的长度。",
+        "对于只有一个子列表作为输入的情况，是否能返回正确的长度。",
+        "处理所有子列表长度相同的情形。",
+        "确保在有长度为1的子列表情况下也能给出正确答案。"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "description": "实现一个简单的单文件命令行程序，包含Find_Min_Length函数。该方案避免了复杂的模块化设计，直接在一个.py文件中完成所有功能。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "定义一个函数Find_Min_Length，该函数接收一个参数，即包含多个子列表的列表。",
+        "函数需要计算并返回这些子列表中最短的那个子列表的长度。"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.35,
+      "initial_score": 0.65
+    },
+    "final_files": {
+      "main.py": "def Find_Min_Length(lists):\n    if not lists or not all(isinstance(lst, list) and lst for lst in lists):\n        raise ValueError('Input must be a non-empty list of non-empty lists')\n    return min(len(lst) for lst in lists)\n\nif __name__ == \"__main__\":\n    print(Find_Min_Length([[1],[1,2]]))",
+      "test_main.py": "from main import Find_Min_Length\n\nassert Find_Min_Length([[1],[1,2]]) == 1\nassert Find_Min_Length([[1,2],[1,2,3],[1,2,3,4]]) == 2\nassert Find_Min_Length([[3,3,3],[4,4,4,4]]) == 3\n\n# Additional tests based on testable points\ndef test_single_sublist():\n    assert Find_Min_Length([[1,2,3]]) == 3\ndef test_all_same_length():\n    assert Find_Min_Length([[1,2],[3,4],[5,6]]) == 2\ndef test_with_length_one_sublists():\n    assert Find_Min_Length([[1],[2],[3,4]]) == 1"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 3,
+      "passed_tests": 3,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_z66d1j4d",
+      "total_lines": 20,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 0.82,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert Find_Min_Length([[1],[1,2]]) == 1\n               ^^^^^^^^^^^^^^^\nE       NameError: name 'Find_Min_Length' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'Find_Min_Length' is ...\n1 failed in 0.21s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert Find_Min_Length([[1],[1,2]]) == 1\n               ^^^^^^^^^^^^^^^\nE       NameError: name 'Find_Min_Length' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'Find_Min_Length' is ...\n1 failed in 0.21s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c3ofb64b",
+          "total_lines": 16,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "NameError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.1
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 3,
+          "passed_tests": 3,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_z66d1j4d",
+          "total_lines": 20,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "编写一个Python函数，用于找出列表中子列表的最小长度。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "基于类的简单 Python 程序",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_type": "NameError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.1,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

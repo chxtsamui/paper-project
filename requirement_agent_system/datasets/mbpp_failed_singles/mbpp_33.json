@@ -1,0 +1,13 @@
+[
+  {
+    "id": "mbpp_33",
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to convert a decimal number to binary number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert decimal_To_Binary(10) == 1010\nassert decimal_To_Binary(1) == 1\nassert decimal_To_Binary(20) == 10100\n",
+    "source": "mbpp",
+    "tests": [
+      "assert decimal_To_Binary(10) == 1010",
+      "assert decimal_To_Binary(1) == 1",
+      "assert decimal_To_Binary(20) == 10100"
+    ],
+    "entry_point": ""
+  }
+]

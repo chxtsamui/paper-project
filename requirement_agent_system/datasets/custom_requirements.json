@@ -1,0 +1,123 @@
+[
+  {
+    "id": "todo_manager",
+    "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。"
+  },
+  {
+    "id": "book_manager",
+    "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。"
+  },
+  {
+    "id": "student_grade_manager",
+    "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。"
+  },
+  {
+    "id": "expense_tracker",
+    "requirement": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额、列出所有交易记录。金额必须为正数。"
+  },
+  {
+    "id": "contact_manager",
+    "requirement": "实现一个联系人管理器，支持添加联系人、删除联系人、根据姓名查询联系人、列出所有联系人。"
+  },
+  {
+    "id": "calculator",
+    "requirement": "实现一个简单计算器，支持加法、减法、乘法、除法。除数为0时需要抛出 ValueError。"
+  },
+  {
+    "id": "temperature_converter",
+    "requirement": "实现温度转换工具，支持摄氏度转华氏度、华氏度转摄氏度，并返回浮点数结果。"
+  },
+  {
+    "id": "password_strength_checker",
+    "requirement": "实现密码强度检测器，根据长度、大小写字母、数字、特殊字符判断 weak、medium、strong。"
+  },
+  {
+    "id": "word_frequency_counter",
+    "requirement": "实现文本词频统计器，输入一段文本，忽略大小写和常见标点，返回每个单词出现次数。"
+  },
+  {
+    "id": "inventory_manager",
+    "requirement": "实现简单库存管理器，支持添加商品、增加库存、减少库存、查询库存，库存不能为负数。"
+  },
+  {
+    "id": "shopping_cart",
+    "requirement": "实现购物车系统，支持添加商品、删除商品、计算总价、清空购物车。商品包含名称、单价和数量。"
+  },
+  {
+    "id": "schedule_reminder",
+    "requirement": "实现日程提醒系统，支持添加日程、删除日程、按日期查询日程、列出所有日程。"
+  },
+  {
+    "id": "filename_filter",
+    "requirement": "实现文件名过滤工具，输入文件名列表和扩展名，返回匹配该扩展名的文件名，匹配时忽略大小写。"
+  },
+  {
+    "id": "log_analyzer",
+    "requirement": "实现简单日志分析器，统计日志列表中 INFO、WARNING、ERROR 各级别出现次数。"
+  },
+  {
+    "id": "url_parser",
+    "requirement": "实现 URL 解析工具，输入 URL 字符串，返回 scheme、host、path、query 字段。"
+  },
+  {
+    "id": "user_registration_validator",
+    "requirement": "实现用户注册校验器，校验用户名长度、邮箱格式、密码长度，并返回校验错误列表。"
+  },
+  {
+    "id": "order_amount_calculator",
+    "requirement": "实现订单金额计算器，根据商品单价和数量计算小计，支持折扣和税率，返回最终金额。"
+  },
+  {
+    "id": "task_priority_sorter",
+    "requirement": "实现任务优先级排序器，任务包含标题和优先级 high、medium、low，按优先级从高到低排序。"
+  },
+  {
+    "id": "string_format_checker",
+    "requirement": "实现字符串格式检查器，支持检查是否为纯数字、是否为字母数字组合、是否为指定前缀开头。"
+  },
+  {
+    "id": "voting_system",
+    "requirement": "实现简单投票系统，支持添加候选人、投票、查询候选人票数、返回当前赢家。"
+  },
+  {
+    "id": "shopping_list_manager",
+    "requirement": "实现购物清单管理器，支持添加条目、删除条目、标记已购买、列出未购买条目。"
+  },
+  {
+    "id": "bank_account_simulator",
+    "requirement": "实现银行账户模拟器，支持存款、取款、查询余额。取款不能超过余额，金额必须为正数。"
+  },
+  {
+    "id": "grade_level_converter",
+    "requirement": "实现成绩等级转换器，将0到100的分数转换为 A、B、C、D、F，非法分数抛出 ValueError。"
+  },
+  {
+    "id": "simple_search_tool",
+    "requirement": "实现简单搜索工具，输入字符串列表和关键词，返回包含关键词的字符串，搜索时忽略大小写。"
+  },
+  {
+    "id": "number_statistics",
+    "requirement": "实现数字统计工具，输入数字列表，返回最小值、最大值、平均值、总和，空列表时抛出 ValueError。"
+  },
+  {
+    "id": "date_format_converter",
+    "requirement": "实现日期格式转换器，将 YYYY-MM-DD 格式转换为 DD/MM/YYYY，非法日期字符串抛出 ValueError。"
+  },
+  {
+    "id": "discount_calculator",
+    "requirement": "实现商品折扣计算器，根据原价和折扣百分比计算折后价，折扣范围必须是0到100。"
+  },
+  {
+    "id": "employee_manager",
+    "requirement": "实现员工信息管理器，支持添加员工、删除员工、根据员工编号查询员工、列出所有员工。"
+  },
+  {
+    "id": "simple_cache",
+    "requirement": "实现简单缓存系统，支持设置键值、读取键值、删除键、清空缓存，并能判断键是否存在。"
+  },
+  {
+    "id": "email_validator",
+    "requirement": "实现邮箱格式校验器，输入邮箱字符串，判断是否符合常见邮箱格式，返回布尔值。"
+  }
+]
+

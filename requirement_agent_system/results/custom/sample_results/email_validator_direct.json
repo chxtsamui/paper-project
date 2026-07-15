@@ -1,0 +1,130 @@
+{
+  "sample_id": "email_validator",
+  "source": "custom",
+  "method": "Direct",
+  "success": false,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "Unknown",
+  "runtime_seconds": 13.3998,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 2,
+    "passed_tests": 0,
+    "failed_tests": 2,
+    "test_pass_rate": 0.0,
+    "stdout": "FF                                                                       [100%]\n================================== FAILURES ===================================\n______________________________ test_valid_emails ______________________________\n\n    def test_valid_emails():\n        assert is_valid_email(\"user@example.com\") == True\n>       assert is_valid_email(\"test.email+tag@domain.co.uk\") == True\nE       AssertionError: assert False == True\nE        +  where False = is_valid_email('test.email+tag@domain.co.uk')\n\ntest_main.py:7: AssertionError\n_____________________________ test_invalid_emails _____________________________\n\n    def test_invalid_emails():\n        assert is_valid_email(\"\") == False\n        assert is_valid_email(\"@example.com\") == False\n        assert is_valid_email(\"user@\") == False\n        assert is_valid_email(\"user@domain\") == False\n        assert is_valid_email(\"user@domain.\") == False\n        assert is_valid_email(\"user@domain.c\") == False\n        assert is_valid_email(\"user name@example.com\") == False\n>       assert is_valid_email(\"user@domain..com\") == False\nE       AssertionError: assert True == False\nE        +  where True = is_valid_email('user@domain..com')\n\ntest_main.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_valid_emails - AssertionError: assert False == True\nFAILED test_main.py::test_invalid_emails - AssertionError: assert True == False\n2 failed in 0.33s\n",
+    "stderr": "",
+    "error_log": "FF                                                                       [100%]\n================================== FAILURES ===================================\n______________________________ test_valid_emails ______________________________\n\n    def test_valid_emails():\n        assert is_valid_email(\"user@example.com\") == True\n>       assert is_valid_email(\"test.email+tag@domain.co.uk\") == True\nE       AssertionError: assert False == True\nE        +  where False = is_valid_email('test.email+tag@domain.co.uk')\n\ntest_main.py:7: AssertionError\n_____________________________ test_invalid_emails _____________________________\n\n    def test_invalid_emails():\n        assert is_valid_email(\"\") == False\n        assert is_valid_email(\"@example.com\") == False\n        assert is_valid_email(\"user@\") == False\n        assert is_valid_email(\"user@domain\") == False\n        assert is_valid_email(\"user@domain.\") == False\n        assert is_valid_email(\"user@domain.c\") == False\n        assert is_valid_email(\"user name@example.com\") == False\n>       assert is_valid_email(\"user@domain..com\") == False\nE       AssertionError: assert True == False\nE        +  where True = is_valid_email('user@domain..com')\n\ntest_main.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_valid_emails - AssertionError: assert False == True\nFAILED test_main.py::test_invalid_emails - AssertionError: assert True == False\n2 failed in 0.33s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ebaxjtpk",
+    "total_lines": 41,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 0,
+        "failed_tests": 2,
+        "test_pass_rate": 0.0,
+        "stdout": "FF                                                                       [100%]\n================================== FAILURES ===================================\n______________________________ test_valid_emails ______________________________\n\n    def test_valid_emails():\n        assert is_valid_email(\"user@example.com\") == True\n>       assert is_valid_email(\"test.email+tag@domain.co.uk\") == True\nE       AssertionError: assert False == True\nE        +  where False = is_valid_email('test.email+tag@domain.co.uk')\n\ntest_main.py:7: AssertionError\n_____________________________ test_invalid_emails _____________________________\n\n    def test_invalid_emails():\n        assert is_valid_email(\"\") == False\n        assert is_valid_email(\"@example.com\") == False\n        assert is_valid_email(\"user@\") == False\n        assert is_valid_email(\"user@domain\") == False\n        assert is_valid_email(\"user@domain.\") == False\n        assert is_valid_email(\"user@domain.c\") == False\n        assert is_valid_email(\"user name@example.com\") == False\n>       assert is_valid_email(\"user@domain..com\") == False\nE       AssertionError: assert True == False\nE        +  where True = is_valid_email('user@domain..com')\n\ntest_main.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_valid_emails - AssertionError: assert False == True\nFAILED test_main.py::test_invalid_emails - AssertionError: assert True == False\n2 failed in 0.33s\n",
+        "stderr": "",
+        "error_log": "FF                                                                       [100%]\n================================== FAILURES ===================================\n______________________________ test_valid_emails ______________________________\n\n    def test_valid_emails():\n        assert is_valid_email(\"user@example.com\") == True\n>       assert is_valid_email(\"test.email+tag@domain.co.uk\") == True\nE       AssertionError: assert False == True\nE        +  where False = is_valid_email('test.email+tag@domain.co.uk')\n\ntest_main.py:7: AssertionError\n_____________________________ test_invalid_emails _____________________________\n\n    def test_invalid_emails():\n        assert is_valid_email(\"\") == False\n        assert is_valid_email(\"@example.com\") == False\n        assert is_valid_email(\"user@\") == False\n        assert is_valid_email(\"user@domain\") == False\n        assert is_valid_email(\"user@domain.\") == False\n        assert is_valid_email(\"user@domain.c\") == False\n        assert is_valid_email(\"user name@example.com\") == False\n>       assert is_valid_email(\"user@domain..com\") == False\nE       AssertionError: assert True == False\nE        +  where True = is_valid_email('user@domain..com')\n\ntest_main.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_valid_emails - AssertionError: assert False == True\nFAILED test_main.py::test_invalid_emails - AssertionError: assert True == False\n2 failed in 0.33s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ebaxjtpk",
+        "total_lines": 41,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "Unknown",
+        "error_level": "large",
+        "decision": "failed",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现邮箱格式校验器，输入邮箱字符串，判断是否符合常见邮箱格式，返回布尔值。",
+  "raw_result": {
+    "success": false,
+    "requirement": "实现邮箱格式校验器，输入邮箱字符串，判断是否符合常见邮箱格式，返回布尔值。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "import re\n\n\ndef is_valid_email(email: str) -> bool:\n    \"\"\"\n    Check if the given string is a valid email address.\n    Uses a simple but common regex pattern for basic validation.\n    \"\"\"\n    if not isinstance(email, str):\n        return False\n    # Basic regex for email: local@domain.tld\n    # Allows letters, digits, underscores, dots, and hyphens in local part\n    # Domain part must have at least one dot, only letters/digits/hyphens/dots\n    pattern = r'^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    return bool(re.match(pattern, email))\n\n\nif __name__ == \"__main__\":\n    # Example usage (no input() to avoid interactivity)\n    pass",
+      "test_main.py": "import pytest\nfrom main import is_valid_email\n\n\ndef test_valid_emails():\n    assert is_valid_email(\"user@example.com\") == True\n    assert is_valid_email(\"test.email+tag@domain.co.uk\") == True\n    assert is_valid_email(\"a_b-c@d.e.f\") == True\n\n\ndef test_invalid_emails():\n    assert is_valid_email(\"\") == False\n    assert is_valid_email(\"@example.com\") == False\n    assert is_valid_email(\"user@\") == False\n    assert is_valid_email(\"user@domain\") == False\n    assert is_valid_email(\"user@domain.\") == False\n    assert is_valid_email(\"user@domain.c\") == False\n    assert is_valid_email(\"user name@example.com\") == False\n    assert is_valid_email(\"user@domain..com\") == False\n    assert is_valid_email(123) == False\n    assert is_valid_email(None) == False"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 2,
+      "passed_tests": 0,
+      "failed_tests": 2,
+      "test_pass_rate": 0.0,
+      "stdout": "FF                                                                       [100%]\n================================== FAILURES ===================================\n______________________________ test_valid_emails ______________________________\n\n    def test_valid_emails():\n        assert is_valid_email(\"user@example.com\") == True\n>       assert is_valid_email(\"test.email+tag@domain.co.uk\") == True\nE       AssertionError: assert False == True\nE        +  where False = is_valid_email('test.email+tag@domain.co.uk')\n\ntest_main.py:7: AssertionError\n_____________________________ test_invalid_emails _____________________________\n\n    def test_invalid_emails():\n        assert is_valid_email(\"\") == False\n        assert is_valid_email(\"@example.com\") == False\n        assert is_valid_email(\"user@\") == False\n        assert is_valid_email(\"user@domain\") == False\n        assert is_valid_email(\"user@domain.\") == False\n        assert is_valid_email(\"user@domain.c\") == False\n        assert is_valid_email(\"user name@example.com\") == False\n>       assert is_valid_email(\"user@domain..com\") == False\nE       AssertionError: assert True == False\nE        +  where True = is_valid_email('user@domain..com')\n\ntest_main.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_valid_emails - AssertionError: assert False == True\nFAILED test_main.py::test_invalid_emails - AssertionError: assert True == False\n2 failed in 0.33s\n",
+      "stderr": "",
+      "error_log": "FF                                                                       [100%]\n================================== FAILURES ===================================\n______________________________ test_valid_emails ______________________________\n\n    def test_valid_emails():\n        assert is_valid_email(\"user@example.com\") == True\n>       assert is_valid_email(\"test.email+tag@domain.co.uk\") == True\nE       AssertionError: assert False == True\nE        +  where False = is_valid_email('test.email+tag@domain.co.uk')\n\ntest_main.py:7: AssertionError\n_____________________________ test_invalid_emails _____________________________\n\n    def test_invalid_emails():\n        assert is_valid_email(\"\") == False\n        assert is_valid_email(\"@example.com\") == False\n        assert is_valid_email(\"user@\") == False\n        assert is_valid_email(\"user@domain\") == False\n        assert is_valid_email(\"user@domain.\") == False\n        assert is_valid_email(\"user@domain.c\") == False\n        assert is_valid_email(\"user name@example.com\") == False\n>       assert is_valid_email(\"user@domain..com\") == False\nE       AssertionError: assert True == False\nE        +  where True = is_valid_email('user@domain..com')\n\ntest_main.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_valid_emails - AssertionError: assert False == True\nFAILED test_main.py::test_invalid_emails - AssertionError: assert True == False\n2 failed in 0.33s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ebaxjtpk",
+      "total_lines": 41,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 0,
+          "failed_tests": 2,
+          "test_pass_rate": 0.0,
+          "stdout": "FF                                                                       [100%]\n================================== FAILURES ===================================\n______________________________ test_valid_emails ______________________________\n\n    def test_valid_emails():\n        assert is_valid_email(\"user@example.com\") == True\n>       assert is_valid_email(\"test.email+tag@domain.co.uk\") == True\nE       AssertionError: assert False == True\nE        +  where False = is_valid_email('test.email+tag@domain.co.uk')\n\ntest_main.py:7: AssertionError\n_____________________________ test_invalid_emails _____________________________\n\n    def test_invalid_emails():\n        assert is_valid_email(\"\") == False\n        assert is_valid_email(\"@example.com\") == False\n        assert is_valid_email(\"user@\") == False\n        assert is_valid_email(\"user@domain\") == False\n        assert is_valid_email(\"user@domain.\") == False\n        assert is_valid_email(\"user@domain.c\") == False\n        assert is_valid_email(\"user name@example.com\") == False\n>       assert is_valid_email(\"user@domain..com\") == False\nE       AssertionError: assert True == False\nE        +  where True = is_valid_email('user@domain..com')\n\ntest_main.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_valid_emails - AssertionError: assert False == True\nFAILED test_main.py::test_invalid_emails - AssertionError: assert True == False\n2 failed in 0.33s\n",
+          "stderr": "",
+          "error_log": "FF                                                                       [100%]\n================================== FAILURES ===================================\n______________________________ test_valid_emails ______________________________\n\n    def test_valid_emails():\n        assert is_valid_email(\"user@example.com\") == True\n>       assert is_valid_email(\"test.email+tag@domain.co.uk\") == True\nE       AssertionError: assert False == True\nE        +  where False = is_valid_email('test.email+tag@domain.co.uk')\n\ntest_main.py:7: AssertionError\n_____________________________ test_invalid_emails _____________________________\n\n    def test_invalid_emails():\n        assert is_valid_email(\"\") == False\n        assert is_valid_email(\"@example.com\") == False\n        assert is_valid_email(\"user@\") == False\n        assert is_valid_email(\"user@domain\") == False\n        assert is_valid_email(\"user@domain.\") == False\n        assert is_valid_email(\"user@domain.c\") == False\n        assert is_valid_email(\"user name@example.com\") == False\n>       assert is_valid_email(\"user@domain..com\") == False\nE       AssertionError: assert True == False\nE        +  where True = is_valid_email('user@domain..com')\n\ntest_main.py:19: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_valid_emails - AssertionError: assert False == True\nFAILED test_main.py::test_invalid_emails - AssertionError: assert True == False\n2 failed in 0.33s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ebaxjtpk",
+          "total_lines": 41,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "failed",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

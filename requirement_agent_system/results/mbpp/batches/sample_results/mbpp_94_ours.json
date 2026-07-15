@@ -1,0 +1,256 @@
+{
+  "sample_id": "mbpp_94",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "TypeError",
+  "runtime_seconds": 70.4178,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Sameer', 150), ('Kiran', 150), ('Neha', 150)]) == 'Sameer'\n        assert index_minimum([('Single', 200)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:4: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:4: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.22s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Sameer', 150), ('Kiran', 150), ('Neha', 150)]) == 'Sameer'\n        assert index_minimum([('Single', 200)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:4: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:4: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.22s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_jsxuhgvl",
+    "total_lines": 25,
+    "repo_mode": false,
+    "final_score": 0.2158
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Sameer', 150), ('Kiran', 150), ('Neha', 150)]) == 'Sameer'\n        assert index_minimum([('Single', 200)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:4: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:4: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Sameer', 150), ('Kiran', 150), ('Neha', 150)]) == 'Sameer'\n        assert index_minimum([('Single', 200)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:4: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:4: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_jsxuhgvl",
+        "total_lines": 25,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TypeError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.1
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化Python程序",
+      "initial_score": 0.48,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Same', 100), ('Values', 100), ('Everywhere', 100)]) == 'Same'\n        assert index_minimum([('Single', 50)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:5: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:5: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.23s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Same', 100), ('Values', 100), ('Everywhere', 100)]) == 'Same'\n        assert index_minimum([('Single', 50)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:5: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:5: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_m2w1p7y8",
+        "total_lines": 24,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TypeError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.1
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to extract the index minimum value record from the given tuples.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\nassert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\nassert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to extract the index minimum value record from the given tuples.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\nassert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\nassert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n",
+    "requirement_analysis": {
+      "summary": "实现一个函数，从给定的元组列表中找到具有最小值记录的元素，并返回该元素的名字。",
+      "functional_requirements": [
+        "定义一个函数来处理元组列表",
+        "找出列表中第二个元素（数值）最小的元组",
+        "返回该元组的第一个元素（名字）"
+      ],
+      "inputs": [
+        "一个包含多个元组的列表，每个元组由两个元素组成：第一个是字符串（名字），第二个是非负整数（数值）。"
+      ],
+      "outputs": [
+        "返回列表中数值最小的那个元组的名字。"
+      ],
+      "constraints": [
+        "函数名必须为 index_minimum",
+        "参数必须是一个列表",
+        "列表中的每个元组都严格包含两个元素",
+        "元组的第一个元素是字符串类型，表示名字；第二个元素是非负整数，表示数值",
+        "代码需要能够被 pytest 测试框架测试"
+      ],
+      "edge_cases": [
+        "输入为空列表时应返回 None 或抛出异常",
+        "当所有元组的数值相同时，返回第一个元组的名字",
+        "列表中只有一个元组的情况"
+      ],
+      "testable_points": [
+        "能否正确处理空列表",
+        "是否能准确地找到并返回最小数值对应的名称",
+        "对于相同数值的不同元组，是否总是返回第一个出现的名称",
+        "单个元组作为输入时的行为",
+        "非预期类型的输入（如非列表、非元组等）如何处理"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "description": "在单个Python文件中实现index_minimum函数，直接满足需求描述中的所有要求。此方案简单直接，易于理解和测试。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "定义一个函数来处理元组列表",
+        "找出列表中第二个元素（数值）最小的元组",
+        "返回该元组的第一个元素（名字）"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.35,
+      "initial_score": 0.65
+    },
+    "final_files": {
+      "main.py": "def index_minimum(tuples_list):\n    if not tuples_list:\n        return None\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n    return min_tuple[0]\n\nif __name__ == \"__main__\":\n    print(index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]))",
+      "test_main.py": "import pytest\nfrom main import index_minimum\n\ndef test_index_minimum():\n    assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n    assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n    assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n    assert index_minimum([]) is None\n    assert index_minimum([('Sameer', 150), ('Kiran', 150), ('Neha', 150)]) == 'Sameer'\n    assert index_minimum([('Single', 200)]) == 'Single'\n\n    with pytest.raises(TypeError):\n        index_minimum('Not a list')\n    with pytest.raises(ValueError):\n        index_minimum([(123, 100), ('Name', 50)])\n    with pytest.raises(IndexError):\n        index_minimum([(), (1, 2, 3)])"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Sameer', 150), ('Kiran', 150), ('Neha', 150)]) == 'Sameer'\n        assert index_minimum([('Single', 200)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:4: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:4: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.22s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Sameer', 150), ('Kiran', 150), ('Neha', 150)]) == 'Sameer'\n        assert index_minimum([('Single', 200)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:4: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:4: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.22s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_jsxuhgvl",
+      "total_lines": 25,
+      "repo_mode": false,
+      "final_score": 0.2158
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Sameer', 150), ('Kiran', 150), ('Neha', 150)]) == 'Sameer'\n        assert index_minimum([('Single', 200)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:4: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:4: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Sameer', 150), ('Kiran', 150), ('Neha', 150)]) == 'Sameer'\n        assert index_minimum([('Single', 200)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:4: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:4: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_jsxuhgvl",
+          "total_lines": 25,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TypeError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.1
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化Python程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Same', 100), ('Values', 100), ('Everywhere', 100)]) == 'Same'\n        assert index_minimum([('Single', 50)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:5: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:5: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.23s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_index_minimum ______________________________\n\n    def test_index_minimum():\n        assert index_minimum([('Rash', 143), ('Manjeet', 200), ('Varsha', 100)]) == 'Varsha'\n        assert index_minimum([('Yash', 185), ('Dawood', 125), ('Sanya', 175)]) == 'Dawood'\n        assert index_minimum([('Sai', 345), ('Salman', 145), ('Ayesha', 96)]) == 'Ayesha'\n        assert index_minimum([]) is None\n        assert index_minimum([('Same', 100), ('Values', 100), ('Everywhere', 100)]) == 'Same'\n        assert index_minimum([('Single', 50)]) == 'Single'\n    \n        with pytest.raises(TypeError):\n>           index_minimum('Not a list')\n\ntest_main.py:13: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\nmain.py:5: in index_minimum\n    min_tuple = min(tuples_list, key=lambda x: x[1])\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nx = 'N'\n\n>   min_tuple = min(tuples_list, key=lambda x: x[1])\n                                               ^^^^\nE   IndexError: string index out of range\n\nmain.py:5: IndexError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_index_minimum - IndexError: string index out of range\n1 failed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_m2w1p7y8",
+          "total_lines": 24,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TypeError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.1
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "实现一个函数，从给定的元组列表中找到具有最小值记录的元素，并返回该元素的名字。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "TypeError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.1,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "实现一个函数，从给定的元组列表中找到具有最小值记录的元素，并返回该元素的名字。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "模块化Python程序",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_type": "TypeError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.1,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

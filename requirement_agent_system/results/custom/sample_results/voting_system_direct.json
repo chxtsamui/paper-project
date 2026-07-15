@@ -1,0 +1,130 @@
+{
+  "sample_id": "voting_system",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 16.9372,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 4,
+    "passed_tests": 4,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "....                                                                     [100%]\n4 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_rhnxksie",
+    "total_lines": 72,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 4,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "....                                                                     [100%]\n4 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_rhnxksie",
+        "total_lines": 72,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现简单投票系统，支持添加候选人、投票、查询候选人票数、返回当前赢家。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现简单投票系统，支持添加候选人、投票、查询候选人票数、返回当前赢家。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class VotingSystem:\n    def __init__(self):\n        self.candidates = {}\n\n    def add_candidate(self, name):\n        if name not in self.candidates:\n            self.candidates[name] = 0\n            return True\n        return False\n\n    def vote(self, name):\n        if name in self.candidates:\n            self.candidates[name] += 1\n            return True\n        return False\n\n    def get_votes(self, name):\n        return self.candidates.get(name, 0)\n\n    def get_winner(self):\n        if not self.candidates:\n            return None\n        max_votes = max(self.candidates.values())\n        winners = [name for name, votes in self.candidates.items() if votes == max_votes]\n        return winners[0] if len(winners) == 1 else None\n\n# CLI interface\nif __name__ == \"__main__\":\n    vs = VotingSystem()\n    # Example usage (not interactive, for demonstration only)\n    vs.add_candidate(\"Alice\")\n    vs.add_candidate(\"Bob\")\n    vs.vote(\"Alice\")\n    vs.vote(\"Alice\")\n    vs.vote(\"Bob\")\n    print(f\"Alice votes: {vs.get_votes('Alice')}\")\n    print(f\"Bob votes: {vs.get_votes('Bob')}\")\n    print(f\"Winner: {vs.get_winner()}\")",
+      "test_main.py": "import pytest\nfrom main import VotingSystem\n\ndef test_add_candidate():\n    vs = VotingSystem()\n    assert vs.add_candidate(\"Alice\") is True\n    assert vs.add_candidate(\"Alice\") is False\n    assert \"Alice\" in vs.candidates\n\ndef test_vote():\n    vs = VotingSystem()\n    vs.add_candidate(\"Alice\")\n    vs.add_candidate(\"Bob\")\n    assert vs.vote(\"Alice\") is True\n    assert vs.vote(\"Charlie\") is False\n    assert vs.get_votes(\"Alice\") == 1\n\ndef test_get_votes():\n    vs = VotingSystem()\n    vs.add_candidate(\"Alice\")\n    assert vs.get_votes(\"Alice\") == 0\n    assert vs.get_votes(\"Bob\") == 0\n\ndef test_get_winner():\n    vs = VotingSystem()\n    assert vs.get_winner() is None\n    vs.add_candidate(\"Alice\")\n    vs.add_candidate(\"Bob\")\n    vs.vote(\"Alice\")\n    vs.vote(\"Alice\")\n    vs.vote(\"Bob\")\n    assert vs.get_winner() == \"Alice\"\n    vs.vote(\"Bob\")\n    assert vs.get_winner() is None  # tie"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 4,
+      "passed_tests": 4,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "....                                                                     [100%]\n4 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_rhnxksie",
+      "total_lines": 72,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "....                                                                     [100%]\n4 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_rhnxksie",
+          "total_lines": 72,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

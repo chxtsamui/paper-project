@@ -1,0 +1,130 @@
+{
+  "sample_id": "string_format_checker",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 11.0053,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 3,
+    "passed_tests": 3,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_pgwjbsml",
+    "total_lines": 35,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 3,
+        "passed_tests": 3,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_pgwjbsml",
+        "total_lines": 35,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现字符串格式检查器，支持检查是否为纯数字、是否为字母数字组合、是否为指定前缀开头。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现字符串格式检查器，支持检查是否为纯数字、是否为字母数字组合、是否为指定前缀开头。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "def is_pure_digit(s):\n    return s.isdigit()\n\ndef is_alphanumeric(s):\n    return s.isalnum()\n\ndef has_prefix(s, prefix):\n    return s.startswith(prefix)\n\nif __name__ == \"__main__\":\n    pass",
+      "test_main.py": "import pytest\nfrom main import is_pure_digit, is_alphanumeric, has_prefix\n\ndef test_is_pure_digit():\n    assert is_pure_digit(\"123\") == True\n    assert is_pure_digit(\"12.3\") == False\n    assert is_pure_digit(\"\") == False\n    assert is_pure_digit(\"abc\") == False\n    assert is_pure_digit(\"123abc\") == False\n\ndef test_is_alphanumeric():\n    assert is_alphanumeric(\"abc123\") == True\n    assert is_alphanumeric(\"abc 123\") == False\n    assert is_alphanumeric(\"\") == False\n    assert is_alphanumeric(\"123\") == True\n    assert is_alphanumeric(\"abc\") == True\n    assert is_alphanumeric(\"abc!\") == False\n\ndef test_has_prefix():\n    assert has_prefix(\"hello world\", \"hello\") == True\n    assert has_prefix(\"world hello\", \"hello\") == False\n    assert has_prefix(\"\", \"hello\") == False\n    assert has_prefix(\"hello\", \"\") == True\n    assert has_prefix(\"test\", \"te\") == True"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 3,
+      "passed_tests": 3,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_pgwjbsml",
+      "total_lines": 35,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 3,
+          "passed_tests": 3,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_pgwjbsml",
+          "total_lines": 35,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

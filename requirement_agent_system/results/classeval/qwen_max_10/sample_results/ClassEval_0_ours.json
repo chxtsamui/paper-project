@@ -1,0 +1,532 @@
+{
+  "sample_id": "ClassEval_0",
+  "source": "classeval",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": false,
+  "total_history_steps": 3,
+  "plans_tried": 2,
+  "repair_count": 1,
+  "switch_count": 3,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "IncompleteImplementation",
+  "runtime_seconds": 100.5311,
+  "execution_result": {
+    "success": false,
+    "build_status": false,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nImportError while importing test module 'C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6\\test_main.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_main.py:2: in <module>\n    from main import AccessGatewayFilter\nmain.py:3: in <module>\n    from .filter import filter_request\nE   ImportError: attempted relative import with no known parent package\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+    "stderr": "",
+    "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nImportError while importing test module 'C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6\\test_main.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_main.py:2: in <module>\n    from main import AccessGatewayFilter\nmain.py:3: in <module>\n    from .filter import filter_request\nE   ImportError: attempted relative import with no known parent package\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6",
+    "total_lines": 66,
+    "repo_mode": false,
+    "failed_test_names": [],
+    "traceback_summary": [
+      "E   ImportError: attempted relative import with no known parent package"
+    ],
+    "missing_symbols": [],
+    "import_errors": [
+      "E   ImportError: attempted relative import with no known parent package"
+    ],
+    "assertion_errors": [],
+    "timeout": false,
+    "returncode": 2,
+    "final_score": 0.07
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Single File Class Implementation",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py::TestAccessGatewayFilter::test_filter: 'request' is a reserved name and cannot be used in @pytest.mark.parametrize\n=========================== short test summary info ===========================\nERROR test_main.py::TestAccessGatewayFilter - Failed: test_main.py::TestAcces...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.67s\n",
+        "stderr": "",
+        "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py::TestAccessGatewayFilter::test_filter: 'request' is a reserved name and cannot be used in @pytest.mark.parametrize\n=========================== short test summary info ===========================\nERROR test_main.py::TestAccessGatewayFilter - Failed: test_main.py::TestAcces...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.67s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_7pwlmxuq",
+        "total_lines": 83,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 2
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.3,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "Modular Python Program",
+      "initial_score": 0.88,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nImportError while importing test module 'C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6\\test_main.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_main.py:2: in <module>\n    from main import AccessGatewayFilter\nmain.py:3: in <module>\n    from .filter import filter_request\nE   ImportError: attempted relative import with no known parent package\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+        "stderr": "",
+        "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nImportError while importing test module 'C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6\\test_main.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_main.py:2: in <module>\n    from main import AccessGatewayFilter\nmain.py:3: in <module>\n    from .filter import filter_request\nE   ImportError: attempted relative import with no known parent package\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6",
+        "total_lines": 66,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [
+          "E   ImportError: attempted relative import with no known parent package"
+        ],
+        "missing_symbols": [],
+        "import_errors": [
+          "E   ImportError: attempted relative import with no known parent package"
+        ],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 2
+      },
+      "error_analysis": {
+        "error_type": "ImportError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Import failure indicates a localized dependency, module, or symbol issue.",
+        "failure_penalty": 0.1,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "E   ImportError: attempted relative import with no known parent package",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.9
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_2",
+      "plan_name": "Modular Python Program",
+      "initial_score": 0.88,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py::TestAccessGatewayFilter::test_filter: 'request' is a reserved name and cannot be used in @pytest.mark.parametrize\n=========================== short test summary info ===========================\nERROR test_main.py::TestAccessGatewayFilter - Failed: test_main.py::TestAcces...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+        "stderr": "",
+        "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py::TestAccessGatewayFilter::test_filter: 'request' is a reserved name and cannot be used in @pytest.mark.parametrize\n=========================== short test summary info ===========================\nERROR test_main.py::TestAccessGatewayFilter - Failed: test_main.py::TestAcces...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_tx1pmwkv",
+        "total_lines": 78,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 2
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.3,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "Please implement the following Python class-level programming task.\n\nTask ID: ClassEval_0\nClass name: AccessGatewayFilter\nTarget methods: filter, is_start_with, get_jwt_user, set_current_user_info_and_log\n\nRequirements:\n1. Implement the class and all required methods in main.py.\n2. Keep the public class name and method names exactly as specified.\n3. Do not use input() or interactive code.\n4. The implementation must satisfy the given unittest tests.\n5. You may use the listed imports when needed.\n\nAllowed imports:\nimport logging\nimport datetime\n\nClass skeleton and docstrings:\n```python\nimport logging\nimport datetime\n\nclass AccessGatewayFilter:\n    \"\"\"\n    This class is a filter used for accessing gateway filtering, primarily for authentication and access log recording.\n    \"\"\"\n\n    def __init__(self):\n        pass\n\n    def filter(self, request):\n        \"\"\"\n        Filter the incoming request based on certain rules and conditions.\n        :param request: dict, the incoming request details\n        :return: bool, True if the request is allowed, False otherwise\n        >>> filter = AccessGatewayFilter()\n        >>> filter.filter({'path': '/login', 'method': 'POST'})\n        True\n\n        \"\"\"\n\n\n    def is_start_with(self, request_uri):\n        \"\"\"\n        Check if the request URI starts with certain prefixes.\n        Currently, the prefixes being checked are \"/api\" and \"/login\".\n        :param request_uri: str, the URI of the request\n        :return: bool, True if the URI starts with certain prefixes, False otherwise\n        >>> filter = AccessGatewayFilter()\n        >>> filter.is_start_with('/api/data')\n        True\n\n        \"\"\"\n\n\n    def get_jwt_user(self, request):\n        \"\"\"\n        Get the user information from the JWT token in the request.\n        :param request: dict, the incoming request details\n        :return: dict or None, the user information if the token is valid, None otherwise\n        >>> filter = AccessGatewayFilter()\n        >>> filter.get_jwt_user({'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1'+str(datetime.date.today())}}})\n        {'user': {'name': 'user1'}\n\n        \"\"\"\n\n    def set_current_user_info_and_log(self, user):\n        \"\"\"\n        Set the current user information and log the access.\n        :param user: dict, the user information\n        :return: None\n        >>> filter = AccessGatewayFilter()\n        >>> user = {'name': 'user1', 'address': '127.0.0.1'}\n        >>> filter.set_current_user_info_and_log(user)\n\n        \"\"\"\n```\n\nOfficial unittest tests:\n```python\nimport unittest\n\nclass AccessGatewayFilterTestFilter(unittest.TestCase):\n    def test_filter_1(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/api/data', 'method': 'GET'}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n    def test_filter_2(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/api/data', 'method': 'POST'}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n    def test_filter_3(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/login/data', 'method': 'GET'}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n    def test_filter_4(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/login/data', 'method': 'POST'}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n    def test_filter_5(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/abc', 'method': 'POST',\n                   'headers': {\n                       'Authorization': {'user': {'name': 'user1', 'level': 5, 'address': 'address1'},\n                                         'jwt': 'user1' + str(datetime.date.today())}}}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n    def test_filter_6(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/abc', 'method': 'POST',\n                   'headers': {\n                       'Authorization': {'user': {'name': 'user1', 'level': 3, 'address': 'address1'},\n                                         'jwt': 'user1' + str(datetime.date.today() - datetime.timedelta(days=365))}}}\n        res = agf.filter(request)\n        self.assertFalse(res)\n\n    def test_filter_7(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/abc', 'method': 'POST',\n                   'headers': {\n                       'Authorization': {'user': {'name': 'user1', 'level': 1, 'address': 'address1'},\n                                         'jwt': 'user1' + str(datetime.date.today())}}}\n        res = agf.filter(request)\n        self.assertIsNone(res)\n\n    def test_filter_8(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/abc', 'method': 'POST',\n                   'headers': {\n                       'Authorization': {'user': {'name': 'user1', 'level': 3, 'address': 'address1'},\n                                         'jwt': 'user2' + str(datetime.date.today() - datetime.timedelta(days=365))}}}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n\nclass AccessGatewayFilterTestIsStartWith(unittest.TestCase):\n    def test_is_start_with_1(self):\n        agf = AccessGatewayFilter()\n        request_uri = '/api/data'\n        res = agf.is_start_with(request_uri)\n        self.assertTrue(res)\n\n    def test_is_start_with_2(self):\n        agf = AccessGatewayFilter()\n        request_uri = '/admin/settings'\n        res = agf.is_start_with(request_uri)\n        self.assertFalse(res)\n\n    def test_is_start_with_3(self):\n        agf = AccessGatewayFilter()\n        request_uri = '/login/data'\n        res = agf.is_start_with(request_uri)\n        self.assertTrue(res)\n\n    def test_is_start_with_4(self):\n        agf = AccessGatewayFilter()\n        request_uri = '/abc/data'\n        res = agf.is_start_with(request_uri)\n        self.assertFalse(res)\n\n    def test_is_start_with_5(self):\n        agf = AccessGatewayFilter()\n        request_uri = '/def/data'\n        res = agf.is_start_with(request_uri)\n        self.assertFalse(res)\n\n\nclass AccessGatewayFilterTestGetJwtUser(unittest.TestCase):\n    def test_get_jwt_user_1(self):\n        agf = AccessGatewayFilter()\n        request = {\n            'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1' + str(datetime.date.today())}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNotNone(res)\n\n    def test_get_jwt_user_2(self):\n        agf = AccessGatewayFilter()\n        request = {\n            'headers': {'Authorization': {'user': {'name': 'user2'}, 'jwt': 'user2' + str(datetime.date.today())}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNotNone(res)\n\n    def test_get_jwt_user_3(self):\n        agf = AccessGatewayFilter()\n        request = {\n            'headers': {'Authorization': {'user': {'name': 'user3'}, 'jwt': 'user3' + str(datetime.date.today())}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNotNone(res)\n\n    def test_get_jwt_user_4(self):\n        agf = AccessGatewayFilter()\n        request = {\n            'headers': {'Authorization': {'user': {'name': 'user4'}, 'jwt': 'user4' + str(datetime.date.today())}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNotNone(res)\n\n    def test_get_jwt_user_5(self):\n        agf = AccessGatewayFilter()\n        request = {'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1' + str(\n            datetime.date.today() - datetime.timedelta(days=5))}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNone(res)\n\n\nclass AccessGatewayFilterTest(unittest.TestCase):\n    def test_AccessGatewayFilter(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/api/data', 'method': 'GET'}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n        request_uri = '/api/data'\n        res = agf.is_start_with(request_uri)\n        self.assertTrue(res)\n\n        request = {\n            'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1' + str(datetime.date.today())}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNotNone(res)\n```\n",
+  "raw_result": {
+    "success": false,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "Please implement the following Python class-level programming task.\n\nTask ID: ClassEval_0\nClass name: AccessGatewayFilter\nTarget methods: filter, is_start_with, get_jwt_user, set_current_user_info_and_log\n\nRequirements:\n1. Implement the class and all required methods in main.py.\n2. Keep the public class name and method names exactly as specified.\n3. Do not use input() or interactive code.\n4. The implementation must satisfy the given unittest tests.\n5. You may use the listed imports when needed.\n\nAllowed imports:\nimport logging\nimport datetime\n\nClass skeleton and docstrings:\n```python\nimport logging\nimport datetime\n\nclass AccessGatewayFilter:\n    \"\"\"\n    This class is a filter used for accessing gateway filtering, primarily for authentication and access log recording.\n    \"\"\"\n\n    def __init__(self):\n        pass\n\n    def filter(self, request):\n        \"\"\"\n        Filter the incoming request based on certain rules and conditions.\n        :param request: dict, the incoming request details\n        :return: bool, True if the request is allowed, False otherwise\n        >>> filter = AccessGatewayFilter()\n        >>> filter.filter({'path': '/login', 'method': 'POST'})\n        True\n\n        \"\"\"\n\n\n    def is_start_with(self, request_uri):\n        \"\"\"\n        Check if the request URI starts with certain prefixes.\n        Currently, the prefixes being checked are \"/api\" and \"/login\".\n        :param request_uri: str, the URI of the request\n        :return: bool, True if the URI starts with certain prefixes, False otherwise\n        >>> filter = AccessGatewayFilter()\n        >>> filter.is_start_with('/api/data')\n        True\n\n        \"\"\"\n\n\n    def get_jwt_user(self, request):\n        \"\"\"\n        Get the user information from the JWT token in the request.\n        :param request: dict, the incoming request details\n        :return: dict or None, the user information if the token is valid, None otherwise\n        >>> filter = AccessGatewayFilter()\n        >>> filter.get_jwt_user({'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1'+str(datetime.date.today())}}})\n        {'user': {'name': 'user1'}\n\n        \"\"\"\n\n    def set_current_user_info_and_log(self, user):\n        \"\"\"\n        Set the current user information and log the access.\n        :param user: dict, the user information\n        :return: None\n        >>> filter = AccessGatewayFilter()\n        >>> user = {'name': 'user1', 'address': '127.0.0.1'}\n        >>> filter.set_current_user_info_and_log(user)\n\n        \"\"\"\n```\n\nOfficial unittest tests:\n```python\nimport unittest\n\nclass AccessGatewayFilterTestFilter(unittest.TestCase):\n    def test_filter_1(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/api/data', 'method': 'GET'}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n    def test_filter_2(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/api/data', 'method': 'POST'}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n    def test_filter_3(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/login/data', 'method': 'GET'}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n    def test_filter_4(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/login/data', 'method': 'POST'}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n    def test_filter_5(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/abc', 'method': 'POST',\n                   'headers': {\n                       'Authorization': {'user': {'name': 'user1', 'level': 5, 'address': 'address1'},\n                                         'jwt': 'user1' + str(datetime.date.today())}}}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n    def test_filter_6(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/abc', 'method': 'POST',\n                   'headers': {\n                       'Authorization': {'user': {'name': 'user1', 'level': 3, 'address': 'address1'},\n                                         'jwt': 'user1' + str(datetime.date.today() - datetime.timedelta(days=365))}}}\n        res = agf.filter(request)\n        self.assertFalse(res)\n\n    def test_filter_7(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/abc', 'method': 'POST',\n                   'headers': {\n                       'Authorization': {'user': {'name': 'user1', 'level': 1, 'address': 'address1'},\n                                         'jwt': 'user1' + str(datetime.date.today())}}}\n        res = agf.filter(request)\n        self.assertIsNone(res)\n\n    def test_filter_8(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/abc', 'method': 'POST',\n                   'headers': {\n                       'Authorization': {'user': {'name': 'user1', 'level': 3, 'address': 'address1'},\n                                         'jwt': 'user2' + str(datetime.date.today() - datetime.timedelta(days=365))}}}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n\nclass AccessGatewayFilterTestIsStartWith(unittest.TestCase):\n    def test_is_start_with_1(self):\n        agf = AccessGatewayFilter()\n        request_uri = '/api/data'\n        res = agf.is_start_with(request_uri)\n        self.assertTrue(res)\n\n    def test_is_start_with_2(self):\n        agf = AccessGatewayFilter()\n        request_uri = '/admin/settings'\n        res = agf.is_start_with(request_uri)\n        self.assertFalse(res)\n\n    def test_is_start_with_3(self):\n        agf = AccessGatewayFilter()\n        request_uri = '/login/data'\n        res = agf.is_start_with(request_uri)\n        self.assertTrue(res)\n\n    def test_is_start_with_4(self):\n        agf = AccessGatewayFilter()\n        request_uri = '/abc/data'\n        res = agf.is_start_with(request_uri)\n        self.assertFalse(res)\n\n    def test_is_start_with_5(self):\n        agf = AccessGatewayFilter()\n        request_uri = '/def/data'\n        res = agf.is_start_with(request_uri)\n        self.assertFalse(res)\n\n\nclass AccessGatewayFilterTestGetJwtUser(unittest.TestCase):\n    def test_get_jwt_user_1(self):\n        agf = AccessGatewayFilter()\n        request = {\n            'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1' + str(datetime.date.today())}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNotNone(res)\n\n    def test_get_jwt_user_2(self):\n        agf = AccessGatewayFilter()\n        request = {\n            'headers': {'Authorization': {'user': {'name': 'user2'}, 'jwt': 'user2' + str(datetime.date.today())}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNotNone(res)\n\n    def test_get_jwt_user_3(self):\n        agf = AccessGatewayFilter()\n        request = {\n            'headers': {'Authorization': {'user': {'name': 'user3'}, 'jwt': 'user3' + str(datetime.date.today())}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNotNone(res)\n\n    def test_get_jwt_user_4(self):\n        agf = AccessGatewayFilter()\n        request = {\n            'headers': {'Authorization': {'user': {'name': 'user4'}, 'jwt': 'user4' + str(datetime.date.today())}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNotNone(res)\n\n    def test_get_jwt_user_5(self):\n        agf = AccessGatewayFilter()\n        request = {'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1' + str(\n            datetime.date.today() - datetime.timedelta(days=5))}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNone(res)\n\n\nclass AccessGatewayFilterTest(unittest.TestCase):\n    def test_AccessGatewayFilter(self):\n        agf = AccessGatewayFilter()\n        request = {'path': '/api/data', 'method': 'GET'}\n        res = agf.filter(request)\n        self.assertTrue(res)\n\n        request_uri = '/api/data'\n        res = agf.is_start_with(request_uri)\n        self.assertTrue(res)\n\n        request = {\n            'headers': {'Authorization': {'user': {'name': 'user1'}, 'jwt': 'user1' + str(datetime.date.today())}}}\n        res = agf.get_jwt_user(request)\n        self.assertIsNotNone(res)\n```\n",
+    "requirement_analysis": {
+      "summary": "Implement a Python class named AccessGatewayFilter with methods for filtering requests, checking URI prefixes, extracting user information from JWT, and setting current user info while logging access.",
+      "functional_requirements": [
+        "filter the incoming request based on certain rules and conditions",
+        "check if the request URI starts with specific prefixes ('/api' and '/login')",
+        "extract and validate user information from a JWT token in the request",
+        "set the current user information and log the access"
+      ],
+      "inputs": [
+        "request (dict) - details of the incoming request including path, method, and headers",
+        "request_uri (str) - the URI of the request",
+        "user (dict) - the user information to be set and logged"
+      ],
+      "outputs": [
+        "bool - True if the request is allowed, False otherwise (from filter)",
+        "bool - True if the URI starts with certain prefixes, False otherwise (from is_start_with)",
+        "dict or None - the user information if the token is valid, None otherwise (from get_jwt_user)",
+        "None (from set_current_user_info_and_log)"
+      ],
+      "constraints": [
+        "the class and all required methods must be implemented in main.py",
+        "public class name and method names must be exactly as specified",
+        "no use of input() or interactive code",
+        "implementation must satisfy the given unittest tests",
+        "allowed imports: logging, datetime"
+      ],
+      "edge_cases": [
+        "handling requests with invalid or expired JWT tokens",
+        "requests with URIs that do not start with the specified prefixes",
+        "requests without necessary headers or data"
+      ],
+      "testable_points": [
+        "filtering of requests with different paths and methods",
+        "checking URIs against specified prefixes",
+        "validating and extracting user information from JWT tokens",
+        "setting and logging user information"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "Modular Python Program",
+      "description": "Organize the implementation of AccessGatewayFilter into multiple files, with each method or related functionality in separate modules. The main.py will import these modules and provide a unified interface. This approach enhances maintainability and testability.",
+      "architecture": "modular_python",
+      "covered_requirements": [
+        "filter the incoming request based on certain rules and conditions",
+        "check if the request URI starts with specific prefixes ('/api' and '/login')",
+        "extract and validate user information from a JWT token in the request",
+        "set the current user information and log the access"
+      ],
+      "risk": "medium",
+      "testability": "high",
+      "simplicity": "medium",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 0.88
+    },
+    "final_files": {
+      "main.py": "import logging\nimport datetime\nfrom .filter import filter_request\nfrom .uri_check import is_start_with\nfrom .jwt_user import get_jwt_user\nfrom .user_info_log import set_current_user_info_and_log\n\nclass AccessGatewayFilter:\n    def __init__(self):\n        pass\n\n    def filter(self, request):\n        return filter_request(request)\n\n    def is_start_with(self, request_uri):\n        return is_start_with(request_uri)\n\n    def get_jwt_user(self, request):\n        return get_jwt_user(request)\n\n    def set_current_user_info_and_log(self, user):\n        set_current_user_info_and_log(user)",
+      "test_main.py": "import pytest\nfrom main import AccessGatewayFilter\nimport datetime\n\nclass TestAccessGatewayFilter:\n    @pytest.mark.parametrize(\"request, expected\", [\n        ({{'path': '/api/data', 'method': 'GET'}}, True),\n        ({{'path': '/api/data', 'method': 'POST'}}, True),\n        ({{'path': '/login/data', 'method': 'GET'}}, True),\n        ({{'path': '/login/data', 'method': 'POST'}}, True),\n        ({{'path': '/abc', 'method': 'POST', 'headers': {{'Authorization': {{'user': {{'name': 'user1', 'level': 5, 'address': 'address1'}}, 'jwt': 'user1' + str(datetime.date.today())}}}}}}, True),\n        ({{'path': '/abc', 'method': 'POST', 'headers': {{'Authorization': {{'user': {{'name': 'user1', 'level': 3, 'address': 'address1'}}, 'jwt': 'user1' + str(datetime.date.today() - datetime.timedelta(days=365))}}}}}}, False),\n        ({{'path': '/abc', 'method': 'POST', 'headers': {{'Authorization': {{'user': {{'name': 'user1', 'level': 1, 'address': 'address1'}}, 'jwt': 'user1' + str(datetime.date.today())}}}}}}, None),\n        ({{'path': '/abc', 'method': 'POST', 'headers': {{'Authorization': {{'user': {{'name': 'user1', 'level': 3, 'address': 'address1'}}, 'jwt': 'user2' + str(datetime.date.today() - datetime.timedelta(days=365))}}}}}}, True)\n    ])\n    def test_filter(self, request, expected):\n        agf = AccessGatewayFilter()\n        assert agf.filter(request) == expected\n\n    @pytest.mark.parametrize(\"request_uri, expected\", [\n        ('/api/data', True),\n        ('/admin/settings', False),\n        ('/login/data', True),\n        ('/abc/data', False),\n        ('/def/data', False)\n    ])\n    def test_is_start_with(self, request_uri, expected):\n        agf = AccessGatewayFilter()\n        assert agf.is_start_with(request_uri) == expected\n\n    @pytest.mark.parametrize(\"request, expected\", [\n        ({{'headers': {{'Authorization': {{'user': {{'name': 'user1'}}, 'jwt': 'user1' + str(datetime.date.today())}}}}}}, True),\n        ({{'headers': {{'Authorization': {{'user': {{'name': 'user2'}}, 'jwt': 'user2' + str(datetime.date.today())}}}}}}, True),\n        ({{'headers': {{'Authorization': {{'user': {{'name': 'user3'}}, 'jwt': 'user3' + str(datetime.date.today())}}}}}}, True),\n        ({{'headers': {{'Authorization': {{'user': {{'name': 'user4'}}, 'jwt': 'user4' + str(datetime.date.today())}}}}}}, True),\n        ({{'headers': {{'Authorization': {{'user': {{'name': 'user1'}}, 'jwt': 'user1' + str(datetime.date.today() - datetime.timedelta(days=5))}}}}}}, False)\n    ])\n    def test_get_jwt_user(self, request, expected):\n        agf = AccessGatewayFilter()\n        result = agf.get_jwt_user(request)\n        if expected:\n            assert result is not None\n        else:\n            assert result is None"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": false,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nImportError while importing test module 'C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6\\test_main.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_main.py:2: in <module>\n    from main import AccessGatewayFilter\nmain.py:3: in <module>\n    from .filter import filter_request\nE   ImportError: attempted relative import with no known parent package\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+      "stderr": "",
+      "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nImportError while importing test module 'C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6\\test_main.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_main.py:2: in <module>\n    from main import AccessGatewayFilter\nmain.py:3: in <module>\n    from .filter import filter_request\nE   ImportError: attempted relative import with no known parent package\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6",
+      "total_lines": 66,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [
+        "E   ImportError: attempted relative import with no known parent package"
+      ],
+      "missing_symbols": [],
+      "import_errors": [
+        "E   ImportError: attempted relative import with no known parent package"
+      ],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 2,
+      "final_score": 0.07
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single File Class Implementation",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py::TestAccessGatewayFilter::test_filter: 'request' is a reserved name and cannot be used in @pytest.mark.parametrize\n=========================== short test summary info ===========================\nERROR test_main.py::TestAccessGatewayFilter - Failed: test_main.py::TestAcces...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.67s\n",
+          "stderr": "",
+          "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py::TestAccessGatewayFilter::test_filter: 'request' is a reserved name and cannot be used in @pytest.mark.parametrize\n=========================== short test summary info ===========================\nERROR test_main.py::TestAccessGatewayFilter - Failed: test_main.py::TestAcces...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.67s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_7pwlmxuq",
+          "total_lines": 83,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 2
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.3,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "Modular Python Program",
+        "initial_score": 0.88,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nImportError while importing test module 'C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6\\test_main.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_main.py:2: in <module>\n    from main import AccessGatewayFilter\nmain.py:3: in <module>\n    from .filter import filter_request\nE   ImportError: attempted relative import with no known parent package\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+          "stderr": "",
+          "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nImportError while importing test module 'C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6\\test_main.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_main.py:2: in <module>\n    from main import AccessGatewayFilter\nmain.py:3: in <module>\n    from .filter import filter_request\nE   ImportError: attempted relative import with no known parent package\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b7pb_5i6",
+          "total_lines": 66,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [
+            "E   ImportError: attempted relative import with no known parent package"
+          ],
+          "missing_symbols": [],
+          "import_errors": [
+            "E   ImportError: attempted relative import with no known parent package"
+          ],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 2
+        },
+        "error_analysis": {
+          "error_type": "ImportError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Import failure indicates a localized dependency, module, or symbol issue.",
+          "failure_penalty": 0.1,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "E   ImportError: attempted relative import with no known parent package",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.9
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_2",
+        "plan_name": "Modular Python Program",
+        "initial_score": 0.88,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py::TestAccessGatewayFilter::test_filter: 'request' is a reserved name and cannot be used in @pytest.mark.parametrize\n=========================== short test summary info ===========================\nERROR test_main.py::TestAccessGatewayFilter - Failed: test_main.py::TestAcces...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+          "stderr": "",
+          "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py::TestAccessGatewayFilter::test_filter: 'request' is a reserved name and cannot be used in @pytest.mark.parametrize\n=========================== short test summary info ===========================\nERROR test_main.py::TestAccessGatewayFilter - Failed: test_main.py::TestAcces...\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.50s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_tx1pmwkv",
+          "total_lines": 78,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 2
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.3,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "memory_id": "mem_001",
+        "task_type": "unknown",
+        "requirement_summary": "Implement a Python class named AccessGatewayFilter with methods for filtering requests, checking URI prefixes, extracting user information from JWT, and setting current user info while logging access.",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "Single File Class Implementation",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting single_file_cli.",
+        "penalty": 0.3,
+        "created_at": "2026-07-06T14:32:42.943863+00:00",
+        "repo_mode": false
+      },
+      {
+        "memory_id": "mem_002",
+        "task_type": "unknown",
+        "requirement_summary": "Implement a Python class named AccessGatewayFilter with methods for filtering requests, checking URI prefixes, extracting user information from JWT, and setting current user info while logging access.",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "Modular Python Program",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting modular_python.",
+        "penalty": 0.3,
+        "created_at": "2026-07-06T14:33:30.145406+00:00",
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

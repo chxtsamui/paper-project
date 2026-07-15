@@ -1,0 +1,78 @@
+[
+  {
+    "method": "MemoryOff",
+    "total_samples": 5,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "avg_test_pass_rate": 0.0,
+    "avg_plans_tried": 3.0,
+    "avg_repair_count": 0.0,
+    "avg_switch_count": 3.0,
+    "avg_runtime_seconds": 16.8674,
+    "error_source_distribution": {
+      "Implementation-level Error": 15
+    },
+    "error_type_distribution": {
+      "Unknown": 15
+    },
+    "suggested_decision_distribution": {
+      "switch_plan": 15
+    },
+    "decision_distribution": {
+      "switch_plan": 15
+    },
+    "severity_distribution": {
+      "large": 15
+    },
+    "avg_confidence": 0.6,
+    "repair_code_suggested_count": 0,
+    "switch_plan_suggested_count": 15,
+    "regenerate_tests_suggested_count": 0,
+    "timeout_count": 0,
+    "missing_symbols_count": 0,
+    "avg_history_steps": 3.0,
+    "memory_record_count": 15,
+    "memory_hit_count": 0,
+    "avg_memory_hits_per_sample": 0.0,
+    "avg_failure_penalty": 0.25,
+    "avg_memory_penalty": 0.0
+  },
+  {
+    "method": "MemoryOn",
+    "total_samples": 5,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "avg_test_pass_rate": 0.0,
+    "avg_plans_tried": 3.0,
+    "avg_repair_count": 0.0,
+    "avg_switch_count": 3.0,
+    "avg_runtime_seconds": 17.1902,
+    "error_source_distribution": {
+      "Implementation-level Error": 15
+    },
+    "error_type_distribution": {
+      "Unknown": 15
+    },
+    "suggested_decision_distribution": {
+      "switch_plan": 15
+    },
+    "decision_distribution": {
+      "switch_plan": 15
+    },
+    "severity_distribution": {
+      "large": 15
+    },
+    "avg_confidence": 0.6,
+    "repair_code_suggested_count": 0,
+    "switch_plan_suggested_count": 15,
+    "regenerate_tests_suggested_count": 0,
+    "timeout_count": 0,
+    "missing_symbols_count": 0,
+    "avg_history_steps": 3.0,
+    "memory_record_count": 15,
+    "memory_hit_count": 7,
+    "avg_memory_hits_per_sample": 1.4,
+    "avg_failure_penalty": 0.34,
+    "avg_memory_penalty": 0.28
+  }
+]

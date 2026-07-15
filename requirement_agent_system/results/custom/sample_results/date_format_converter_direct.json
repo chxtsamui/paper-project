@@ -1,0 +1,130 @@
+{
+  "sample_id": "date_format_converter",
+  "source": "custom",
+  "method": "Direct",
+  "success": false,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 0.8333,
+  "final_error_type": "Unknown",
+  "runtime_seconds": 32.7795,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 6,
+    "passed_tests": 5,
+    "failed_tests": 1,
+    "test_pass_rate": 0.8333,
+    "stdout": ".F....                                                                   [100%]\n================================== FAILURES ===================================\n____________________________ test_invalid_formats _____________________________\n\n    def test_invalid_formats():\n        with pytest.raises(ValueError, match=\"Invalid date format\"):\n            convert_date(\"2023/04/15\")\n>       with pytest.raises(ValueError, match=\"Invalid date format\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_main.py:12: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_invalid_formats - Failed: DID NOT RAISE <class 'Val...\n1 failed, 5 passed in 0.56s\n",
+    "stderr": "",
+    "error_log": ".F....                                                                   [100%]\n================================== FAILURES ===================================\n____________________________ test_invalid_formats _____________________________\n\n    def test_invalid_formats():\n        with pytest.raises(ValueError, match=\"Invalid date format\"):\n            convert_date(\"2023/04/15\")\n>       with pytest.raises(ValueError, match=\"Invalid date format\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_main.py:12: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_invalid_formats - Failed: DID NOT RAISE <class 'Val...\n1 failed, 5 passed in 0.56s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_crls3nz1",
+    "total_lines": 71,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 6,
+        "passed_tests": 5,
+        "failed_tests": 1,
+        "test_pass_rate": 0.8333,
+        "stdout": ".F....                                                                   [100%]\n================================== FAILURES ===================================\n____________________________ test_invalid_formats _____________________________\n\n    def test_invalid_formats():\n        with pytest.raises(ValueError, match=\"Invalid date format\"):\n            convert_date(\"2023/04/15\")\n>       with pytest.raises(ValueError, match=\"Invalid date format\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_main.py:12: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_invalid_formats - Failed: DID NOT RAISE <class 'Val...\n1 failed, 5 passed in 0.56s\n",
+        "stderr": "",
+        "error_log": ".F....                                                                   [100%]\n================================== FAILURES ===================================\n____________________________ test_invalid_formats _____________________________\n\n    def test_invalid_formats():\n        with pytest.raises(ValueError, match=\"Invalid date format\"):\n            convert_date(\"2023/04/15\")\n>       with pytest.raises(ValueError, match=\"Invalid date format\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_main.py:12: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_invalid_formats - Failed: DID NOT RAISE <class 'Val...\n1 failed, 5 passed in 0.56s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_crls3nz1",
+        "total_lines": 71,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "Unknown",
+        "error_level": "large",
+        "decision": "failed",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现日期格式转换器，将 YYYY-MM-DD 格式转换为 DD/MM/YYYY，非法日期字符串抛出 ValueError。",
+  "raw_result": {
+    "success": false,
+    "requirement": "实现日期格式转换器，将 YYYY-MM-DD 格式转换为 DD/MM/YYYY，非法日期字符串抛出 ValueError。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "def convert_date(date_str):\n    if not isinstance(date_str, str):\n        raise ValueError(\"Input must be a string\")\n    parts = date_str.split('-')\n    if len(parts) != 3:\n        raise ValueError(\"Invalid date format: expected YYYY-MM-DD\")\n    try:\n        year, month, day = int(parts[0]), int(parts[1]), int(parts[2])\n    except ValueError:\n        raise ValueError(\"Invalid date format: non-numeric components\")\n    \n    # Basic range checks\n    if not (1 <= month <= 12):\n        raise ValueError(\"Invalid month: must be between 1 and 12\")\n    \n    # Days in month (simplified; ignores leap years for minimalism but still validates common cases)\n    days_in_month = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\n    if not (1 <= day <= days_in_month[month - 1]):\n        raise ValueError(\"Invalid day for given month\")\n    \n    # Reconstruct as DD/MM/YYYY\n    return f\"{day:02d}/{month:02d}/{year}\"\n\nif __name__ == \"__main__\":\n    pass",
+      "test_main.py": "import pytest\nfrom main import convert_date\n\ndef test_valid_date_conversion():\n    assert convert_date(\"2023-04-15\") == \"15/04/2023\"\n    assert convert_date(\"2000-01-01\") == \"01/01/2000\"\n    assert convert_date(\"2024-02-29\") == \"29/02/2024\"  # leap year\n\ndef test_invalid_formats():\n    with pytest.raises(ValueError, match=\"Invalid date format\"):\n        convert_date(\"2023/04/15\")\n    with pytest.raises(ValueError, match=\"Invalid date format\"):\n        convert_date(\"2023-4-15\")\n    with pytest.raises(ValueError, match=\"Invalid date format\"):\n        convert_date(\"2023-04-5\")\n    with pytest.raises(ValueError, match=\"Invalid date format\"):\n        convert_date(\"2023-04\")\n    with pytest.raises(ValueError, match=\"Invalid date format\"):\n        convert_date(\"2023-04-15-12\")\n\ndef test_invalid_numbers():\n    with pytest.raises(ValueError, match=\"non-numeric components\"):\n        convert_date(\"abcd-04-15\")\n    with pytest.raises(ValueError, match=\"non-numeric components\"):\n        convert_date(\"2023-xx-15\")\n\ndef test_invalid_month():\n    with pytest.raises(ValueError, match=\"Invalid month\"):\n        convert_date(\"2023-00-15\")\n    with pytest.raises(ValueError, match=\"Invalid month\"):\n        convert_date(\"2023-13-15\")\n\ndef test_invalid_day():\n    with pytest.raises(ValueError, match=\"Invalid day\"):\n        convert_date(\"2023-04-31\")  # April has 30 days\n    with pytest.raises(ValueError, match=\"Invalid day\"):\n        convert_date(\"2023-02-30\")\n    with pytest.raises(ValueError, match=\"Invalid day\"):\n        convert_date(\"2023-02-00\")\n\ndef test_edge_cases():\n    assert convert_date(\"1900-06-06\") == \"06/06/1900\"\n    with pytest.raises(ValueError):\n        convert_date(123)\n    with pytest.raises(ValueError):\n        convert_date(None)"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 6,
+      "passed_tests": 5,
+      "failed_tests": 1,
+      "test_pass_rate": 0.8333,
+      "stdout": ".F....                                                                   [100%]\n================================== FAILURES ===================================\n____________________________ test_invalid_formats _____________________________\n\n    def test_invalid_formats():\n        with pytest.raises(ValueError, match=\"Invalid date format\"):\n            convert_date(\"2023/04/15\")\n>       with pytest.raises(ValueError, match=\"Invalid date format\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_main.py:12: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_invalid_formats - Failed: DID NOT RAISE <class 'Val...\n1 failed, 5 passed in 0.56s\n",
+      "stderr": "",
+      "error_log": ".F....                                                                   [100%]\n================================== FAILURES ===================================\n____________________________ test_invalid_formats _____________________________\n\n    def test_invalid_formats():\n        with pytest.raises(ValueError, match=\"Invalid date format\"):\n            convert_date(\"2023/04/15\")\n>       with pytest.raises(ValueError, match=\"Invalid date format\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_main.py:12: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_invalid_formats - Failed: DID NOT RAISE <class 'Val...\n1 failed, 5 passed in 0.56s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_crls3nz1",
+      "total_lines": 71,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 6,
+          "passed_tests": 5,
+          "failed_tests": 1,
+          "test_pass_rate": 0.8333,
+          "stdout": ".F....                                                                   [100%]\n================================== FAILURES ===================================\n____________________________ test_invalid_formats _____________________________\n\n    def test_invalid_formats():\n        with pytest.raises(ValueError, match=\"Invalid date format\"):\n            convert_date(\"2023/04/15\")\n>       with pytest.raises(ValueError, match=\"Invalid date format\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_main.py:12: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_invalid_formats - Failed: DID NOT RAISE <class 'Val...\n1 failed, 5 passed in 0.56s\n",
+          "stderr": "",
+          "error_log": ".F....                                                                   [100%]\n================================== FAILURES ===================================\n____________________________ test_invalid_formats _____________________________\n\n    def test_invalid_formats():\n        with pytest.raises(ValueError, match=\"Invalid date format\"):\n            convert_date(\"2023/04/15\")\n>       with pytest.raises(ValueError, match=\"Invalid date format\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_main.py:12: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_invalid_formats - Failed: DID NOT RAISE <class 'Val...\n1 failed, 5 passed in 0.56s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_crls3nz1",
+          "total_lines": 71,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "failed",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

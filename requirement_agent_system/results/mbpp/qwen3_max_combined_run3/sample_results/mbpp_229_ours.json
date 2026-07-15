@@ -1,0 +1,1052 @@
+{
+  "sample_id": "mbpp_229",
+  "source": "mbpp",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": false,
+  "total_history_steps": 6,
+  "plans_tried": 3,
+  "repair_count": 3,
+  "switch_count": 3,
+  "final_test_pass_rate": 0.8889,
+  "final_error_type": "IncompleteImplementation",
+  "runtime_seconds": 140.7847,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 9,
+    "passed_tests": 8,
+    "failed_tests": 1,
+    "test_pass_rate": 0.8889,
+    "stdout": "F........                                                                [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 8 passed in 0.25s\n",
+    "stderr": "",
+    "error_log": "F........                                                                [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 8 passed in 0.25s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8zs5vunv",
+    "total_lines": 76,
+    "repo_mode": false,
+    "failed_test_names": [
+      "test_given_cases"
+    ],
+    "traceback_summary": [
+      "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+      "E         At index 3 diff: 2 != 4",
+      "E         Use -v to get more diff"
+    ],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [
+      "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+      "test_main.py:5: AssertionError"
+    ],
+    "timeout": false,
+    "returncode": 1,
+    "final_score": 0.7086
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Single File CLI with Core Function",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 7,
+        "passed_tests": 6,
+        "failed_tests": 1,
+        "test_pass_rate": 0.8571,
+        "stdout": "F......                                                                  [100%]\n================================== FAILURES ===================================\n____________________________ test_given_test_cases ____________________________\n\n    def test_given_test_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_test_cases - assert [-1, -3, -7, 2, 4, 5, ......\n1 failed, 6 passed in 0.26s\n",
+        "stderr": "",
+        "error_log": "F......                                                                  [100%]\n================================== FAILURES ===================================\n____________________________ test_given_test_cases ____________________________\n\n    def test_given_test_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_test_cases - assert [-1, -3, -7, 2, 4, 5, ......\n1 failed, 6 passed in 0.26s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_uy73xguf",
+        "total_lines": 61,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_test_cases"
+        ],
+        "traceback_summary": [
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "WrongOutput",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "Some tests pass and failures look localized, so code repair is likely appropriate.",
+        "failure_penalty": 0.15,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_test_cases",
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError",
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff",
+          "failed_tests=1",
+          "test_pass_rate=0.8571"
+        ],
+        "confidence": 0.85
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_1",
+      "plan_name": "Single File CLI with Core Function",
+      "initial_score": 1.0,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.24s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.24s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4if1r6nz",
+        "total_lines": 36,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.3,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError",
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "Modular Python Implementation",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 9,
+        "passed_tests": 8,
+        "failed_tests": 1,
+        "test_pass_rate": 0.8889,
+        "stdout": "F........                                                                [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 8 passed in 0.25s\n",
+        "stderr": "",
+        "error_log": "F........                                                                [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 8 passed in 0.25s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8zs5vunv",
+        "total_lines": 76,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "WrongOutput",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "Some tests pass and failures look localized, so code repair is likely appropriate.",
+        "failure_penalty": 0.15,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError",
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff",
+          "failed_tests=1",
+          "test_pass_rate=0.8889"
+        ],
+        "confidence": 0.85
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_2",
+      "plan_name": "Modular Python Implementation",
+      "initial_score": 1.0,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.23s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lahf0j26",
+        "total_lines": 44,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.3,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError",
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_3",
+      "plan_name": "Simple Class-Based Encapsulation",
+      "initial_score": 0.92,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 7,
+        "passed_tests": 6,
+        "failed_tests": 1,
+        "test_pass_rate": 0.8571,
+        "stdout": "F......                                                                  [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 6 passed in 0.40s\n",
+        "stderr": "",
+        "error_log": "F......                                                                  [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 6 passed in 0.40s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_uq7acoyw",
+        "total_lines": 57,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "WrongOutput",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "Some tests pass and failures look localized, so code repair is likely appropriate.",
+        "failure_penalty": 0.15,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError",
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff",
+          "failed_tests=1",
+          "test_pass_rate=0.8571"
+        ],
+        "confidence": 0.85
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_3",
+      "plan_name": "Simple Class-Based Encapsulation",
+      "initial_score": 0.92,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_44kk1040",
+        "total_lines": 31,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.3,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+          "test_main.py:5: AssertionError",
+          "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+          "E         At index 3 diff: 2 != 4",
+          "E         Use -v to get more diff",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to re-arrange the elements of the given array so that all negative elements appear before positive ones.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nassert re_arrange_array([12, -14, -26, 13, 15], 5) == [-14, -26, 12, 13, 15]\nassert re_arrange_array([10, 24, 36, -42, -39, -78, 85], 7) == [-42, -39, -78, 10, 24, 36, 85]\n",
+  "raw_result": {
+    "success": false,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to re-arrange the elements of the given array so that all negative elements appear before positive ones.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nassert re_arrange_array([12, -14, -26, 13, 15], 5) == [-14, -26, 12, 13, 15]\nassert re_arrange_array([10, 24, 36, -42, -39, -78, 85], 7) == [-42, -39, -78, 10, 24, 36, 85]\n",
+    "requirement_analysis": {
+      "summary": "实现一个函数，将数组中的负数元素移动到正数元素之前，保持各自相对顺序不变。",
+      "functional_requirements": [
+        "函数接收一个整数列表和其长度作为输入",
+        "返回一个新列表或原地修改后的列表，其中所有负数出现在所有正数之前",
+        "负数之间的相对顺序应与原数组一致",
+        "正数之间的相对顺序应与原数组一致"
+      ],
+      "inputs": [
+        "整数列表（包含正数、负数）",
+        "列表长度（整数）"
+      ],
+      "outputs": [
+        "重新排列后的整数列表，负数在前，正数在后，各自保持原有相对顺序"
+      ],
+      "constraints": [
+        "不能使用 input()",
+        "不能编写交互式程序",
+        "函数名必须为 re_arrange_array",
+        "参数顺序为 (array, length)",
+        "代码需兼容 pytest 测试"
+      ],
+      "edge_cases": [
+        "输入数组为空",
+        "输入数组全为正数",
+        "输入数组全为负数",
+        "输入数组只有一个元素",
+        "输入长度参数与实际列表长度不一致"
+      ],
+      "testable_points": [
+        "验证负数是否全部出现在正数之前",
+        "验证负数的相对顺序是否保持不变",
+        "验证正数的相对顺序是否保持不变",
+        "验证空数组输入是否正确处理",
+        "验证全正或全负数组是否正确处理",
+        "验证函数是否符合给定测试用例的输出"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "Modular Python Implementation",
+      "description": "Create a modular structure with a dedicated module for array manipulation containing only the re_arrange_array function, enabling clear separation and easy testing.",
+      "architecture": "modular_python",
+      "covered_requirements": [
+        "函数接收一个整数列表和其长度作为输入",
+        "返回一个新列表或原地修改后的列表，其中所有负数出现在所有正数之前",
+        "负数之间的相对顺序应与原数组一致",
+        "正数之间的相对顺序应与原数组一致",
+        "函数名必须为 re_arrange_array",
+        "参数顺序为 (array, length)",
+        "代码需兼容 pytest 测试"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "def re_arrange_array(arr, n):\n    \"\"\"\n    Re-arrange the elements of the given array so that all negative elements\n    appear before positive ones, while maintaining the relative order within\n    each group.\n    \n    Args:\n        arr (list): List of integers\n        n (int): Length of the array\n    \n    Returns:\n        list: Re-arranged list with negatives before positives\n    \"\"\"\n    # Handle edge cases\n    if n == 0 or len(arr) == 0:\n        return []\n    \n    # Use only the first n elements if n is less than actual length\n    # Or pad with zeros if n is greater (though not expected per problem)\n    if n < len(arr):\n        working_arr = arr[:n]\n    elif n > len(arr):\n        working_arr = arr + [0] * (n - len(arr))\n    else:\n        working_arr = arr[:]\n    \n    negatives = [x for x in working_arr if x < 0]\n    positives = [x for x in working_arr if x >= 0]\n    \n    return negatives + positives\n\n\nif __name__ == \"__main__\":\n    # Example usage\n    example = [-1, 2, -3, 4, 5, 6, -7, 8, 9]\n    result = re_arrange_array(example, len(example))\n    print(result)",
+      "test_main.py": "from main import re_arrange_array\n\n\ndef test_given_cases():\n    assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\n    assert re_arrange_array([12, -14, -26, 13, 15], 5) == [-14, -26, 12, 13, 15]\n    assert re_arrange_array([10, 24, 36, -42, -39, -78, 85], 7) == [-42, -39, -78, 10, 24, 36, 85]\n\n\ndef test_empty_array():\n    assert re_arrange_array([], 0) == []\n\n\ndef test_all_positive():\n    assert re_arrange_array([1, 2, 3, 4], 4) == [1, 2, 3, 4]\n\n\ndef test_all_negative():\n    assert re_arrange_array([-1, -2, -3, -4], 4) == [-1, -2, -3, -4]\n\n\ndef test_single_element_positive():\n    assert re_arrange_array([5], 1) == [5]\n\n\ndef test_single_element_negative():\n    assert re_arrange_array([-5], 1) == [-5]\n\n\ndef test_length_mismatch_shorter():\n    assert re_arrange_array([1, -2, 3, -4, 5], 3) == [-2, 1, 3]\n\n\ndef test_length_mismatch_longer():\n    assert re_arrange_array([1, -2], 5) == [-2, 1, 0, 0, 0]\n\n\ndef test_zeros():\n    assert re_arrange_array([0, -1, 2, 0, -3], 5) == [-1, -3, 0, 2, 0]"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 9,
+      "passed_tests": 8,
+      "failed_tests": 1,
+      "test_pass_rate": 0.8889,
+      "stdout": "F........                                                                [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 8 passed in 0.25s\n",
+      "stderr": "",
+      "error_log": "F........                                                                [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 8 passed in 0.25s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8zs5vunv",
+      "total_lines": 76,
+      "repo_mode": false,
+      "failed_test_names": [
+        "test_given_cases"
+      ],
+      "traceback_summary": [
+        "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+        "E         At index 3 diff: 2 != 4",
+        "E         Use -v to get more diff"
+      ],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [
+        "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+        "test_main.py:5: AssertionError"
+      ],
+      "timeout": false,
+      "returncode": 1,
+      "final_score": 0.7086
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single File CLI with Core Function",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 7,
+          "passed_tests": 6,
+          "failed_tests": 1,
+          "test_pass_rate": 0.8571,
+          "stdout": "F......                                                                  [100%]\n================================== FAILURES ===================================\n____________________________ test_given_test_cases ____________________________\n\n    def test_given_test_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_test_cases - assert [-1, -3, -7, 2, 4, 5, ......\n1 failed, 6 passed in 0.26s\n",
+          "stderr": "",
+          "error_log": "F......                                                                  [100%]\n================================== FAILURES ===================================\n____________________________ test_given_test_cases ____________________________\n\n    def test_given_test_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_test_cases - assert [-1, -3, -7, 2, 4, 5, ......\n1 failed, 6 passed in 0.26s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_uy73xguf",
+          "total_lines": 61,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_test_cases"
+          ],
+          "traceback_summary": [
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "WrongOutput",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "Some tests pass and failures look localized, so code repair is likely appropriate.",
+          "failure_penalty": 0.15,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_test_cases",
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError",
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff",
+            "failed_tests=1",
+            "test_pass_rate=0.8571"
+          ],
+          "confidence": 0.85
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_1",
+        "plan_name": "Single File CLI with Core Function",
+        "initial_score": 1.0,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.24s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.24s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4if1r6nz",
+          "total_lines": 36,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.3,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError",
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "Modular Python Implementation",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 9,
+          "passed_tests": 8,
+          "failed_tests": 1,
+          "test_pass_rate": 0.8889,
+          "stdout": "F........                                                                [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 8 passed in 0.25s\n",
+          "stderr": "",
+          "error_log": "F........                                                                [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 8 passed in 0.25s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8zs5vunv",
+          "total_lines": 76,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "WrongOutput",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "Some tests pass and failures look localized, so code repair is likely appropriate.",
+          "failure_penalty": 0.15,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError",
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff",
+            "failed_tests=1",
+            "test_pass_rate=0.8889"
+          ],
+          "confidence": 0.85
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_2",
+        "plan_name": "Modular Python Implementation",
+        "initial_score": 1.0,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.23s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lahf0j26",
+          "total_lines": 44,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.3,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError",
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_3",
+        "plan_name": "Simple Class-Based Encapsulation",
+        "initial_score": 0.92,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 7,
+          "passed_tests": 6,
+          "failed_tests": 1,
+          "test_pass_rate": 0.8571,
+          "stdout": "F......                                                                  [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 6 passed in 0.40s\n",
+          "stderr": "",
+          "error_log": "F......                                                                  [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed, 6 passed in 0.40s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_uq7acoyw",
+          "total_lines": 57,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "WrongOutput",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "Some tests pass and failures look localized, so code repair is likely appropriate.",
+          "failure_penalty": 0.15,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError",
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff",
+            "failed_tests=1",
+            "test_pass_rate=0.8571"
+          ],
+          "confidence": 0.85
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_3",
+        "plan_name": "Simple Class-Based Encapsulation",
+        "initial_score": 0.92,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\nE       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]\nE         \nE         At index 3 diff: 2 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [-1, -3, -7, 2, 4, 5, ...] == ...\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_44kk1040",
+          "total_lines": 31,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.3,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]",
+            "test_main.py:5: AssertionError",
+            "E       assert [-1, -3, -7, 2, 4, 5, ...] == [-1, -3, -7, 4, 5, 6, ...]",
+            "E         At index 3 diff: 2 != 4",
+            "E         Use -v to get more diff",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "memory_id": "mem_027",
+        "task_type": "unknown",
+        "requirement_summary": "实现一个函数，将数组中的负数元素移动到正数元素之前，保持各自相对顺序不变。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "Single File CLI with Core Function",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting single_file_cli.",
+        "penalty": 0.3,
+        "created_at": "2026-07-06T10:31:02.218726+00:00",
+        "repo_mode": false
+      },
+      {
+        "memory_id": "mem_028",
+        "task_type": "unknown",
+        "requirement_summary": "实现一个函数，将数组中的负数元素移动到正数元素之前，保持各自相对顺序不变。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "Modular Python Implementation",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting modular_python.",
+        "penalty": 0.3,
+        "created_at": "2026-07-06T10:31:42.420932+00:00",
+        "repo_mode": false
+      },
+      {
+        "memory_id": "mem_029",
+        "task_type": "unknown",
+        "requirement_summary": "实现一个函数，将数组中的负数元素移动到正数元素之前，保持各自相对顺序不变。",
+        "failed_plan_id": "plan_3",
+        "failed_plan_name": "Simple Class-Based Encapsulation",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting simple_class_based.",
+        "penalty": 0.3,
+        "created_at": "2026-07-06T10:32:17.682912+00:00",
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

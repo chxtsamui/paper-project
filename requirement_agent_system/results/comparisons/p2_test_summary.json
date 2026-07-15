@@ -1,0 +1,35 @@
+[
+  {
+    "method": "OursV2-Diagnosis",
+    "total_samples": 3,
+    "success_count": 0,
+    "success_rate": 0.0,
+    "avg_test_pass_rate": 0.0,
+    "avg_plans_tried": 3.0,
+    "avg_repair_count": 0.0,
+    "avg_switch_count": 3.0,
+    "avg_runtime_seconds": 17.8883,
+    "error_source_distribution": {
+      "Implementation-level Error": 9
+    },
+    "error_type_distribution": {
+      "Unknown": 9
+    },
+    "suggested_decision_distribution": {
+      "switch_plan": 9
+    },
+    "decision_distribution": {
+      "switch_plan": 9
+    },
+    "severity_distribution": {
+      "large": 9
+    },
+    "avg_confidence": 0.6,
+    "repair_code_suggested_count": 0,
+    "switch_plan_suggested_count": 9,
+    "regenerate_tests_suggested_count": 0,
+    "timeout_count": 0,
+    "missing_symbols_count": 0,
+    "avg_history_steps": 3.0
+  }
+]

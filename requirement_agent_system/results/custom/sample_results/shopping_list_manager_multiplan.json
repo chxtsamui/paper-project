@@ -1,0 +1,210 @@
+{
+  "sample_id": "shopping_list_manager",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 62.8341,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 10,
+    "passed_tests": 10,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..........                                                               [100%]\n10 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_41gwhznv",
+    "total_lines": 163,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 10,
+        "passed_tests": 10,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..........                                                               [100%]\n10 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_41gwhznv",
+        "total_lines": 163,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现购物清单管理器，支持添加条目、删除条目、标记已购买、列出未购买条目。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现购物清单管理器，支持添加条目、删除条目、标记已购买、列出未购买条目。",
+    "requirement_analysis": {
+      "summary": "购物清单管理器，支持增删改查基本操作，聚焦于条目状态管理（已购买/未购买）。",
+      "functional_requirements": [
+        "支持添加新购物条目（含名称、可选数量/单位）",
+        "支持根据唯一标识或名称删除指定购物条目",
+        "支持将指定条目标记为已购买",
+        "支持列出所有未购买的购物条目"
+      ],
+      "inputs": [
+        "条目名称（字符串，非空）",
+        "可选数量（正整数）",
+        "可选单位（字符串）",
+        "条目唯一标识（如索引或ID）或名称用于删除和标记操作"
+      ],
+      "outputs": [
+        "添加成功确认信息",
+        "删除成功确认信息",
+        "标记已购买成功确认信息",
+        "未购买条目列表（含名称、数量、单位等字段）"
+      ],
+      "constraints": [
+        "条目名称不能为空字符串",
+        "数量若提供则必须为正整数",
+        "同一名称允许重复添加（无全局唯一性强制要求）",
+        "删除和标记操作需处理目标不存在的情况",
+        "未购买列表仅返回 status = 'pending' 的条目"
+      ],
+      "edge_cases": [
+        "添加空名称条目",
+        "删除不存在的条目",
+        "标记不存在条目为已购买",
+        "对空清单执行列出未购买操作",
+        "大量条目（>10000）下的性能表现"
+      ],
+      "testable_points": [
+        "添加条目后可在未购买列表中查询到",
+        "删除条目后该条目不再出现在未购买列表中",
+        "标记条目为已购买后该条目从未购买列表中消失",
+        "未购买列表不包含任何已购买条目",
+        "重复添加相同名称条目后两者均出现在未购买列表中（除非被标记）",
+        "空清单调用列出未购买接口返回空列表而非错误"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "description": "单文件命令行程序，使用内存列表存储购物条目，每个条目为字典（name, quantity, unit, status），所有操作通过简单函数实现，无外部依赖。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持添加新购物条目（含名称、可选数量/单位）",
+        "支持根据唯一标识或名称删除指定购物条目",
+        "支持将指定条目标记为已购买",
+        "支持列出所有未购买的购物条目"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class ShoppingList:\n    def __init__(self):\n        self.items = []\n        self._next_id = 1\n\n    def add_item(self, name, quantity=1, unit=\"\"):\n        if not isinstance(name, str) or not name.strip():\n            raise ValueError(\"Name cannot be empty\")\n        if not isinstance(quantity, int) or quantity <= 0:\n            raise ValueError(\"Quantity must be a positive integer\")\n        item = {\n            \"id\": self._next_id,\n            \"name\": name.strip(),\n            \"quantity\": quantity,\n            \"unit\": unit.strip(),\n            \"status\": \"pending\"\n        }\n        self.items.append(item)\n        self._next_id += 1\n        return f\"Added: {name} (x{quantity} {unit})\"\n\n    def delete_item(self, identifier):\n        \"\"\"\n        Delete by id (int) or by name (str). If name matches multiple, deletes first.\n        Returns success message or raises ValueError if not found.\n        \"\"\"\n        if isinstance(identifier, int):\n            for i, item in enumerate(self.items):\n                if item[\"id\"] == identifier:\n                    removed = self.items.pop(i)\n                    return f\"Deleted: {removed['name']}\"\n        elif isinstance(identifier, str) and identifier.strip():\n            for i, item in enumerate(self.items):\n                if item[\"name\"] == identifier.strip():\n                    removed = self.items.pop(i)\n                    return f\"Deleted: {removed['name']}\"\n        raise ValueError(f\"Item '{identifier}' not found\")\n\n    def mark_purchased(self, identifier):\n        \"\"\"\n        Mark by id (int) or by name (str). If name matches multiple, marks first.\n        Returns success message or raises ValueError if not found.\n        \"\"\"\n        if isinstance(identifier, int):\n            for item in self.items:\n                if item[\"id\"] == identifier:\n                    item[\"status\"] = \"purchased\"\n                    return f\"Marked as purchased: {item['name']}\"\n        elif isinstance(identifier, str) and identifier.strip():\n            for item in self.items:\n                if item[\"name\"] == identifier.strip():\n                    item[\"status\"] = \"purchased\"\n                    return f\"Marked as purchased: {item['name']}\"\n        raise ValueError(f\"Item '{identifier}' not found\")\n\n    def list_pending(self):\n        \"\"\"\n        Return list of pending items, each as dict with keys: name, quantity, unit.\n        \"\"\"\n        return [\n            {\"name\": item[\"name\"], \"quantity\": item[\"quantity\"], \"unit\": item[\"unit\"]}\n            for item in self.items\n            if item[\"status\"] == \"pending\"\n        ]\n\n\n# CLI interface\nif __name__ == \"__main__\":\n    sl = ShoppingList()\n    \n    # Example usage (not interactive, for demo only)\n    try:\n        print(sl.add_item(\"Milk\", 2, \"liters\"))\n        print(sl.add_item(\"Bread\"))\n        print(sl.add_item(\"Eggs\", 12, \"pieces\"))\n        print(\"Pending:\", sl.list_pending())\n        \n        print(sl.mark_purchased(\"Bread\"))\n        print(\"Pending after marking Bread:\", sl.list_pending())\n        \n        print(sl.delete_item(\"Milk\"))\n        print(\"Pending after deleting Milk:\", sl.list_pending())\n        \n        # Try edge cases\n        print(sl.add_item(\"Apples\", 5, \"kg\"))\n        print(sl.list_pending())\n        \n    except ValueError as e:\n        print(f\"Error: {e}\")",
+      "test_main.py": "import pytest\nfrom main import ShoppingList\n\ndef test_add_item_then_list_pending():\n    sl = ShoppingList()\n    sl.add_item(\"Milk\", 2, \"liters\")\n    pending = sl.list_pending()\n    assert len(pending) == 1\n    assert pending[0][\"name\"] == \"Milk\"\n    assert pending[0][\"quantity\"] == 2\n    assert pending[0][\"unit\"] == \"liters\"\n\ndef test_delete_item_then_not_in_pending():\n    sl = ShoppingList()\n    sl.add_item(\"Bread\")\n    sl.delete_item(\"Bread\")\n    assert sl.list_pending() == []\n\ndef test_mark_purchased_then_not_in_pending():\n    sl = ShoppingList()\n    sl.add_item(\"Eggs\", 12)\n    sl.mark_purchased(\"Eggs\")\n    assert sl.list_pending() == []\n\ndef test_pending_list_excludes_purchased():\n    sl = ShoppingList()\n    sl.add_item(\"Coffee\")\n    sl.add_item(\"Sugar\")\n    sl.mark_purchased(\"Coffee\")\n    pending = sl.list_pending()\n    assert len(pending) == 1\n    assert pending[0][\"name\"] == \"Sugar\"\n\ndef test_repeat_add_same_name_both_in_pending_until_marked():\n    sl = ShoppingList()\n    sl.add_item(\"Apple\")\n    sl.add_item(\"Apple\")\n    pending = sl.list_pending()\n    assert len(pending) == 2\n    assert pending[0][\"name\"] == \"Apple\"\n    assert pending[1][\"name\"] == \"Apple\"\n    \n    sl.mark_purchased(\"Apple\")  # marks first only\n    pending_after = sl.list_pending()\n    assert len(pending_after) == 1\n    assert pending_after[0][\"name\"] == \"Apple\"\n\ndef test_empty_list_pending_returns_empty_list():\n    sl = ShoppingList()\n    assert sl.list_pending() == []\n\ndef test_add_empty_name_raises_error():\n    sl = ShoppingList()\n    with pytest.raises(ValueError, match=\"Name cannot be empty\"):\n        sl.add_item(\"\")\n\ndef test_add_invalid_quantity_raises_error():\n    sl = ShoppingList()\n    with pytest.raises(ValueError, match=\"Quantity must be a positive integer\"):\n        sl.add_item(\"Test\", 0)\n    with pytest.raises(ValueError, match=\"Quantity must be a positive integer\"):\n        sl.add_item(\"Test\", -1)\n    with pytest.raises(ValueError, match=\"Quantity must be a positive integer\"):\n        sl.add_item(\"Test\", 3.5)\n\ndef test_delete_nonexistent_item_raises_error():\n    sl = ShoppingList()\n    with pytest.raises(ValueError, match=\"Item 'xyz' not found\"):\n        sl.delete_item(\"xyz\")\n\ndef test_mark_purchased_nonexistent_item_raises_error():\n    sl = ShoppingList()\n    with pytest.raises(ValueError, match=\"Item 'xyz' not found\"):\n        sl.mark_purchased(\"xyz\")"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 10,
+      "passed_tests": 10,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..........                                                               [100%]\n10 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_41gwhznv",
+      "total_lines": 163,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_41gwhznv",
+          "total_lines": 163,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_41gwhznv",
+          "total_lines": 163,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

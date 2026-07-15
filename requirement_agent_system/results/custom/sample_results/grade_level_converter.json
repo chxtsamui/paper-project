@@ -1,0 +1,118 @@
+{
+  "sample_id": "grade_level_converter",
+  "source": "custom",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 1.5952,
+  "requirement": "实现成绩等级转换器，将0到100的分数转换为 A、B、C、D、F，非法分数抛出 ValueError。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现成绩等级转换器，将0到100的分数转换为 A、B、C、D、F，非法分数抛出 ValueError。",
+    "requirement_analysis": {
+      "summary": "实现成绩等级转换器，将0到100的分数转换为 A、B、C、D、F，非法分数抛出 ValueError。",
+      "functional_requirements": [
+        "添加学生",
+        "录入成绩",
+        "查询某个学生平均分"
+      ],
+      "inputs": [
+        "自然语言需求中描述的实体和操作参数"
+      ],
+      "outputs": [
+        "操作结果",
+        "查询结果"
+      ],
+      "constraints": [
+        "成绩范围必须是0到100"
+      ],
+      "edge_cases": [
+        "未知学生",
+        "非法成绩",
+        "学生没有成绩"
+      ],
+      "testable_points": [
+        "添加学生",
+        "录入成绩",
+        "查询某个学生平均分",
+        "未知学生",
+        "非法成绩"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件函数式实现",
+      "description": "在 main.py 中用轻量数据结构和函数实现核心功能，并提供 pytest 测试。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "添加学生",
+        "录入成绩",
+        "查询某个学生平均分"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class StudentGradeManager:\n    def __init__(self):\n        self._grades = {}\n\n    def add_student(self, name):\n        self._grades.setdefault(name, [])\n        return name\n\n    def add_grade(self, name, grade):\n        if grade < 0 or grade > 100:\n            raise ValueError(\"grade must be between 0 and 100\")\n        self.add_student(name)\n        self._grades[name].append(grade)\n        return True\n\n    def average_grade(self, name):\n        grades = self._grades.get(name)\n        if not grades:\n            return None\n        return sum(grades) / len(grades)\n\n\nif __name__ == \"__main__\":\n    manager = StudentGradeManager()\n    manager.add_grade(\"Alice\", 95)\n    print(manager.average_grade(\"Alice\"))\n",
+      "test_main.py": "from main import StudentGradeManager\n\n\ndef test_add_student_grade_and_average():\n    manager = StudentGradeManager()\n    manager.add_student(\"Alice\")\n    manager.add_grade(\"Alice\", 80)\n    manager.add_grade(\"Alice\", 90)\n\n    assert manager.average_grade(\"Alice\") == 85\n\n\ndef test_grade_range_validation_and_missing_student():\n    manager = StudentGradeManager()\n    try:\n        manager.add_grade(\"Bob\", 101)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"expected ValueError for invalid grade\")\n    assert manager.average_grade(\"missing\") is None\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 2,
+      "passed_tests": 2,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_mvm3bl8s",
+      "total_lines": 47,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件函数式实现",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_mvm3bl8s",
+          "total_lines": 47,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

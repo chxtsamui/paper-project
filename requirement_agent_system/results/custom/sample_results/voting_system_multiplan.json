@@ -1,0 +1,209 @@
+{
+  "sample_id": "voting_system",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 55.4834,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 8,
+    "passed_tests": 8,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "........                                                                 [100%]\n8 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_onk78qac",
+    "total_lines": 153,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行投票系统",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 8,
+        "passed_tests": 8,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "........                                                                 [100%]\n8 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_onk78qac",
+        "total_lines": 153,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现简单投票系统，支持添加候选人、投票、查询候选人票数、返回当前赢家。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现简单投票系统，支持添加候选人、投票、查询候选人票数、返回当前赢家。",
+    "requirement_analysis": {
+      "summary": "实现一个内存驻留的简单投票系统，支持候选人管理、投票操作、票数查询和赢家判定。",
+      "functional_requirements": [
+        "支持添加候选人（姓名唯一）",
+        "支持对指定候选人进行投票（每次一票）",
+        "支持查询指定候选人的当前得票数",
+        "支持返回当前得票最高的候选人（若并列，返回任意一个）"
+      ],
+      "inputs": [
+        "候选人姓名（字符串，非空）",
+        "投票目标候选人姓名（字符串）"
+      ],
+      "outputs": [
+        "添加候选人操作的成功/失败状态（如已存在则失败）",
+        "投票操作的成功/失败状态（如候选人不存在则失败）",
+        "查询票数操作返回整数票数（若候选人不存在则返回0或报错）",
+        "获取赢家操作返回候选人姓名（若无候选人则返回空或报错）"
+      ],
+      "constraints": [
+        "候选人姓名区分大小写且全局唯一",
+        "所有操作需在单次运行内存中完成，不持久化",
+        "投票数为非负整数",
+        "添加重复候选人应拒绝并保持数据不变",
+        "对不存在候选人投票应失败"
+      ],
+      "edge_cases": [
+        "添加空字符串或空白姓名的候选人",
+        "查询不存在的候选人票数",
+        "无候选人时调用获取赢家接口",
+        "多个候选人票数相同时获取赢家",
+        "大量重复投票导致整数溢出（假设语言有整数上限）"
+      ],
+      "testable_points": [
+        "添加两个不同候选人后，两者均存在于系统中",
+        "对同一候选人连续投票三次，其票数为3",
+        "查询未添加的候选人返回0或明确错误",
+        "添加A、B后对A投2票、B投1票，赢家为A",
+        "添加A、B后各投1票，赢家为A或B（任一均可，但需确定）",
+        "添加候选人时传入空字符串应失败",
+        "对已存在候选人重复添加应失败且票数不变"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行投票系统",
+      "description": "所有逻辑封装在单一Python文件中，提供简单CLI接口（sys.argv），内存存储使用dict，无外部依赖，支持add、vote、get、winner子命令。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持添加候选人",
+        "支持对指定候选人进行投票",
+        "支持查询指定候选人的当前得票数",
+        "支持返回当前得票最高的候选人"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import sys\n\nclass VotingSystem:\n    def __init__(self):\n        self.candidates = {}  # name -> votes (int)\n\n    def add_candidate(self, name):\n        if not isinstance(name, str) or not name.strip():\n            return False\n        if name in self.candidates:\n            return False\n        self.candidates[name] = 0\n        return True\n\n    def vote(self, name):\n        if not isinstance(name, str) or not name.strip():\n            return False\n        if name not in self.candidates:\n            return False\n        self.candidates[name] += 1\n        return True\n\n    def get_votes(self, name):\n        if not isinstance(name, str):\n            return 0\n        return self.candidates.get(name, 0)\n\n    def get_winner(self):\n        if not self.candidates:\n            return None\n        # Return any candidate with max votes (first one in iteration order if tie)\n        max_votes = max(self.candidates.values())\n        for name, votes in self.candidates.items():\n            if votes == max_votes:\n                return name\n        return None  # unreachable\n\n\n# Global instance\n_voting_system = VotingSystem()\n\n\ndef main():\n    if len(sys.argv) < 2:\n        print(\"Usage: python main.py <command> [args...]\")\n        print(\"Commands: add <name>, vote <name>, get <name>, winner\")\n        return\n\n    cmd = sys.argv[1]\n\n    if cmd == \"add\":\n        if len(sys.argv) != 3:\n            print(\"add requires exactly one argument: name\")\n            return\n        name = sys.argv[2]\n        success = _voting_system.add_candidate(name)\n        print(\"success\" if success else \"failure\")\n\n    elif cmd == \"vote\":\n        if len(sys.argv) != 3:\n            print(\"vote requires exactly one argument: name\")\n            return\n        name = sys.argv[2]\n        success = _voting_system.vote(name)\n        print(\"success\" if success else \"failure\")\n\n    elif cmd == \"get\":\n        if len(sys.argv) != 3:\n            print(\"get requires exactly one argument: name\")\n            return\n        name = sys.argv[2]\n        votes = _voting_system.get_votes(name)\n        print(votes)\n\n    elif cmd == \"winner\":\n        winner = _voting_system.get_winner()\n        print(winner if winner is not None else \"\")\n\n    else:\n        print(f\"Unknown command: {cmd}\")\n\n\nif __name__ == \"__main__\":\n    main()",
+      "test_main.py": "import pytest\nfrom main import VotingSystem\n\ndef test_add_two_candidates():\n    vs = VotingSystem()\n    assert vs.add_candidate(\"Alice\") == True\n    assert vs.add_candidate(\"Bob\") == True\n    assert \"Alice\" in vs.candidates and \"Bob\" in vs.candidates\n    assert vs.candidates[\"Alice\"] == 0 and vs.candidates[\"Bob\"] == 0\n\ndef test_vote_three_times():\n    vs = VotingSystem()\n    vs.add_candidate(\"Charlie\")\n    assert vs.vote(\"Charlie\") == True\n    assert vs.vote(\"Charlie\") == True\n    assert vs.vote(\"Charlie\") == True\n    assert vs.candidates[\"Charlie\"] == 3\n\ndef test_get_votes_for_nonexistent():\n    vs = VotingSystem()\n    assert vs.get_votes(\"Diana\") == 0\n\ndef test_winner_with_2_to_1():\n    vs = VotingSystem()\n    vs.add_candidate(\"Alice\")\n    vs.add_candidate(\"Bob\")\n    vs.vote(\"Alice\")\n    vs.vote(\"Alice\")\n    vs.vote(\"Bob\")\n    assert vs.get_winner() == \"Alice\"\n\ndef test_winner_with_tie():\n    vs = VotingSystem()\n    vs.add_candidate(\"Alice\")\n    vs.add_candidate(\"Bob\")\n    vs.vote(\"Alice\")\n    vs.vote(\"Bob\")\n    winner = vs.get_winner()\n    assert winner == \"Alice\" or winner == \"Bob\"\n\ndef test_add_empty_string_fails():\n    vs = VotingSystem()\n    assert vs.add_candidate(\"\") == False\n    assert vs.add_candidate(\" \") == False\n    assert vs.add_candidate(\"\\t\\n\") == False\n\ndef test_add_duplicate_fails():\n    vs = VotingSystem()\n    assert vs.add_candidate(\"Eve\") == True\n    assert vs.add_candidate(\"Eve\") == False\n    assert vs.candidates[\"Eve\"] == 0\n\ndef test_given_test_cases():\n    # Given test cases from user requirement\n    vs = VotingSystem()\n    assert vs.add_candidate(\"A\") == True\n    assert vs.add_candidate(\"B\") == True\n    assert \"A\" in vs.candidates and \"B\" in vs.candidates\n    vs.vote(\"A\")\n    vs.vote(\"A\")\n    vs.vote(\"B\")\n    assert vs.candidates[\"A\"] == 2\n    assert vs.candidates[\"B\"] == 1\n    assert vs.get_winner() == \"A\"\n    vs.vote(\"B\")\n    assert vs.get_winner() in [\"A\", \"B\"]\n    assert vs.add_candidate(\"\") == False\n    assert vs.add_candidate(\"A\") == False\n    assert vs.candidates[\"A\"] == 2"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 8,
+      "passed_tests": 8,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "........                                                                 [100%]\n8 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_onk78qac",
+      "total_lines": 153,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行投票系统",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 8,
+          "passed_tests": 8,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "........                                                                 [100%]\n8 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_onk78qac",
+          "total_lines": 153,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行投票系统",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 8,
+          "passed_tests": 8,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "........                                                                 [100%]\n8 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_onk78qac",
+          "total_lines": 153,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "sample_id": "mbpp_50",
+  "source": "mbpp",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 75.5155,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_gaf7sp7v",
+    "total_lines": 14,
+    "repo_mode": false,
+    "failed_test_names": [],
+    "traceback_summary": [],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [],
+    "timeout": false,
+    "returncode": 0
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Single-file Function Module",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_gaf7sp7v",
+        "total_lines": 14,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "Unknown",
+        "suggested_decision": "success",
+        "affected_requirements": [],
+        "evidence": [],
+        "confidence": 1.0
+      },
+      "suggested_decision": "success",
+      "actual_decision": "success",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the list with minimum length using lambda function.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert min_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(1, [0])\nassert min_length_list([[1,2,3,4,5],[1,2,3,4],[1,2,3],[1,2],[1]])==(1,[1])\nassert min_length_list([[3,4,5],[6,7,8,9],[10,11,12],[1,2]])==(2,[1,2])\n",
+  "raw_result": {
+    "success": true,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the list with minimum length using lambda function.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert min_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(1, [0])\nassert min_length_list([[1,2,3,4,5],[1,2,3,4],[1,2,3],[1,2],[1]])==(1,[1])\nassert min_length_list([[3,4,5],[6,7,8,9],[10,11,12],[1,2]])==(2,[1,2])\n",
+    "requirement_analysis": {
+      "summary": "Write a function min_length_list that takes a list of lists and returns a tuple (minimum_length, shortest_list) using a lambda function with min().",
+      "functional_requirements": [
+        "The function must accept a list of lists.",
+        "The function must find the list with the minimum length using a lambda function as the key for min().",
+        "It must return a tuple where the first element is the minimum length and the second element is the shortest list itself."
+      ],
+      "inputs": [
+        "A list of lists, e.g., [[0], [1, 3], ...]"
+      ],
+      "outputs": [
+        "A tuple (min_length, shortest_list), e.g., (1, [0])"
+      ],
+      "constraints": [
+        "Do not use input() or interactive prompts.",
+        "The code must be testable with pytest using the provided assertions.",
+        "Must use a lambda function."
+      ],
+      "edge_cases": [
+        "If the input list is empty, min() will raise ValueError; not addressed in requirements.",
+        "If multiple lists share the same minimum length, min() returns the first one encountered; behavior may need clarification but based on tests only one shortest list exists.",
+        "Elements inside the inner lists can be any type, but length is what matters."
+      ],
+      "testable_points": [
+        "Function returns the correct tuple for a list with one shortest list.",
+        "Function returns the list with minimum length when there is a unique shortest list.",
+        "Verify that a lambda function is used internally (e.g., key=lambda x: len(x)).",
+        "Function works with inner lists of varying lengths."
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "Single-file Function Module",
+      "description": "Implement the min_length_list function in a single Python file. The file is directly importable and testable with pytest.",
+      "architecture": "modular_python",
+      "covered_requirements": [
+        "Function accepts list of lists",
+        "Uses lambda in min() with key=lambda x: len(x)",
+        "Returns (min_length, shortest_list)",
+        "No input() or interactive prompts",
+        "Pytest compatible with provided assertions"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "def min_length_list(lists):\n    shortest = min(lists, key=lambda x: len(x))\n    return (len(shortest), shortest)\n\nif __name__ == \"__main__\":\n    # Example usage\n    example = [[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]]\n    print(min_length_list(example))\n",
+      "test_main.py": "from main import *\n\ndef test_min_length_list():\n    assert min_length_list([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]])==(1, [0])\n    assert min_length_list([[1,2,3,4,5],[1,2,3,4],[1,2,3],[1,2],[1]])==(1,[1])\n    assert min_length_list([[3,4,5],[6,7,8,9],[10,11,12],[1,2]])==(2,[1,2])\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_gaf7sp7v",
+      "total_lines": 14,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single-file Function Module",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_gaf7sp7v",
+          "total_lines": 14,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "success",
+          "affected_requirements": [],
+          "evidence": [],
+          "confidence": 1.0
+        },
+        "suggested_decision": "success",
+        "actual_decision": "success",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

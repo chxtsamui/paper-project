@@ -1,0 +1,252 @@
+[
+  {
+    "id": "todo_manager_crud",
+    "source": "software_dev",
+    "requirement": "实现一个 Todo 管理器，支持添加任务、修改任务标题、完成任务、删除任务、按完成状态筛选任务、列出所有任务。任务需要包含唯一ID、标题和完成状态。"
+  },
+  {
+    "id": "book_library_manager",
+    "source": "software_dev",
+    "requirement": "实现一个图书馆管理器，支持添加图书、删除图书、按书名查询、按作者查询、借出图书、归还图书。图书需要记录标题、作者和是否已借出。"
+  },
+  {
+    "id": "student_gradebook",
+    "source": "software_dev",
+    "requirement": "实现一个学生成绩册，支持添加学生、录入多门课程成绩、查询学生平均分、查询课程最高分、列出不及格学生。成绩范围必须是0到100。"
+  },
+  {
+    "id": "personal_expense_tracker",
+    "source": "software_dev",
+    "requirement": "实现一个个人记账系统，支持添加收入、添加支出、按分类统计金额、查询当前余额、列出交易流水。金额必须为正数。"
+  },
+  {
+    "id": "contact_book",
+    "source": "software_dev",
+    "requirement": "实现一个联系人通讯录，支持添加联系人、更新手机号、删除联系人、按姓名查询、按手机号查询、列出所有联系人。"
+  },
+  {
+    "id": "inventory_stock_manager",
+    "source": "software_dev",
+    "requirement": "实现一个库存管理器，支持添加商品、入库、出库、查询库存、列出低库存商品。库存不能为负，低库存阈值可配置。"
+  },
+  {
+    "id": "shopping_cart_checkout",
+    "source": "software_dev",
+    "requirement": "实现一个购物车系统，支持添加商品、修改数量、删除商品、计算总价、应用百分比折扣、清空购物车。"
+  },
+  {
+    "id": "appointment_scheduler",
+    "source": "software_dev",
+    "requirement": "实现一个预约日程系统，支持添加预约、取消预约、按日期查询预约、检测同一时间段是否冲突、列出全部预约。"
+  },
+  {
+    "id": "simple_ticket_system",
+    "source": "software_dev",
+    "requirement": "实现一个工单系统，支持创建工单、分配负责人、修改状态、按状态筛选、按负责人筛选。状态包括 open、in_progress、closed。"
+  },
+  {
+    "id": "project_task_board",
+    "source": "software_dev",
+    "requirement": "实现一个项目任务看板，支持创建任务、移动任务到 todo/doing/done、设置优先级、按优先级排序、统计每列任务数量。"
+  },
+  {
+    "id": "user_registration_service",
+    "source": "software_dev",
+    "requirement": "实现一个用户注册服务，支持注册用户、校验用户名唯一、校验邮箱格式、校验密码强度、按用户名查询用户。不要保存明文密码，可保存简单哈希字符串。"
+  },
+  {
+    "id": "login_attempt_limiter",
+    "source": "software_dev",
+    "requirement": "实现一个登录尝试限制器，支持记录登录成功或失败、统计连续失败次数、超过阈值后锁定账号、成功登录后清空失败次数。"
+  },
+  {
+    "id": "bank_account_service",
+    "source": "software_dev",
+    "requirement": "实现一个银行账户服务，支持开户、存款、取款、转账、查询余额、查询交易记录。金额必须为正，余额不足时抛出 ValueError。"
+  },
+  {
+    "id": "order_management_service",
+    "source": "software_dev",
+    "requirement": "实现一个订单管理服务，支持创建订单、添加订单项、计算订单总价、取消订单、按状态查询订单。订单状态包括 created、paid、cancelled。"
+  },
+  {
+    "id": "coupon_discount_engine",
+    "source": "software_dev",
+    "requirement": "实现一个优惠券折扣引擎，支持满减券、百分比折扣券、固定金额折扣券，计算使用优惠券后的订单金额，结果不能小于0。"
+  },
+  {
+    "id": "loyalty_points_system",
+    "source": "software_dev",
+    "requirement": "实现一个会员积分系统，支持创建会员、增加积分、消费积分、查询积分、根据积分判断会员等级。积分不能为负。"
+  },
+  {
+    "id": "simple_cache_store",
+    "source": "software_dev",
+    "requirement": "实现一个简单缓存组件，支持 set、get、delete、clear、contains，并支持可选的最大容量，超过容量时移除最早写入的键。"
+  },
+  {
+    "id": "rate_limiter",
+    "source": "software_dev",
+    "requirement": "实现一个简单限流器，支持按用户记录请求时间，在指定时间窗口内限制最大请求次数，并返回当前请求是否允许。"
+  },
+  {
+    "id": "file_catalog_filter",
+    "source": "software_dev",
+    "requirement": "实现一个文件目录过滤工具，支持按扩展名过滤、按文件名前缀过滤、按最小文件大小过滤，返回匹配的文件信息列表。文件信息用字典表示。"
+  },
+  {
+    "id": "log_statistics_analyzer",
+    "source": "software_dev",
+    "requirement": "实现一个日志统计分析器，输入日志行列表，支持统计各日志级别数量、筛选 ERROR 日志、按关键词搜索日志。"
+  },
+  {
+    "id": "notification_center",
+    "source": "software_dev",
+    "requirement": "实现一个通知中心，支持创建通知、标记已读、删除通知、查询未读通知、按用户列出通知。"
+  },
+  {
+    "id": "email_queue_manager",
+    "source": "software_dev",
+    "requirement": "实现一个邮件队列管理器，支持加入待发送邮件、取出下一封邮件、标记发送成功、标记发送失败、查询失败邮件列表。"
+  },
+  {
+    "id": "survey_poll_system",
+    "source": "software_dev",
+    "requirement": "实现一个问卷投票系统，支持创建投票、添加选项、投票、统计选项票数、返回得票最高的选项。"
+  },
+  {
+    "id": "restaurant_order_queue",
+    "source": "software_dev",
+    "requirement": "实现一个餐厅点餐队列，支持创建订单、添加菜品、修改订单状态、按状态查询订单、计算订单金额。"
+  },
+  {
+    "id": "hotel_room_booking",
+    "source": "software_dev",
+    "requirement": "实现一个酒店房间预订系统，支持添加房间、查询可用房间、创建预订、取消预订、检测日期区间冲突。"
+  },
+  {
+    "id": "parking_lot_manager",
+    "source": "software_dev",
+    "requirement": "实现一个停车场管理器，支持车辆入场、车辆离场、查询空余车位、查询某车牌是否在场。车位数量固定。"
+  },
+  {
+    "id": "movie_watchlist",
+    "source": "software_dev",
+    "requirement": "实现一个电影收藏清单，支持添加电影、标记已观看、按评分排序、按类型筛选、删除电影。"
+  },
+  {
+    "id": "recipe_collection",
+    "source": "software_dev",
+    "requirement": "实现一个菜谱收藏管理器，支持添加菜谱、按食材搜索、按菜系筛选、更新评分、删除菜谱。"
+  },
+  {
+    "id": "fitness_workout_tracker",
+    "source": "software_dev",
+    "requirement": "实现一个健身训练记录器，支持添加训练记录、按日期查询、按动作统计总次数、计算总训练时长。"
+  },
+  {
+    "id": "habit_tracker",
+    "source": "software_dev",
+    "requirement": "实现一个习惯打卡系统，支持创建习惯、每日打卡、查询连续打卡天数、列出某天已完成习惯。"
+  },
+  {
+    "id": "reading_progress_tracker",
+    "source": "software_dev",
+    "requirement": "实现一个阅读进度管理器，支持添加书籍、更新已读页数、计算阅读百分比、列出已读完书籍。已读页数不能超过总页数。"
+  },
+  {
+    "id": "warehouse_batch_tracker",
+    "source": "software_dev",
+    "requirement": "实现一个仓库批次追踪系统，支持添加批次、按商品查询批次、扣减批次数量、列出过期批次。日期用 YYYY-MM-DD 字符串表示。"
+  },
+  {
+    "id": "employee_attendance",
+    "source": "software_dev",
+    "requirement": "实现一个员工考勤系统，支持添加员工、记录上班打卡、记录下班打卡、计算某员工当天工作时长、列出缺勤员工。"
+  },
+  {
+    "id": "payroll_calculator",
+    "source": "software_dev",
+    "requirement": "实现一个工资计算器，支持设置员工时薪、记录工作小时、计算工资、计算加班工资。超过40小时的部分按1.5倍计算。"
+  },
+  {
+    "id": "meeting_room_booking",
+    "source": "software_dev",
+    "requirement": "实现一个会议室预订系统，支持添加会议室、创建预订、取消预订、按会议室查询预订、检测时间冲突。"
+  },
+  {
+    "id": "asset_management",
+    "source": "software_dev",
+    "requirement": "实现一个资产管理系统，支持添加资产、分配资产给员工、归还资产、按员工查询资产、按资产编号查询资产。"
+  },
+  {
+    "id": "knowledge_base_search",
+    "source": "software_dev",
+    "requirement": "实现一个知识库搜索工具，支持添加文章、按标题关键词搜索、按标签筛选、返回文章摘要。搜索忽略大小写。"
+  },
+  {
+    "id": "faq_manager",
+    "source": "software_dev",
+    "requirement": "实现一个 FAQ 管理器，支持添加问题、更新答案、删除问题、按关键词搜索问题、列出所有问题。"
+  },
+  {
+    "id": "api_key_manager",
+    "source": "software_dev",
+    "requirement": "实现一个 API Key 管理器，支持创建 key、禁用 key、校验 key 是否有效、按用户列出 key。"
+  },
+  {
+    "id": "feature_flag_manager",
+    "source": "software_dev",
+    "requirement": "实现一个功能开关管理器，支持创建开关、启用开关、禁用开关、查询开关状态、按环境列出开关。"
+  },
+  {
+    "id": "simple_config_loader",
+    "source": "software_dev",
+    "requirement": "实现一个简单配置加载器，支持从字典加载配置、读取配置项、设置默认值、校验必填配置是否存在。"
+  },
+  {
+    "id": "data_validation_pipeline",
+    "source": "software_dev",
+    "requirement": "实现一个数据校验流水线，支持注册多个校验函数、对输入数据依次校验、返回所有错误信息。"
+  },
+  {
+    "id": "csv_like_table_manager",
+    "source": "software_dev",
+    "requirement": "实现一个表格数据管理器，使用列表字典表示数据行，支持添加行、按字段筛选、按字段排序、选择指定列。"
+  },
+  {
+    "id": "product_review_manager",
+    "source": "software_dev",
+    "requirement": "实现一个商品评价管理器，支持添加评价、删除评价、按商品查询评价、计算商品平均评分。评分范围为1到5。"
+  },
+  {
+    "id": "support_chat_session",
+    "source": "software_dev",
+    "requirement": "实现一个客服会话管理器，支持创建会话、添加消息、关闭会话、按用户查询会话、获取会话消息列表。"
+  },
+  {
+    "id": "subscription_manager",
+    "source": "software_dev",
+    "requirement": "实现一个订阅管理器，支持创建订阅、取消订阅、续费订阅、判断订阅是否有效。日期用 YYYY-MM-DD 字符串表示。"
+  },
+  {
+    "id": "invoice_generator",
+    "source": "software_dev",
+    "requirement": "实现一个发票生成器，支持添加发票项、计算小计、计算税额、生成包含总价的发票字典。"
+  },
+  {
+    "id": "shipment_tracker",
+    "source": "software_dev",
+    "requirement": "实现一个物流跟踪系统，支持创建运单、更新物流状态、查询运单状态、列出某用户的所有运单。"
+  },
+  {
+    "id": "return_request_manager",
+    "source": "software_dev",
+    "requirement": "实现一个退货申请管理器，支持创建退货申请、审核通过、审核拒绝、按状态查询申请。"
+  },
+  {
+    "id": "simple_audit_log",
+    "source": "software_dev",
+    "requirement": "实现一个审计日志组件，支持记录用户操作、按用户筛选日志、按操作类型筛选日志、按时间顺序列出日志。"
+  }
+]

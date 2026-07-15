@@ -1,0 +1,20 @@
+# Secrets
+.env
+*.env
+requirement_agent_system/.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime logs and transient outputs
+*.log
+
+# Broken or partial nested repository metadata from downloaded datasets
+requirement_agent_system/datasets/raw/ClassEval/.git/
+
+# Local editor/system files
+.DS_Store
+Thumbs.db
+~$*

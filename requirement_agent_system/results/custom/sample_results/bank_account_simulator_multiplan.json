@@ -1,0 +1,210 @@
+{
+  "sample_id": "bank_account_simulator",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 47.9782,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 9,
+    "passed_tests": 9,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_a0x6ulvi",
+    "total_lines": 133,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 9,
+        "passed_tests": 9,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_a0x6ulvi",
+        "total_lines": 133,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现银行账户模拟器，支持存款、取款、查询余额。取款不能超过余额，金额必须为正数。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现银行账户模拟器，支持存款、取款、查询余额。取款不能超过余额，金额必须为正数。",
+    "requirement_analysis": {
+      "summary": "银行账户模拟器需支持存款、取款和余额查询功能，确保取款不超余额且所有金额为正数。",
+      "functional_requirements": [
+        "支持向账户存入指定金额",
+        "支持从账户取出指定金额",
+        "支持查询当前账户余额"
+      ],
+      "inputs": [
+        "存款金额（数值）",
+        "取款金额（数值）",
+        "查询余额请求（无参数）"
+      ],
+      "outputs": [
+        "存款成功/失败状态及新余额",
+        "取款成功/失败状态及新余额",
+        "当前账户余额（数值）"
+      ],
+      "constraints": [
+        "取款金额不得超过当前账户余额",
+        "所有金额输入必须大于0",
+        "账户初始余额为0"
+      ],
+      "edge_cases": [
+        "存款或取款金额为0",
+        "存款或取款金额为负数",
+        "取款金额等于当前余额",
+        "连续多次取款导致余额归零后再次取款",
+        "高并发存取操作（隐含但未要求实现，不列入约束）"
+      ],
+      "testable_points": [
+        "输入负数存款金额应拒绝并返回错误",
+        "输入0存款金额应拒绝并返回错误",
+        "输入负数取款金额应拒绝并返回错误",
+        "输入0取款金额应拒绝并返回错误",
+        "取款金额大于余额时应拒绝并保持余额不变",
+        "取款金额等于余额时应成功并使余额归零",
+        "多次存款后余额正确累加",
+        "存款后立即查询余额返回最新值",
+        "取款后立即查询余额返回更新后值"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "description": "单文件命令行银行账户模拟器，使用函数式逻辑封装核心操作，通过简单输入提示驱动交互，无外部依赖。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持向账户存入指定金额",
+        "支持从账户取出指定金额",
+        "支持查询当前账户余额",
+        "取款金额不得超过当前账户余额",
+        "所有金额输入必须大于0",
+        "账户初始余额为0"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class BankAccount:\n    def __init__(self):\n        self.balance = 0.0\n\n    def deposit(self, amount):\n        if not isinstance(amount, (int, float)):\n            return False, \"Error: Amount must be a number.\"\n        if amount <= 0:\n            return False, \"Error: Deposit amount must be positive.\"\n        self.balance += amount\n        return True, f\"Deposited {amount}. New balance: {self.balance}\"\n\n    def withdraw(self, amount):\n        if not isinstance(amount, (int, float)):\n            return False, \"Error: Amount must be a number.\"\n        if amount <= 0:\n            return False, \"Error: Withdrawal amount must be positive.\"\n        if amount > self.balance:\n            return False, f\"Error: Insufficient funds. Current balance: {self.balance}\"\n        self.balance -= amount\n        return True, f\"Withdrew {amount}. New balance: {self.balance}\"\n\n    def get_balance(self):\n        return self.balance\n\n\n# CLI interface for demonstration (not required for tests)\nif __name__ == \"__main__\":\n    account = BankAccount()\n    print(\"Bank Account Simulator - Type 'quit' to exit\")\n    while True:\n        try:\n            cmd = input(\"Enter command (deposit <amt>, withdraw <amt>, balance): \").strip()\n            if cmd.lower() in ['quit', 'exit']:\n                break\n            parts = cmd.split()\n            if not parts:\n                continue\n            op = parts[0].lower()\n            if op == 'deposit':\n                if len(parts) != 2:\n                    print(\"Usage: deposit <amount>\")\n                    continue\n                try:\n                    amt = float(parts[1])\n                    success, msg = account.deposit(amt)\n                    print(msg)\n                except ValueError:\n                    print(\"Error: Invalid amount.\")\n            elif op == 'withdraw':\n                if len(parts) != 2:\n                    print(\"Usage: withdraw <amount>\")\n                    continue\n                try:\n                    amt = float(parts[1])\n                    success, msg = account.withdraw(amt)\n                    print(msg)\n                except ValueError:\n                    print(\"Error: Invalid amount.\")\n            elif op == 'balance':\n                print(f\"Current balance: {account.get_balance()}\")\n            else:\n                print(\"Unknown command. Use: deposit <amt>, withdraw <amt>, balance\")\n        except EOFError:\n            break",
+      "test_main.py": "import pytest\nfrom main import BankAccount\n\n\ndef test_negative_deposit():\n    account = BankAccount()\n    success, msg = account.deposit(-100)\n    assert not success\n    assert \"positive\" in msg\n\n\ndef test_zero_deposit():\n    account = BankAccount()\n    success, msg = account.deposit(0)\n    assert not success\n    assert \"positive\" in msg\n\n\ndef test_negative_withdraw():\n    account = BankAccount()\n    success, msg = account.withdraw(-50)\n    assert not success\n    assert \"positive\" in msg\n\n\ndef test_zero_withdraw():\n    account = BankAccount()\n    success, msg = account.withdraw(0)\n    assert not success\n    assert \"positive\" in msg\n\n\ndef test_withdraw_more_than_balance():\n    account = BankAccount()\n    account.deposit(100)\n    success, msg = account.withdraw(150)\n    assert not success\n    assert \"Insufficient funds\" in msg\n    assert account.get_balance() == 100\n\n\ndef test_withdraw_equal_to_balance():\n    account = BankAccount()\n    account.deposit(200)\n    success, msg = account.withdraw(200)\n    assert success\n    assert account.get_balance() == 0\n\n\ndef test_multiple_deposits():\n    account = BankAccount()\n    account.deposit(100)\n    account.deposit(50)\n    account.deposit(25)\n    assert account.get_balance() == 175\n\n\ndef test_deposit_then_balance():\n    account = BankAccount()\n    account.deposit(123.45)\n    assert account.get_balance() == 123.45\n\n\ndef test_withdraw_then_balance():\n    account = BankAccount()\n    account.deposit(100)\n    account.withdraw(30)\n    assert account.get_balance() == 70"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 9,
+      "passed_tests": 9,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_a0x6ulvi",
+      "total_lines": 133,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 9,
+          "passed_tests": 9,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_a0x6ulvi",
+          "total_lines": 133,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 9,
+          "passed_tests": 9,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".........                                                                [100%]\n9 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_a0x6ulvi",
+          "total_lines": 133,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

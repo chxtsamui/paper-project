@@ -1,0 +1,642 @@
+{
+  "sample_id": "mbpp_209",
+  "source": "mbpp",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": false,
+  "total_history_steps": 3,
+  "plans_tried": 3,
+  "repair_count": 0,
+  "switch_count": 3,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "IncompleteImplementation",
+  "runtime_seconds": 80.5669,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9da_e86y",
+    "total_lines": 34,
+    "repo_mode": false,
+    "failed_test_names": [
+      "test_given_cases"
+    ],
+    "traceback_summary": [
+      "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+      "E         At index 0 diff: 44 != 21",
+      "E         Use -v to get more diff"
+    ],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [
+      "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+      "test_main.py:5: AssertionError"
+    ],
+    "timeout": false,
+    "returncode": 1,
+    "final_score": 0.0307
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Single-file CLI with heapq",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9da_e86y",
+        "total_lines": 34,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+          "E         At index 0 diff: 44 != 21",
+          "E         Use -v to get more diff"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+          "test_main.py:5: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.3,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+          "test_main.py:5: AssertionError",
+          "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+          "E         At index 0 diff: 44 != 21",
+          "E         Use -v to get more diff",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "Modular implementation with manual heapify",
+      "initial_score": 0.82,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_g891zc4n",
+        "total_lines": 45,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+          "E         At index 0 diff: 44 != 21",
+          "E         Use -v to get more diff"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+          "test_main.py:5: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.3,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+          "test_main.py:5: AssertionError",
+          "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+          "E         At index 0 diff: 44 != 21",
+          "E         Use -v to get more diff",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_3",
+      "plan_name": "Class-based heap wrapper",
+      "initial_score": 0.76,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.23s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_dbo3i96k",
+        "total_lines": 27,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+          "E         At index 0 diff: 44 != 21",
+          "E         Use -v to get more diff"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+          "test_main.py:5: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.3,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+          "test_main.py:5: AssertionError",
+          "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+          "E         At index 0 diff: 44 != 21",
+          "E         Use -v to get more diff",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to delete the smallest element from the given heap and then insert a new item.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nassert heap_replace([25, 44, 68, 21, 39, 23, 89],110)== [23, 25, 68, 44, 39, 110, 89]\nassert heap_replace([25, 44, 68, 21, 39, 23, 89],500)==[23, 25, 68, 44, 39, 500, 89]\n",
+  "raw_result": {
+    "success": false,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to delete the smallest element from the given heap and then insert a new item.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nassert heap_replace([25, 44, 68, 21, 39, 23, 89],110)== [23, 25, 68, 44, 39, 110, 89]\nassert heap_replace([25, 44, 68, 21, 39, 23, 89],500)==[23, 25, 68, 44, 39, 500, 89]\n",
+    "requirement_analysis": {
+      "summary": "实现一个函数，从给定的最小堆中删除最小元素，并插入一个新元素，保持堆结构。",
+      "functional_requirements": [
+        "从输入堆中移除最小元素（即堆顶）",
+        "将新元素插入堆中",
+        "维持堆的最小堆性质",
+        "返回调整后的堆列表"
+      ],
+      "inputs": [
+        "heap: 表示最小堆的非空列表，元素为可比较类型（如整数）",
+        "new_item: 要插入的新元素，类型与堆中元素一致"
+      ],
+      "outputs": [
+        "调整后的最小堆列表，包含原堆除最小元素外的所有元素和新插入的元素"
+      ],
+      "constraints": [
+        "函数名必须为 heap_replace",
+        "不能使用 input() 或任何交互式输入",
+        "代码必须兼容 pytest 测试框架",
+        "输入堆为有效最小堆结构",
+        "堆列表非空"
+      ],
+      "edge_cases": [
+        "新插入元素小于原堆中所有剩余元素",
+        "新插入元素大于原堆中所有元素",
+        "堆大小为1（仅含最小元素）",
+        "新元素与被删除的最小元素相等",
+        "堆中有重复元素"
+      ],
+      "testable_points": [
+        "验证返回堆是否仍满足最小堆性质",
+        "验证原堆最小元素已被移除",
+        "验证新元素已正确插入",
+        "验证返回堆长度与原堆相同",
+        "测试用例中给出的具体输入输出对是否匹配"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "Single-file CLI with heapq",
+      "description": "Implement heap_replace function in a single Python file using the built-in heapq module to ensure correctness and simplicity. The function will pop the smallest element and push the new item, then return the modified heap.",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "从输入堆中移除最小元素（即堆顶）",
+        "将新元素插入堆中",
+        "维持堆的最小堆性质",
+        "返回调整后的堆列表",
+        "函数名必须为 heap_replace",
+        "代码必须兼容 pytest 测试框架"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import heapq\n\ndef heap_replace(heap, new_item):\n    \"\"\"\n    删除最小堆中的最小元素，并插入新元素，保持最小堆性质。\n    \n    Args:\n        heap: 表示最小堆的非空列表\n        new_item: 要插入的新元素\n    \n    Returns:\n        调整后的最小堆列表\n    \"\"\"\n    # 创建堆的副本以避免修改原始列表\n    heap_copy = heap.copy()\n    \n    # 使用heapq.heapreplace删除最小元素并插入新元素\n    heapq.heapreplace(heap_copy, new_item)\n    \n    return heap_copy\n\nif __name__ == \"__main__\":\n    # 示例用法\n    original_heap = [25, 44, 68, 21, 39, 23, 89]\n    new_item = 21\n    result = heap_replace(original_heap, new_item)\n    print(result)",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\n    assert heap_replace([25, 44, 68, 21, 39, 23, 89],110)== [23, 25, 68, 44, 39, 110, 89]\n    assert heap_replace([25, 44, 68, 21, 39, 23, 89],500)==[23, 25, 68, 44, 39, 500, 89]\n"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9da_e86y",
+      "total_lines": 34,
+      "repo_mode": false,
+      "failed_test_names": [
+        "test_given_cases"
+      ],
+      "traceback_summary": [
+        "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+        "E         At index 0 diff: 44 != 21",
+        "E         Use -v to get more diff"
+      ],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [
+        "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+        "test_main.py:5: AssertionError"
+      ],
+      "timeout": false,
+      "returncode": 1,
+      "final_score": 0.0307
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single-file CLI with heapq",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9da_e86y",
+          "total_lines": 34,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+            "E         At index 0 diff: 44 != 21",
+            "E         Use -v to get more diff"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+            "test_main.py:5: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.3,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+            "test_main.py:5: AssertionError",
+            "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+            "E         At index 0 diff: 44 != 21",
+            "E         Use -v to get more diff",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "Modular implementation with manual heapify",
+        "initial_score": 0.82,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.25s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_g891zc4n",
+          "total_lines": 45,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+            "E         At index 0 diff: 44 != 21",
+            "E         Use -v to get more diff"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+            "test_main.py:5: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.3,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+            "test_main.py:5: AssertionError",
+            "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+            "E         At index 0 diff: 44 != 21",
+            "E         Use -v to get more diff",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_3",
+        "plan_name": "Class-based heap wrapper",
+        "initial_score": 0.76,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.23s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nE       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]\nE         \nE         At index 0 diff: 44 != 21\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert [44, 21, 68, 21, 39, 23, ...] ...\n1 failed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_dbo3i96k",
+          "total_lines": 27,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+            "E         At index 0 diff: 44 != 21",
+            "E         Use -v to get more diff"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+            "test_main.py:5: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.3,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]",
+            "test_main.py:5: AssertionError",
+            "E       assert [44, 21, 68, 21, 39, 23, ...] == [21, 25, 23, 44, 39, 68, ...]",
+            "E         At index 0 diff: 44 != 21",
+            "E         Use -v to get more diff",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "memory_id": "mem_020",
+        "task_type": "unknown",
+        "requirement_summary": "实现一个函数，从给定的最小堆中删除最小元素，并插入一个新元素，保持堆结构。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "Single-file CLI with heapq",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting single_file_cli.",
+        "penalty": 0.3,
+        "created_at": "2026-07-06T10:12:36.134960+00:00",
+        "repo_mode": false
+      },
+      {
+        "memory_id": "mem_021",
+        "task_type": "unknown",
+        "requirement_summary": "实现一个函数，从给定的最小堆中删除最小元素，并插入一个新元素，保持堆结构。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "Modular implementation with manual heapify",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting modular_python.",
+        "penalty": 0.3,
+        "created_at": "2026-07-06T10:12:51.126138+00:00",
+        "repo_mode": false
+      },
+      {
+        "memory_id": "mem_022",
+        "task_type": "unknown",
+        "requirement_summary": "实现一个函数，从给定的最小堆中删除最小元素，并插入一个新元素，保持堆结构。",
+        "failed_plan_id": "plan_3",
+        "failed_plan_name": "Class-based heap wrapper",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting simple_class_based.",
+        "penalty": 0.3,
+        "created_at": "2026-07-06T10:13:09.786188+00:00",
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

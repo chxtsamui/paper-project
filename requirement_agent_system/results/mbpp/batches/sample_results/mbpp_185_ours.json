@@ -1,0 +1,250 @@
+{
+  "sample_id": "mbpp_185",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "AssertionError",
+  "runtime_seconds": 40.1059,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE       assert (-0.3, 2.05) == (-0.3, 1.6)\nE         \nE         At index 1 diff: 2.05 != 1.6\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (-0.3, 2.05) == (-0.3, 1.6)\n1 failed in 0.22s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE       assert (-0.3, 2.05) == (-0.3, 1.6)\nE         \nE         At index 1 diff: 2.05 != 1.6\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (-0.3, 2.05) == (-0.3, 1.6)\n1 failed in 0.22s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5a5jckuz",
+    "total_lines": 13,
+    "repo_mode": false,
+    "final_score": 0.0146
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 0,
+        "failed_tests": 2,
+        "test_pass_rate": 0.0,
+        "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:3: in <module>\n    assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE   assert (-0.3, 2.05) == (-0.3, 1.6)\nE    +  where (-0.3, 2.05) = <function parabola_focus at 0x0000027CA1131D00>(5, 3, 2)\n=========================== short test summary info ===========================\nERROR test_main.py - assert (-0.3, 2.05) == (-0.3, 1.6)\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.33s\n",
+        "stderr": "",
+        "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:3: in <module>\n    assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE   assert (-0.3, 2.05) == (-0.3, 1.6)\nE    +  where (-0.3, 2.05) = <function parabola_focus at 0x0000027CA1131D00>(5, 3, 2)\n=========================== short test summary info ===========================\nERROR test_main.py - assert (-0.3, 2.05) == (-0.3, 1.6)\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.33s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_sw_e1685",
+        "total_lines": 14,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.48,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE       assert (-0.3, 2.05) == (-0.3, 1.6)\nE         \nE         At index 1 diff: 2.05 != 1.6\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (-0.3, 2.05) == (-0.3, 1.6)\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE       assert (-0.3, 2.05) == (-0.3, 1.6)\nE         \nE         At index 1 diff: 2.05 != 1.6\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (-0.3, 2.05) == (-0.3, 1.6)\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5a5jckuz",
+        "total_lines": 13,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the focus of a parabola.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert parabola_focus(5,3,2)==(-0.3, 1.6)\nassert parabola_focus(9,8,4)==(-0.4444444444444444, 2.25)\nassert parabola_focus(2,4,6)==(-1.0, 4.125)\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the focus of a parabola.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert parabola_focus(5,3,2)==(-0.3, 1.6)\nassert parabola_focus(9,8,4)==(-0.4444444444444444, 2.25)\nassert parabola_focus(2,4,6)==(-1.0, 4.125)\n",
+    "requirement_analysis": {
+      "summary": "实现一个计算抛物线焦点的函数。",
+      "functional_requirements": [
+        "计算给定参数下的抛物线焦点"
+      ],
+      "inputs": [
+        "a (float): 抛物线方程中的 a 系数",
+        "b (float): 抛物线方程中的 b 系数",
+        "c (float): 抛物线方程中的 c 系数"
+      ],
+      "outputs": [
+        "(x, y) (tuple of floats): 抛物线焦点的坐标"
+      ],
+      "constraints": [
+        "函数名必须为 parabola_focus",
+        "参数必须按照顺序为 a, b, c",
+        "代码不能包含 input() 函数调用",
+        "程序不应是交互式的",
+        "代码需要能够被 pytest 测试"
+      ],
+      "edge_cases": [
+        "当输入的系数导致无法形成有效的抛物线时，如 a=0 的情况"
+      ],
+      "testable_points": [
+        "parabola_focus(5,3,2) 应返回 (-0.3, 1.6)",
+        "parabola_focus(9,8,4) 应返回 (-0.4444444444444444, 2.25)",
+        "parabola_focus(2,4,6) 应返回 (-1.0, 4.125)"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "description": "通过创建一个或多个模块来组织代码，每个模块负责特定功能（如数学运算）。这有助于提高代码的可维护性和扩展性。",
+      "architecture": "modular_python",
+      "covered_requirements": [
+        "计算给定参数下的抛物线焦点"
+      ],
+      "risk": "medium",
+      "testability": "high",
+      "simplicity": "medium",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.4,
+      "initial_score": 0.48
+    },
+    "final_files": {
+      "main.py": "def parabola_focus(a, b, c):\n    if a == 0:\n        raise ValueError('Coefficient a cannot be zero for a parabola.')\n    x = -b / (2 * a)\n    y = (1 + 4 * a * c) / (4 * a)\n    return (x, y)",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert parabola_focus(5,3,2)==(-0.3, 1.6)\n    assert parabola_focus(9,8,4)==(-0.4444444444444444, 2.25)\n    assert parabola_focus(2,4,6)==(-1.0, 4.125)\n"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE       assert (-0.3, 2.05) == (-0.3, 1.6)\nE         \nE         At index 1 diff: 2.05 != 1.6\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (-0.3, 2.05) == (-0.3, 1.6)\n1 failed in 0.22s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE       assert (-0.3, 2.05) == (-0.3, 1.6)\nE         \nE         At index 1 diff: 2.05 != 1.6\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (-0.3, 2.05) == (-0.3, 1.6)\n1 failed in 0.22s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5a5jckuz",
+      "total_lines": 13,
+      "repo_mode": false,
+      "final_score": 0.0146
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 0,
+          "failed_tests": 2,
+          "test_pass_rate": 0.0,
+          "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:3: in <module>\n    assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE   assert (-0.3, 2.05) == (-0.3, 1.6)\nE    +  where (-0.3, 2.05) = <function parabola_focus at 0x0000027CA1131D00>(5, 3, 2)\n=========================== short test summary info ===========================\nERROR test_main.py - assert (-0.3, 2.05) == (-0.3, 1.6)\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.33s\n",
+          "stderr": "",
+          "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:3: in <module>\n    assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE   assert (-0.3, 2.05) == (-0.3, 1.6)\nE    +  where (-0.3, 2.05) = <function parabola_focus at 0x0000027CA1131D00>(5, 3, 2)\n=========================== short test summary info ===========================\nERROR test_main.py - assert (-0.3, 2.05) == (-0.3, 1.6)\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.33s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_sw_e1685",
+          "total_lines": 14,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE       assert (-0.3, 2.05) == (-0.3, 1.6)\nE         \nE         At index 1 diff: 2.05 != 1.6\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (-0.3, 2.05) == (-0.3, 1.6)\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert parabola_focus(5,3,2)==(-0.3, 1.6)\nE       assert (-0.3, 2.05) == (-0.3, 1.6)\nE         \nE         At index 1 diff: 2.05 != 1.6\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (-0.3, 2.05) == (-0.3, 1.6)\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5a5jckuz",
+          "total_lines": 13,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "实现一个计算抛物线焦点的函数。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "实现一个计算抛物线焦点的函数。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "模块化 Python 程序",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

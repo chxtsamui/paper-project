@@ -1,0 +1,130 @@
+{
+  "sample_id": "contact_manager",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 25.3691,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_r7z96yyy",
+    "total_lines": 96,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 5,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_r7z96yyy",
+        "total_lines": 96,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个联系人管理器，支持添加联系人、删除联系人、根据姓名查询联系人、列出所有联系人。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现一个联系人管理器，支持添加联系人、删除联系人、根据姓名查询联系人、列出所有联系人。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class ContactManager:\n    def __init__(self):\n        self.contacts = {}\n\n    def add_contact(self, name: str, phone: str) -> None:\n        self.contacts[name] = phone\n\n    def delete_contact(self, name: str) -> bool:\n        if name in self.contacts:\n            del self.contacts[name]\n            return True\n        return False\n\n    def find_contact(self, name: str) -> str:\n        return self.contacts.get(name, \"\")\n\n    def list_contacts(self) -> dict:\n        return self.contacts.copy()\n\n\n# CLI interface\nif __name__ == \"__main__\":\n    cm = ContactManager()\n    print(\"Contact Manager started. Type 'help' for commands.\")\n    while True:\n        try:\n            cmd = input(\"> \").strip().split()\n            if not cmd:\n                continue\n            op = cmd[0].lower()\n            if op == \"quit\" or op == \"exit\":\n                break\n            elif op == \"add\" and len(cmd) == 3:\n                cm.add_contact(cmd[1], cmd[2])\n                print(f\"Added: {cmd[1]} -> {cmd[2]}\")\n            elif op == \"delete\" and len(cmd) == 2:\n                if cm.delete_contact(cmd[1]):\n                    print(f\"Deleted: {cmd[1]}\")\n                else:\n                    print(f\"Not found: {cmd[1]}\")\n            elif op == \"find\" and len(cmd) == 2:\n                phone = cm.find_contact(cmd[1])\n                if phone:\n                    print(f\"{cmd[1]}: {phone}\")\n                else:\n                    print(f\"Not found: {cmd[1]}\")\n            elif op == \"list\":\n                contacts = cm.list_contacts()\n                if contacts:\n                    for name, phone in contacts.items():\n                        print(f\"{name}: {phone}\")\n                else:\n                    print(\"No contacts.\")\n            elif op == \"help\":\n                print(\"Commands: add <name> <phone>, delete <name>, find <name>, list, quit, help\")\n            else:\n                print(\"Invalid command. Type 'help' for usage.\")\n        except EOFError:\n            break\n        except KeyboardInterrupt:\n            print(\"\\nGoodbye.\")\n            break",
+      "test_main.py": "import pytest\nfrom main import ContactManager\n\ndef test_add_contact():\n    cm = ContactManager()\n    cm.add_contact(\"Alice\", \"123-456-7890\")\n    assert cm.find_contact(\"Alice\") == \"123-456-7890\"\n\ndef test_delete_contact():\n    cm = ContactManager()\n    cm.add_contact(\"Bob\", \"098-765-4321\")\n    assert cm.delete_contact(\"Bob\") is True\n    assert cm.find_contact(\"Bob\") == \"\"\n    assert cm.delete_contact(\"Charlie\") is False\n\ndef test_find_contact():\n    cm = ContactManager()\n    assert cm.find_contact(\"Unknown\") == \"\"\n    cm.add_contact(\"Eve\", \"555-123-4567\")\n    assert cm.find_contact(\"Eve\") == \"555-123-4567\"\n\ndef test_list_contacts():\n    cm = ContactManager()\n    assert cm.list_contacts() == {}\n    cm.add_contact(\"Alice\", \"123-456-7890\")\n    cm.add_contact(\"Bob\", \"098-765-4321\")\n    expected = {\"Alice\": \"123-456-7890\", \"Bob\": \"098-765-4321\"}\n    assert cm.list_contacts() == expected\n\ndef test_empty_list_after_deletion():\n    cm = ContactManager()\n    cm.add_contact(\"Test\", \"111-222-3333\")\n    cm.delete_contact(\"Test\")\n    assert cm.list_contacts() == {}"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 5,
+      "passed_tests": 5,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_r7z96yyy",
+      "total_lines": 96,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_r7z96yyy",
+          "total_lines": 96,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

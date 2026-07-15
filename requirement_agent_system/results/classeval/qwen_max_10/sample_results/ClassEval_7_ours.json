@@ -1,0 +1,250 @@
+{
+  "sample_id": "ClassEval_7",
+  "source": "classeval",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 44.7515,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 15,
+    "passed_tests": 15,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "...............                                                          [100%]\n15 passed in 0.06s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_vhkaxpw8",
+    "total_lines": 100,
+    "repo_mode": false,
+    "failed_test_names": [],
+    "traceback_summary": [],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [],
+    "timeout": false,
+    "returncode": 0
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Simple Class Implementation",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 15,
+        "passed_tests": 15,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "...............                                                          [100%]\n15 passed in 0.06s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_vhkaxpw8",
+        "total_lines": 100,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "Unknown",
+        "suggested_decision": "success",
+        "affected_requirements": [],
+        "evidence": [],
+        "confidence": 1.0
+      },
+      "suggested_decision": "success",
+      "actual_decision": "success",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "Please implement the following Python class-level programming task.\n\nTask ID: ClassEval_7\nClass name: BalancedBrackets\nTarget methods: clear_expr, check_balanced_brackets\n\nRequirements:\n1. Implement the class and all required methods in main.py.\n2. Keep the public class name and method names exactly as specified.\n3. Do not use input() or interactive code.\n4. The implementation must satisfy the given unittest tests.\n5. You may use the listed imports when needed.\n\nAllowed imports:\n(none)\n\nClass skeleton and docstrings:\n```python\nclass BalancedBrackets:\n    \"\"\"\n    This is a class that checks for bracket matching\n    \"\"\"\n\n    def __init__(self, expr):\n        \"\"\"\n        Initializes the class with an expression.\n        :param expr: The expression to check for balanced brackets,str.\n        \"\"\"\n        self.stack = []\n        self.left_brackets = [\"(\", \"{\", \"[\"]\n        self.right_brackets = [\")\", \"}\", \"]\"]\n        self.expr = expr\n\n    def clear_expr(self):\n        \"\"\"\n        Clears the expression of all characters that are not brackets.\n        >>> b = BalancedBrackets(\"a(b)c\")\n        >>> b.clear_expr()\n        >>> b.expr\n        '()'\n\n        \"\"\"\n\n    def check_balanced_brackets(self):\n        \"\"\"\n        Checks if the expression has balanced brackets.\n        :return: True if the expression has balanced brackets, False otherwise.\n        >>> b = BalancedBrackets(\"a(b)c\")\n        >>> b.check_balanced_brackets()\n        True\n\n        \"\"\"\n```\n\nOfficial unittest tests:\n```python\nimport unittest\n\n\nclass BalancedBracketsTestClearExpr(unittest.TestCase):\n    def test_clear_expr(self):\n        b = BalancedBrackets(\"a(b)c\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"()\")\n\n    def test_clear_expr_2(self):\n        b = BalancedBrackets(\"a(b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"(){}\")\n\n    def test_clear_expr_3(self):\n        b = BalancedBrackets(\"[a](b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"[](){}\")\n\n    def test_clear_expr_4(self):\n        b = BalancedBrackets(\"[a(b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"[(){}\")\n\n    def test_clear_expr_5(self):\n        b = BalancedBrackets(\"a(b){c}]\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"(){}]\")\n\n\nclass BalancedBracketsTestCheckBalancedBrackets(unittest.TestCase):\n    def test_check_balanced_brackets(self):\n        b = BalancedBrackets(\"a(b)c\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_check_balanced_brackets_2(self):\n        b = BalancedBrackets(\"a(b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_check_balanced_brackets_3(self):\n        b = BalancedBrackets(\"[a](b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_check_balanced_brackets_4(self):\n        b = BalancedBrackets(\"[a(b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_check_balanced_brackets_5(self):\n        b = BalancedBrackets(\"a(b{c}]\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_check_balanced_brackets_6(self):\n        b = BalancedBrackets(\"a(b{c]]\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_check_balanced_brackets_7(self):\n        b = BalancedBrackets(\"[a)(b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n\nclass BalancedBracketsTestMain(unittest.TestCase):\n    def test_main(self):\n        b = BalancedBrackets(\"a(b)c\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"()\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_main_2(self):\n        b = BalancedBrackets(\"[a(b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"[(){}\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_main_3(self):\n        b = BalancedBrackets(\"a(b{c}]\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"({}]\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n```\n",
+  "raw_result": {
+    "success": true,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "Please implement the following Python class-level programming task.\n\nTask ID: ClassEval_7\nClass name: BalancedBrackets\nTarget methods: clear_expr, check_balanced_brackets\n\nRequirements:\n1. Implement the class and all required methods in main.py.\n2. Keep the public class name and method names exactly as specified.\n3. Do not use input() or interactive code.\n4. The implementation must satisfy the given unittest tests.\n5. You may use the listed imports when needed.\n\nAllowed imports:\n(none)\n\nClass skeleton and docstrings:\n```python\nclass BalancedBrackets:\n    \"\"\"\n    This is a class that checks for bracket matching\n    \"\"\"\n\n    def __init__(self, expr):\n        \"\"\"\n        Initializes the class with an expression.\n        :param expr: The expression to check for balanced brackets,str.\n        \"\"\"\n        self.stack = []\n        self.left_brackets = [\"(\", \"{\", \"[\"]\n        self.right_brackets = [\")\", \"}\", \"]\"]\n        self.expr = expr\n\n    def clear_expr(self):\n        \"\"\"\n        Clears the expression of all characters that are not brackets.\n        >>> b = BalancedBrackets(\"a(b)c\")\n        >>> b.clear_expr()\n        >>> b.expr\n        '()'\n\n        \"\"\"\n\n    def check_balanced_brackets(self):\n        \"\"\"\n        Checks if the expression has balanced brackets.\n        :return: True if the expression has balanced brackets, False otherwise.\n        >>> b = BalancedBrackets(\"a(b)c\")\n        >>> b.check_balanced_brackets()\n        True\n\n        \"\"\"\n```\n\nOfficial unittest tests:\n```python\nimport unittest\n\n\nclass BalancedBracketsTestClearExpr(unittest.TestCase):\n    def test_clear_expr(self):\n        b = BalancedBrackets(\"a(b)c\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"()\")\n\n    def test_clear_expr_2(self):\n        b = BalancedBrackets(\"a(b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"(){}\")\n\n    def test_clear_expr_3(self):\n        b = BalancedBrackets(\"[a](b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"[](){}\")\n\n    def test_clear_expr_4(self):\n        b = BalancedBrackets(\"[a(b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"[(){}\")\n\n    def test_clear_expr_5(self):\n        b = BalancedBrackets(\"a(b){c}]\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"(){}]\")\n\n\nclass BalancedBracketsTestCheckBalancedBrackets(unittest.TestCase):\n    def test_check_balanced_brackets(self):\n        b = BalancedBrackets(\"a(b)c\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_check_balanced_brackets_2(self):\n        b = BalancedBrackets(\"a(b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_check_balanced_brackets_3(self):\n        b = BalancedBrackets(\"[a](b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_check_balanced_brackets_4(self):\n        b = BalancedBrackets(\"[a(b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_check_balanced_brackets_5(self):\n        b = BalancedBrackets(\"a(b{c}]\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_check_balanced_brackets_6(self):\n        b = BalancedBrackets(\"a(b{c]]\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_check_balanced_brackets_7(self):\n        b = BalancedBrackets(\"[a)(b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n\nclass BalancedBracketsTestMain(unittest.TestCase):\n    def test_main(self):\n        b = BalancedBrackets(\"a(b)c\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"()\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_main_2(self):\n        b = BalancedBrackets(\"[a(b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"[(){}\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_main_3(self):\n        b = BalancedBrackets(\"a(b{c}]\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"({}]\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n```\n",
+    "requirement_analysis": {
+      "summary": "Implement a Python class named BalancedBrackets with methods to clear an expression of non-bracket characters and check if the remaining brackets are balanced.",
+      "functional_requirements": [
+        "Implement a class called BalancedBrackets.",
+        "The class should have an __init__ method that initializes with an expression (expr).",
+        "Implement a method clear_expr that removes all non-bracket characters from the expression.",
+        "Implement a method check_balanced_brackets that returns True if the expression has balanced brackets, False otherwise."
+      ],
+      "inputs": [
+        "An expression (expr) as a string containing any characters including brackets."
+      ],
+      "outputs": [
+        "A modified expression (expr) after removing non-bracket characters.",
+        "A boolean value indicating whether the expression has balanced brackets or not."
+      ],
+      "constraints": [
+        "Do not use input() or interactive code.",
+        "The implementation must satisfy the given unittest tests.",
+        "No external imports are allowed."
+      ],
+      "edge_cases": [
+        "Expression with only non-bracket characters.",
+        "Expression with unbalanced brackets.",
+        "Expression with nested and mixed types of brackets.",
+        "Empty expression."
+      ],
+      "testable_points": [
+        "clear_expr correctly removes all non-bracket characters.",
+        "check_balanced_brackets returns True for expressions with balanced brackets.",
+        "check_balanced_brackets returns False for expressions with unbalanced brackets.",
+        "Both methods work correctly on various test cases provided in the unittests."
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "Simple Class Implementation",
+      "description": "Implement the BalancedBrackets class and its methods in a single file, main.py, following the provided specifications. This plan focuses on simplicity and direct implementation of the required functionality.",
+      "architecture": "simple_class_based",
+      "covered_requirements": [
+        "Implement a class called BalancedBrackets.",
+        "The class should have an __init__ method that initializes with an expression (expr).",
+        "Implement a method clear_expr that removes all non-bracket characters from the expression.",
+        "Implement a method check_balanced_brackets that returns True if the expression has balanced brackets, False otherwise."
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class BalancedBrackets:\n    def __init__(self, expr):\n        self.stack = []\n        self.left_brackets = [\"(\", \"{\", \"[\"]\n        self.right_brackets = [\")\", \"}\", \"]\"]\n        self.expr = expr\n\n    def clear_expr(self):\n        self.expr = ''.join([char for char in self.expr if char in self.left_brackets or char in self.right_brackets])\n\n    def check_balanced_brackets(self):\n        for char in self.expr:\n            if char in self.left_brackets:\n                self.stack.append(char)\n            elif char in self.right_brackets:\n                pos = self.right_brackets.index(char)\n                if len(self.stack) > 0 and self.left_brackets[pos] == self.stack[-1]:\n                    self.stack.pop()\n                else:\n                    return False\n        return len(self.stack) == 0",
+      "test_main.py": "import unittest\nfrom main import BalancedBrackets\n\nclass BalancedBracketsTestClearExpr(unittest.TestCase):\n    def test_clear_expr(self):\n        b = BalancedBrackets(\"a(b)c\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"()\")\n\n    def test_clear_expr_2(self):\n        b = BalancedBrackets(\"a(b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"(){}\")\n\n    def test_clear_expr_3(self):\n        b = BalancedBrackets(\"[a](b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"[](){}\")\n\n    def test_clear_expr_4(self):\n        b = BalancedBrackets(\"[a(b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"[(){}\")\n\n    def test_clear_expr_5(self):\n        b = BalancedBrackets(\"a(b){c}]\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"(){}]\")\n\nclass BalancedBracketsTestCheckBalancedBrackets(unittest.TestCase):\n    def test_check_balanced_brackets(self):\n        b = BalancedBrackets(\"a(b)c\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_check_balanced_brackets_2(self):\n        b = BalancedBrackets(\"a(b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_check_balanced_brackets_3(self):\n        b = BalancedBrackets(\"[a](b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_check_balanced_brackets_4(self):\n        b = BalancedBrackets(\"[a(b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_check_balanced_brackets_5(self):\n        b = BalancedBrackets(\"a(b{c}]\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_check_balanced_brackets_6(self):\n        b = BalancedBrackets(\"a(b{c]]\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_check_balanced_brackets_7(self):\n        b = BalancedBrackets(\"[a)(b){c}\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\nclass BalancedBracketsTestMain(unittest.TestCase):\n    def test_main(self):\n        b = BalancedBrackets(\"a(b)c\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"()\")\n        self.assertEqual(b.check_balanced_brackets(), True)\n\n    def test_main_2(self):\n        b = BalancedBrackets(\"[a(b){c}\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"[(){}\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\n    def test_main_3(self):\n        b = BalancedBrackets(\"a(b{c}]\")\n        b.clear_expr()\n        self.assertEqual(b.expr, \"({}]\")\n        self.assertEqual(b.check_balanced_brackets(), False)\n\nif __name__ == '__main__':\n    unittest.main()"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 15,
+      "passed_tests": 15,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "...............                                                          [100%]\n15 passed in 0.06s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_vhkaxpw8",
+      "total_lines": 100,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Simple Class Implementation",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 15,
+          "passed_tests": 15,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...............                                                          [100%]\n15 passed in 0.06s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_vhkaxpw8",
+          "total_lines": 100,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "success",
+          "affected_requirements": [],
+          "evidence": [],
+          "confidence": 1.0
+        },
+        "suggested_decision": "success",
+        "actual_decision": "success",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

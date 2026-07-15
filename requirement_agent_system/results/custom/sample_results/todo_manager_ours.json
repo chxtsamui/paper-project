@@ -1,0 +1,253 @@
+{
+  "sample_id": "todo_manager",
+  "source": "custom",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 57.4919,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 10,
+    "passed_tests": 10,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l3ouzuqa",
+    "total_lines": 179,
+    "repo_mode": false,
+    "failed_test_names": [],
+    "traceback_summary": [],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [],
+    "timeout": false,
+    "returncode": 0
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行 Todo 管理器",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 10,
+        "passed_tests": 10,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l3ouzuqa",
+        "total_lines": 179,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "Unknown",
+        "suggested_decision": "success",
+        "affected_requirements": [],
+        "evidence": [],
+        "confidence": 1.0
+      },
+      "suggested_decision": "success",
+      "actual_decision": "success",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+  "raw_result": {
+    "success": true,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+    "requirement_analysis": {
+      "summary": "实现一个 Todo 管理器，支持基本的任务管理操作。",
+      "functional_requirements": [
+        "支持添加任务",
+        "支持将任务标记为完成",
+        "支持删除任务",
+        "支持列出所有任务"
+      ],
+      "inputs": [
+        "任务描述文本（用于添加任务）",
+        "任务标识符或索引（用于完成和删除任务）"
+      ],
+      "outputs": [
+        "任务列表（包含任务描述和完成状态）",
+        "操作成功或失败的状态反馈"
+      ],
+      "constraints": [
+        "任务描述不能为空",
+        "任务标识符必须有效（存在且未被删除）",
+        "已完成的任务仍可被删除"
+      ],
+      "edge_cases": [
+        "尝试完成或删除不存在的任务",
+        "添加空任务描述",
+        "在空任务列表中执行列出、完成或删除操作",
+        "重复完成同一任务"
+      ],
+      "testable_points": [
+        "验证添加任务后任务列表是否更新",
+        "验证完成任务后其状态是否正确变更",
+        "验证删除任务后任务是否从列表中移除",
+        "验证列出所有任务时是否包含任务状态",
+        "验证对无效任务标识符的操作是否被正确处理",
+        "验证空输入是否被拒绝"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行 Todo 管理器",
+      "description": "使用单个 Python 文件实现一个命令行交互式 Todo 管理器，通过标准输入输出与用户交互，内部使用列表存储任务，每个任务为包含描述和完成状态的字典。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持添加任务",
+        "支持将任务标记为完成",
+        "支持删除任务",
+        "支持列出所有任务"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import sys\n\nclass TodoManager:\n    def __init__(self):\n        self.tasks = []\n\n    def add_task(self, description: str) -> bool:\n        \"\"\"添加任务，描述不能为空。返回操作是否成功。\"\"\"\n        if not description or not description.strip():\n            return False\n        self.tasks.append({\"description\": description.strip(), \"completed\": False})\n        return True\n\n    def complete_task(self, index: int) -> bool:\n        \"\"\"将指定索引的任务标记为完成。索引从1开始。返回操作是否成功。\"\"\"\n        if index < 1 or index > len(self.tasks):\n            return False\n        self.tasks[index - 1][\"completed\"] = True\n        return True\n\n    def delete_task(self, index: int) -> bool:\n        \"\"\"删除指定索引的任务。索引从1开始。返回操作是否成功。\"\"\"\n        if index < 1 or index > len(self.tasks):\n            return False\n        del self.tasks[index - 1]\n        return True\n\n    def list_tasks(self) -> list:\n        \"\"\"返回所有任务的列表，每个任务包含描述和完成状态。\"\"\"\n        return [\n            {\n                \"index\": i + 1,\n                \"description\": task[\"description\"],\n                \"completed\": task[\"completed\"]\n            }\n            for i, task in enumerate(self.tasks)\n        ]\n\n\ndef main():\n    manager = TodoManager()\n    print(\"Todo 管理器启动。可用命令：add <描述>, complete <序号>, delete <序号>, list, quit\")\n    for line in sys.stdin:\n        line = line.strip()\n        if not line:\n            continue\n        parts = line.split(maxsplit=1)\n        command = parts[0].lower()\n        if command == \"quit\":\n            break\n        elif command == \"add\":\n            if len(parts) < 2:\n                print(\"错误：任务描述不能为空\")\n                continue\n            if manager.add_task(parts[1]):\n                print(\"任务已添加\")\n            else:\n                print(\"错误：任务描述不能为空\")\n        elif command == \"complete\":\n            if len(parts) < 2 or not parts[1].isdigit():\n                print(\"错误：请输入有效的任务序号\")\n                continue\n            index = int(parts[1])\n            if manager.complete_task(index):\n                print(f\"任务 {index} 已完成\")\n            else:\n                print(\"错误：任务序号不存在\")\n        elif command == \"delete\":\n            if len(parts) < 2 or not parts[1].isdigit():\n                print(\"错误：请输入有效的任务序号\")\n                continue\n            index = int(parts[1])\n            if manager.delete_task(index):\n                print(f\"任务 {index} 已删除\")\n            else:\n                print(\"错误：任务序号不存在\")\n        elif command == \"list\":\n            tasks = manager.list_tasks()\n            if not tasks:\n                print(\"没有任务\")\n            else:\n                for task in tasks:\n                    status = \"[完成]\" if task[\"completed\"] else \"[未完成]\"\n                    print(f\"{task['index']}. {status} {task['description']}\")\n        else:\n            print(\"未知命令\")\n\n\nif __name__ == \"__main__\":\n    main()",
+      "test_main.py": "import pytest\nfrom main import TodoManager\n\n\ndef test_add_task():\n    manager = TodoManager()\n    assert manager.add_task(\"买牛奶\") is True\n    tasks = manager.list_tasks()\n    assert len(tasks) == 1\n    assert tasks[0][\"description\"] == \"买牛奶\"\n    assert tasks[0][\"completed\"] is False\n\n\ndef test_add_empty_task():\n    manager = TodoManager()\n    assert manager.add_task(\"\") is False\n    assert manager.add_task(\"   \") is False\n    assert len(manager.list_tasks()) == 0\n\n\ndef test_complete_task():\n    manager = TodoManager()\n    manager.add_task(\"买牛奶\")\n    assert manager.complete_task(1) is True\n    tasks = manager.list_tasks()\n    assert tasks[0][\"completed\"] is True\n\n\ndef test_complete_invalid_task():\n    manager = TodoManager()\n    assert manager.complete_task(1) is False\n    manager.add_task(\"买牛奶\")\n    assert manager.complete_task(2) is False\n    assert manager.complete_task(0) is False\n\n\ndef test_delete_task():\n    manager = TodoManager()\n    manager.add_task(\"买牛奶\")\n    manager.add_task(\"遛狗\")\n    assert manager.delete_task(1) is True\n    tasks = manager.list_tasks()\n    assert len(tasks) == 1\n    assert tasks[0][\"description\"] == \"遛狗\"\n\n\ndef test_delete_invalid_task():\n    manager = TodoManager()\n    assert manager.delete_task(1) is False\n    manager.add_task(\"买牛奶\")\n    assert manager.delete_task(2) is False\n    assert manager.delete_task(0) is False\n\n\ndef test_list_tasks():\n    manager = TodoManager()\n    manager.add_task(\"买牛奶\")\n    manager.complete_task(1)\n    manager.add_task(\"遛狗\")\n    tasks = manager.list_tasks()\n    assert len(tasks) == 2\n    assert tasks[0][\"index\"] == 1\n    assert tasks[0][\"description\"] == \"买牛奶\"\n    assert tasks[0][\"completed\"] is True\n    assert tasks[1][\"index\"] == 2\n    assert tasks[1][\"description\"] == \"遛狗\"\n    assert tasks[1][\"completed\"] is False\n\n\ndef test_list_empty():\n    manager = TodoManager()\n    assert manager.list_tasks() == []\n\n\ndef test_complete_same_task_twice():\n    manager = TodoManager()\n    manager.add_task(\"买牛奶\")\n    assert manager.complete_task(1) is True\n    assert manager.complete_task(1) is True  # 重复完成应仍成功\n    tasks = manager.list_tasks()\n    assert tasks[0][\"completed\"] is True\n\n\ndef test_delete_completed_task():\n    manager = TodoManager()\n    manager.add_task(\"买牛奶\")\n    manager.complete_task(1)\n    assert manager.delete_task(1) is True\n    assert len(manager.list_tasks()) == 0"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 10,
+      "passed_tests": 10,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l3ouzuqa",
+      "total_lines": 179,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行 Todo 管理器",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l3ouzuqa",
+          "total_lines": 179,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "success",
+          "affected_requirements": [],
+          "evidence": [],
+          "confidence": 1.0
+        },
+        "suggested_decision": "success",
+        "actual_decision": "success",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

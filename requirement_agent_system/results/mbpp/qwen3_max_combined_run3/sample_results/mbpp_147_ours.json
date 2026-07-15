@@ -1,0 +1,521 @@
+{
+  "sample_id": "mbpp_147",
+  "source": "mbpp",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": true,
+  "total_history_steps": 3,
+  "plans_tried": 1,
+  "repair_count": 2,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 97.9783,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_j_bc_e18",
+    "total_lines": 64,
+    "repo_mode": false,
+    "failed_test_names": [],
+    "traceback_summary": [],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [],
+    "timeout": false,
+    "returncode": 0
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件 CLI 风格函数实现",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 4,
+        "failed_tests": 1,
+        "test_pass_rate": 0.8,
+        "stdout": "..F..                                                                    [100%]\n================================== FAILURES ===================================\n______________________________ test_all_negative ______________________________\n\n    def test_all_negative():\n        # Test with all negative numbers\n>       assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10\nE       assert -7 == -10\nE        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)\n\ntest_main.py:16: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_all_negative - assert -7 == -10\n1 failed, 4 passed in 0.23s\n",
+        "stderr": "",
+        "error_log": "..F..                                                                    [100%]\n================================== FAILURES ===================================\n______________________________ test_all_negative ______________________________\n\n    def test_all_negative():\n        # Test with all negative numbers\n>       assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10\nE       assert -7 == -10\nE        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)\n\ntest_main.py:16: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_all_negative - assert -7 == -10\n1 failed, 4 passed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_upm089zi",
+        "total_lines": 64,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_all_negative"
+        ],
+        "traceback_summary": [
+          "E       assert -7 == -10",
+          "E        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10",
+          "test_main.py:16: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "WrongOutput",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "Some tests pass and failures look localized, so code repair is likely appropriate.",
+        "failure_penalty": 0.15,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_all_negative",
+          "assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10",
+          "test_main.py:16: AssertionError",
+          "E       assert -7 == -10",
+          "E        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)",
+          "failed_tests=1",
+          "test_pass_rate=0.8"
+        ],
+        "confidence": 0.85
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_1",
+      "plan_name": "单文件 CLI 风格函数实现",
+      "initial_score": 1.0,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 4,
+        "failed_tests": 1,
+        "test_pass_rate": 0.8,
+        "stdout": "..F..                                                                    [100%]\n================================== FAILURES ===================================\n______________________________ test_all_negative ______________________________\n\n    def test_all_negative():\n        # Test with all negative numbers\n>       assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10\nE       assert -7 == -10\nE        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)\n\ntest_main.py:16: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_all_negative - assert -7 == -10\n1 failed, 4 passed in 0.23s\n",
+        "stderr": "",
+        "error_log": "..F..                                                                    [100%]\n================================== FAILURES ===================================\n______________________________ test_all_negative ______________________________\n\n    def test_all_negative():\n        # Test with all negative numbers\n>       assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10\nE       assert -7 == -10\nE        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)\n\ntest_main.py:16: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_all_negative - assert -7 == -10\n1 failed, 4 passed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_jjk8psec",
+        "total_lines": 64,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_all_negative"
+        ],
+        "traceback_summary": [
+          "E       assert -7 == -10",
+          "E        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10",
+          "test_main.py:16: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "WrongOutput",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "Some tests pass and failures look localized, so code repair is likely appropriate.",
+        "failure_penalty": 0.15,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_all_negative",
+          "assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10",
+          "test_main.py:16: AssertionError",
+          "E       assert -7 == -10",
+          "E        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)",
+          "failed_tests=1",
+          "test_pass_rate=0.8"
+        ],
+        "confidence": 0.85
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_1",
+      "plan_name": "单文件 CLI 风格函数实现",
+      "initial_score": 1.0,
+      "repair_attempt": 2,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 5,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_j_bc_e18",
+        "total_lines": 64,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "Unknown",
+        "suggested_decision": "success",
+        "affected_requirements": [],
+        "evidence": [],
+        "confidence": 1.0
+      },
+      "suggested_decision": "success",
+      "actual_decision": "success",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the maximum total path sum in the given triangle.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert max_path_sum([[1, 0, 0], [4, 8, 0], [1, 5, 3]], 2, 2) == 14\nassert max_path_sum([[13, 0, 0], [7, 4, 0], [2, 4, 6]], 2, 2) == 24 \nassert max_path_sum([[2, 0, 0], [11, 18, 0], [21, 25, 33]], 2, 2) == 53\n",
+  "raw_result": {
+    "success": true,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to find the maximum total path sum in the given triangle.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert max_path_sum([[1, 0, 0], [4, 8, 0], [1, 5, 3]], 2, 2) == 14\nassert max_path_sum([[13, 0, 0], [7, 4, 0], [2, 4, 6]], 2, 2) == 24 \nassert max_path_sum([[2, 0, 0], [11, 18, 0], [21, 25, 33]], 2, 2) == 53\n",
+    "requirement_analysis": {
+      "summary": "实现一个函数，计算给定三角形从顶部到底部的最大路径和，路径只能移动到下一行相邻位置。",
+      "functional_requirements": [
+        "函数应接收一个表示三角形的二维列表和两个整数参数（行数和列数）",
+        "函数应返回从顶部到底部的最大路径和",
+        "路径移动规则：从位置 (i, j) 只能移动到 (i+1, j) 或 (i+1, j+1)"
+      ],
+      "inputs": [
+        "triangle: List[List[int]] - 表示三角形的二维列表，非活跃位置用0填充",
+        "rows: int - 三角形的有效行数（从0开始计数）",
+        "cols: int - 三角形的最大列数（从0开始计数）"
+      ],
+      "outputs": [
+        "int - 从顶部到底部的最大路径和"
+      ],
+      "constraints": [
+        "不能使用 input() 函数",
+        "不能编写交互式程序",
+        "函数名必须为 max_path_sum",
+        "代码必须能被 pytest 测试",
+        "输入三角形使用0填充非活跃位置"
+      ],
+      "edge_cases": [
+        "空三角形或全零三角形",
+        "只有一行的三角形",
+        "所有元素为负数的三角形",
+        "rows 或 cols 为0的情况",
+        "三角形数据与 rows/cols 参数不一致的情况"
+      ],
+      "testable_points": [
+        "验证函数对给定测试用例返回正确结果",
+        "验证单行三角形的处理",
+        "验证全负数三角形的最大路径和计算",
+        "验证不同大小三角形的处理",
+        "验证函数对边界索引的正确处理"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件 CLI 风格函数实现",
+      "description": "在单个 Python 文件中直接定义 max_path_sum 函数，使用自底向上的动态规划方法计算最大路径和。不包含任何额外逻辑或类结构，便于 pytest 直接导入和测试。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "函数应接收一个表示三角形的二维列表和两个整数参数（行数和列数）",
+        "函数应返回从顶部到底部的最大路径和",
+        "路径移动规则：从位置 (i, j) 只能移动到 (i+1, j) 或 (i+1, j+1)",
+        "不能使用 input() 函数",
+        "不能编写交互式程序",
+        "函数名必须为 max_path_sum",
+        "代码必须能被 pytest 测试"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "def max_path_sum(triangle, rows, cols):\n    \"\"\"\n    Calculate the maximum path sum from top to bottom of a triangle.\n    \n    Args:\n        triangle: List[List[int]] - A 2D list representing the triangle with 0 padding\n        rows: int - Number of valid rows (0-indexed)\n        cols: int - Maximum number of columns (0-indexed)\n        \n    Returns:\n        int - Maximum path sum from top to bottom\n    \"\"\"\n    # Handle edge cases\n    if rows < 0 or cols < 0 or not triangle or not triangle[0]:\n        return 0\n    \n    # Create a copy of the triangle to avoid modifying the original\n    dp = [row[:] for row in triangle]\n    \n    # Start from the second row (index 1) and work downwards\n    for i in range(1, rows + 1):\n        for j in range(i + 1):  # In a triangle, row i has i+1 elements\n            if j == 0:\n                # Leftmost element can only come from the leftmost element above\n                dp[i][j] += dp[i-1][j]\n            elif j == i:\n                # Rightmost element can only come from the rightmost element above\n                dp[i][j] += dp[i-1][j-1]\n            else:\n                # Middle elements can come from either parent\n                dp[i][j] += max(dp[i-1][j-1], dp[i-1][j])\n    \n    # Return the maximum value in the last row (only consider valid positions)\n    return max(dp[rows][:rows+1])\n\nif __name__ == \"__main__\":\n    # Example usage\n    pass",
+      "test_main.py": "from main import max_path_sum\n\ndef test_given_test_cases():\n    # Test cases provided in the requirements\n    assert max_path_sum([[1, 0, 0], [4, 8, 0], [1, 5, 3]], 2, 2) == 14\n    assert max_path_sum([[13, 0, 0], [7, 4, 0], [2, 4, 6]], 2, 2) == 24 \n    assert max_path_sum([[2, 0, 0], [11, 18, 0], [21, 25, 33]], 2, 2) == 53\n\ndef test_single_row():\n    # Test with only one row\n    assert max_path_sum([[5, 0, 0]], 0, 0) == 5\n    assert max_path_sum([[-3, 0, 0]], 0, 0) == -3\n\ndef test_all_negative():\n    # Test with all negative numbers\n    assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -7\n\ndef test_different_sizes():\n    # Test with different triangle sizes\n    assert max_path_sum([[1, 0, 0, 0], [2, 3, 0, 0], [4, 5, 6, 0], [7, 8, 9, 10]], 3, 3) == 20\n\ndef test_edge_cases():\n    # Test edge cases\n    assert max_path_sum([], -1, -1) == 0\n    assert max_path_sum([[]], 0, 0) == 0\n    assert max_path_sum([[0, 0, 0], [0, 0, 0], [0, 0, 0]], 2, 2) == 0"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 5,
+      "passed_tests": 5,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_j_bc_e18",
+      "total_lines": 64,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 风格函数实现",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 4,
+          "failed_tests": 1,
+          "test_pass_rate": 0.8,
+          "stdout": "..F..                                                                    [100%]\n================================== FAILURES ===================================\n______________________________ test_all_negative ______________________________\n\n    def test_all_negative():\n        # Test with all negative numbers\n>       assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10\nE       assert -7 == -10\nE        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)\n\ntest_main.py:16: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_all_negative - assert -7 == -10\n1 failed, 4 passed in 0.23s\n",
+          "stderr": "",
+          "error_log": "..F..                                                                    [100%]\n================================== FAILURES ===================================\n______________________________ test_all_negative ______________________________\n\n    def test_all_negative():\n        # Test with all negative numbers\n>       assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10\nE       assert -7 == -10\nE        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)\n\ntest_main.py:16: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_all_negative - assert -7 == -10\n1 failed, 4 passed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_upm089zi",
+          "total_lines": 64,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_all_negative"
+          ],
+          "traceback_summary": [
+            "E       assert -7 == -10",
+            "E        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10",
+            "test_main.py:16: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "WrongOutput",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "Some tests pass and failures look localized, so code repair is likely appropriate.",
+          "failure_penalty": 0.15,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_all_negative",
+            "assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10",
+            "test_main.py:16: AssertionError",
+            "E       assert -7 == -10",
+            "E        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)",
+            "failed_tests=1",
+            "test_pass_rate=0.8"
+          ],
+          "confidence": 0.85
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 风格函数实现",
+        "initial_score": 1.0,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 4,
+          "failed_tests": 1,
+          "test_pass_rate": 0.8,
+          "stdout": "..F..                                                                    [100%]\n================================== FAILURES ===================================\n______________________________ test_all_negative ______________________________\n\n    def test_all_negative():\n        # Test with all negative numbers\n>       assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10\nE       assert -7 == -10\nE        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)\n\ntest_main.py:16: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_all_negative - assert -7 == -10\n1 failed, 4 passed in 0.23s\n",
+          "stderr": "",
+          "error_log": "..F..                                                                    [100%]\n================================== FAILURES ===================================\n______________________________ test_all_negative ______________________________\n\n    def test_all_negative():\n        # Test with all negative numbers\n>       assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10\nE       assert -7 == -10\nE        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)\n\ntest_main.py:16: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_all_negative - assert -7 == -10\n1 failed, 4 passed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_jjk8psec",
+          "total_lines": 64,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_all_negative"
+          ],
+          "traceback_summary": [
+            "E       assert -7 == -10",
+            "E        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10",
+            "test_main.py:16: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "WrongOutput",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "Some tests pass and failures look localized, so code repair is likely appropriate.",
+          "failure_penalty": 0.15,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_all_negative",
+            "assert max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2) == -10",
+            "test_main.py:16: AssertionError",
+            "E       assert -7 == -10",
+            "E        +  where -7 = max_path_sum([[-1, 0, 0], [-2, -3, 0], [-4, -5, -6]], 2, 2)",
+            "failed_tests=1",
+            "test_pass_rate=0.8"
+          ],
+          "confidence": 0.85
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 风格函数实现",
+        "initial_score": 1.0,
+        "repair_attempt": 2,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_j_bc_e18",
+          "total_lines": 64,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "success",
+          "affected_requirements": [],
+          "evidence": [],
+          "confidence": 1.0
+        },
+        "suggested_decision": "success",
+        "actual_decision": "success",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

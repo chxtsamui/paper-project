@@ -1,0 +1,47 @@
+[
+  {
+    "method": "DeepSeek-v4Pro-60",
+    "total_samples": 60,
+    "success_count": 59,
+    "success_rate": 0.9833,
+    "avg_test_pass_rate": 0.9833,
+    "avg_plans_tried": 1.05,
+    "avg_repair_count": 0.0833,
+    "avg_switch_count": 0.0667,
+    "avg_runtime_seconds": 93.3853,
+    "error_source_distribution": {
+      "Implementation-level Error": 68
+    },
+    "error_type_distribution": {
+      "WrongOutput": 5,
+      "None": 59,
+      "Timeout": 4
+    },
+    "suggested_decision_distribution": {
+      "repair_code": 5,
+      "success": 59,
+      "switch_plan": 4
+    },
+    "decision_distribution": {
+      "repair": 5,
+      "success": 59,
+      "switch_plan": 4
+    },
+    "severity_distribution": {
+      "small": 64,
+      "large": 4
+    },
+    "avg_confidence": 0.986,
+    "repair_code_suggested_count": 5,
+    "switch_plan_suggested_count": 4,
+    "regenerate_tests_suggested_count": 0,
+    "timeout_count": 2,
+    "missing_symbols_count": 0,
+    "avg_history_steps": 1.1333,
+    "memory_record_count": 4,
+    "memory_hit_count": 0,
+    "avg_memory_hits_per_sample": 0.0,
+    "avg_failure_penalty": 0.0258,
+    "avg_memory_penalty": 0.0
+  }
+]

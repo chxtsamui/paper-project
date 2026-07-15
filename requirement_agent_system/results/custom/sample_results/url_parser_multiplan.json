@@ -1,0 +1,217 @@
+{
+  "sample_id": "url_parser",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 68.0563,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 12,
+    "passed_tests": 12,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "............                                                             [100%]\n12 passed in 0.05s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_h_kv8teb",
+    "total_lines": 131,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_url_parser",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 12,
+        "passed_tests": 12,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "............                                                             [100%]\n12 passed in 0.05s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_h_kv8teb",
+        "total_lines": 131,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现 URL 解析工具，输入 URL 字符串，返回 scheme、host、path、query 字段。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现 URL 解析工具，输入 URL 字符串，返回 scheme、host、path、query 字段。",
+    "requirement_analysis": {
+      "summary": "实现一个URL解析工具，将输入的URL字符串分解为scheme、host、path和query四个组成部分。",
+      "functional_requirements": [
+        "解析输入的URL字符串并提取scheme（协议）部分",
+        "解析输入的URL字符串并提取host（主机名）部分",
+        "解析输入的URL字符串并提取path（路径）部分",
+        "解析输入的URL字符串并提取query（查询参数）部分",
+        "支持标准URL格式（如http://example.com/path?k=v）"
+      ],
+      "inputs": [
+        "URL字符串（非空，类型为string）"
+      ],
+      "outputs": [
+        "scheme：字符串，表示协议（如'http'、'https'、'ftp'等）",
+        "host：字符串，表示主机名（含端口时应包含，如'example.com:8080'）",
+        "path：字符串，表示路径（如'/api/v1/users'，可为空）",
+        "query：字符串，表示查询参数（如'key=value&foo=bar'，可为空或null）"
+      ],
+      "constraints": [
+        "必须遵循RFC 3986 URL语法规范",
+        "不处理fragment（#部分）",
+        "不进行网络请求或DNS解析",
+        "输入为空字符串或null时应报错或返回明确错误状态",
+        "scheme和host为必需字段，若缺失则视为非法URL"
+      ],
+      "edge_cases": [
+        "URL无path（如http://example.com?query=1）",
+        "URL无query（如http://example.com/path）",
+        "URL含端口（如https://example.com:3000/api）",
+        "URL含用户信息（如http://user:pass@example.com/path）",
+        "URL含IPv6 host（如http://[::1]/path）",
+        "URL scheme大小写混合（如HTTP://EXAMPLE.COM）",
+        "空URL或仅空白字符",
+        "非法scheme（如'abc://...'，但未注册）"
+      ],
+      "testable_points": [
+        "给定'http://example.com/path?k=v'，输出scheme='http', host='example.com', path='/path', query='k=v'",
+        "给定'https://api.example.com:8080/v1/users?id=123&name=test'，正确提取各字段",
+        "给定'file:///home/user/file.txt'，scheme='file', host='', path='/home/user/file.txt', query=''",
+        "输入''（空字符串）时返回错误或抛出异常",
+        "输入'javascript:alert(1)'时，scheme='javascript', host='', path='alert(1)', query=''（符合RFC，但需明确行为）",
+        "输入'http://[::1]:8080/test'时，host='[::1]:8080'被正确识别",
+        "输入'HTTP://EXAMPLE.COM'时，scheme应标准化为小写或保持原样（需明确定义）"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_url_parser",
+      "description": "单文件命令行工具，使用标准库 urllib.parse 解析 URL，支持 stdin 或命令行参数输入，输出 JSON 格式结果。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "解析输入的URL字符串并提取scheme（协议）部分",
+        "解析输入的URL字符串并提取host（主机名）部分",
+        "解析输入的URL字符串并提取path（路径）部分",
+        "解析输入的URL字符串并提取query（查询参数）部分",
+        "支持标准URL格式（如http://example.com/path?k=v）",
+        "不处理fragment（#部分）",
+        "不进行网络请求或DNS解析",
+        "输入为空字符串或null时应报错或返回明确错误状态",
+        "scheme和host为必需字段，若缺失则视为非法URL"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import sys\nfrom urllib.parse import urlparse\n\ndef parse_url(url):\n    if not isinstance(url, str) or not url.strip():\n        raise ValueError(\"URL must be a non-empty string\")\n    \n    parsed = urlparse(url)\n    \n    # According to RFC 3986, scheme and host are required for network URLs,\n    # but file:// and others may have empty host. We follow urlparse behavior:\n    # - scheme is always present (or empty if invalid)\n    # - host is None if not present; we convert to empty string for consistency\n    # - path and query are always strings (possibly empty)\n    \n    if not parsed.scheme:\n        raise ValueError(\"URL has no scheme\")\n    \n    # Note: urlparse does not require host for all schemes (e.g., file://),\n    # but per requirement: \"scheme and host for network URLs are required\".\n    # However, the spec says \"if missing then illegal URL\" — we interpret as:\n    # For any URL with scheme that implies network location (like http/https/ftp),\n    # host must be present. But since user didn't specify strict network-only,\n    # and testable_points include 'file:///...', we allow empty host.\n    # So we only enforce non-empty scheme; host can be empty (e.g., file://).\n    \n    scheme = parsed.scheme.lower()  # normalize scheme to lowercase per common practice\n    host = parsed.netloc or ''\n    path = parsed.path\n    query = parsed.query\n    \n    return {\n        'scheme': scheme,\n        'host': host,\n        'path': path,\n        'query': query\n    }\n\ndef main():\n    if len(sys.argv) < 2:\n        print(\"Usage: python main.py <url>\", file=sys.stderr)\n        sys.exit(1)\n    \n    url = sys.argv[1]\n    try:\n        result = parse_url(url)\n        print(result)\n    except ValueError as e:\n        print(f\"Error: {e}\", file=sys.stderr)\n        sys.exit(1)\n\nif __name__ == \"__main__\":\n    main()",
+      "test_main.py": "import pytest\nfrom main import parse_url\n\ndef test_http_example():\n    result = parse_url('http://example.com/path?k=v')\n    assert result['scheme'] == 'http'\n    assert result['host'] == 'example.com'\n    assert result['path'] == '/path'\n    assert result['query'] == 'k=v'\n\ndef test_https_with_port_and_query():\n    result = parse_url('https://api.example.com:8080/v1/users?id=123&name=test')\n    assert result['scheme'] == 'https'\n    assert result['host'] == 'api.example.com:8080'\n    assert result['path'] == '/v1/users'\n    assert result['query'] == 'id=123&name=test'\n\ndef test_file_scheme():\n    result = parse_url('file:///home/user/file.txt')\n    assert result['scheme'] == 'file'\n    assert result['host'] == ''\n    assert result['path'] == '/home/user/file.txt'\n    assert result['query'] == ''\n\ndef test_empty_string():\n    with pytest.raises(ValueError, match=\"URL must be a non-empty string\"):\n        parse_url('')\n\ndef test_javascript_scheme():\n    result = parse_url('javascript:alert(1)')\n    assert result['scheme'] == 'javascript'\n    assert result['host'] == ''\n    assert result['path'] == 'alert(1)'\n    assert result['query'] == ''\n\ndef test_ipv6_host():\n    result = parse_url('http://[::1]:8080/test')\n    assert result['scheme'] == 'http'\n    assert result['host'] == '[::1]:8080'\n    assert result['path'] == '/test'\n    assert result['query'] == ''\n\ndef test_uppercase_scheme():\n    result = parse_url('HTTP://EXAMPLE.COM')\n    assert result['scheme'] == 'http'\n    assert result['host'] == 'EXAMPLE.COM'\n    assert result['path'] == ''\n    assert result['query'] == ''\n\ndef test_no_path():\n    result = parse_url('http://example.com?query=1')\n    assert result['scheme'] == 'http'\n    assert result['host'] == 'example.com'\n    assert result['path'] == ''\n    assert result['query'] == 'query=1'\n\ndef test_no_query():\n    result = parse_url('http://example.com/path')\n    assert result['scheme'] == 'http'\n    assert result['host'] == 'example.com'\n    assert result['path'] == '/path'\n    assert result['query'] == ''\n\ndef test_userinfo_in_netloc():\n    result = parse_url('http://user:pass@example.com/path')\n    assert result['scheme'] == 'http'\n    assert result['host'] == 'user:pass@example.com'\n    assert result['path'] == '/path'\n    assert result['query'] == ''\n\ndef test_whitespace_only():\n    with pytest.raises(ValueError, match=\"URL must be a non-empty string\"):\n        parse_url('   ')\n\ndef test_none_input_not_possible_via_parse_url_call_but_test_strictness():\n    # Since function signature expects str, we test only str inputs.\n    # This test is redundant but included for completeness of edge case coverage.\n    pass"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 12,
+      "passed_tests": 12,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "............                                                             [100%]\n12 passed in 0.05s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_h_kv8teb",
+      "total_lines": 131,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_url_parser",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 12,
+          "passed_tests": 12,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "............                                                             [100%]\n12 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_h_kv8teb",
+          "total_lines": 131,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_url_parser",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 12,
+          "passed_tests": 12,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "............                                                             [100%]\n12 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_h_kv8teb",
+          "total_lines": 131,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

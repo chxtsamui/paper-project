@@ -1,0 +1,469 @@
+{
+  "sample_id": "mbpp_34",
+  "source": "mbpp",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": false,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "IncompleteImplementation",
+  "runtime_seconds": 60.3325,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert find_missing([1,2,3,5],4) == 4\nE       assert -1 == 4\nE        +  where -1 = find_missing([1, 2, 3, 5], 4)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert -1 == 4\n1 failed in 0.22s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert find_missing([1,2,3,5],4) == 4\nE       assert -1 == 4\nE        +  where -1 = find_missing([1, 2, 3, 5], 4)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert -1 == 4\n1 failed in 0.22s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3nvmzms2",
+    "total_lines": 28,
+    "repo_mode": false,
+    "failed_test_names": [
+      "test_given_cases"
+    ],
+    "traceback_summary": [
+      "E       assert -1 == 4",
+      "E        +  where -1 = find_missing([1, 2, 3, 5], 4)"
+    ],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [
+      "assert find_missing([1,2,3,5],4) == 4",
+      "test_main.py:5: AssertionError"
+    ],
+    "timeout": false,
+    "returncode": 1,
+    "final_score": 0.0323
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Single File Module",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert find_missing([1,2,3,5],4) == 4\nE       assert -1 == 4\nE        +  where -1 = find_missing([1, 2, 3, 5], 4)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert -1 == 4\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert find_missing([1,2,3,5],4) == 4\nE       assert -1 == 4\nE        +  where -1 = find_missing([1, 2, 3, 5], 4)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert -1 == 4\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3nvmzms2",
+        "total_lines": 28,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       assert -1 == 4",
+          "E        +  where -1 = find_missing([1, 2, 3, 5], 4)"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert find_missing([1,2,3,5],4) == 4",
+          "test_main.py:5: AssertionError"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.3,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "assert find_missing([1,2,3,5],4) == 4",
+          "test_main.py:5: AssertionError",
+          "E       assert -1 == 4",
+          "E        +  where -1 = find_missing([1, 2, 3, 5], 4)",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "Simple Class Based Solution",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:4: in <module>\n    assert find_missing([1,2,3,5],4) == 4\nE   assert -1 == 4\nE    +  where -1 = <function find_missing at 0x0000016ADFE91D00>([1, 2, 3, 5], 4)\n=========================== short test summary info ===========================\nERROR test_main.py - assert -1 == 4\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.69s\n",
+        "stderr": "",
+        "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:4: in <module>\n    assert find_missing([1,2,3,5],4) == 4\nE   assert -1 == 4\nE    +  where -1 = <function find_missing at 0x0000016ADFE91D00>([1, 2, 3, 5], 4)\n=========================== short test summary info ===========================\nERROR test_main.py - assert -1 == 4\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.69s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d0lamauf",
+        "total_lines": 33,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [
+          "E   assert -1 == 4",
+          "E    +  where -1 = <function find_missing at 0x0000016ADFE91D00>([1, 2, 3, 5], 4)"
+        ],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert find_missing([1,2,3,5],4) == 4"
+        ],
+        "timeout": false,
+        "returncode": 2
+      },
+      "error_analysis": {
+        "error_type": "IncompleteImplementation",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "failure_penalty": 0.3,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "responsible_stage": "DevelopmentStrategyAgent",
+        "suggested_decision": "switch_plan",
+        "affected_requirements": [],
+        "evidence": [
+          "assert find_missing([1,2,3,5],4) == 4",
+          "E   assert -1 == 4",
+          "E    +  where -1 = <function find_missing at 0x0000016ADFE91D00>([1, 2, 3, 5], 4)",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.8
+      },
+      "suggested_decision": "switch_plan",
+      "actual_decision": "switch_plan",
+      "mapped_decision": null,
+      "error_source": "Planning-level Error",
+      "severity": "large",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the missing number in a sorted array.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert find_missing([1,2,3,5],4) == 4\nassert find_missing([1,3,4,5],4) == 2\nassert find_missing([1,2,3,5,6,7],5) == 4\n",
+  "raw_result": {
+    "success": false,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the missing number in a sorted array.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert find_missing([1,2,3,5],4) == 4\nassert find_missing([1,3,4,5],4) == 2\nassert find_missing([1,2,3,5,6,7],5) == 4\n",
+    "requirement_analysis": {
+      "summary": "Given a sorted list of integers from 1 to n with exactly one missing number, and the value n, return the missing number.",
+      "functional_requirements": [
+        "The function must accept two parameters: an array of integers and an integer n.",
+        "The array is sorted in ascending order and contains n-1 distinct integers from the range 1 to n.",
+        "The function must identify and return the single missing integer from the range."
+      ],
+      "inputs": [
+        "arr: List[int] - a sorted list of distinct integers, length n-1, containing values from 1 to n except one missing number.",
+        "n: int - the expected maximum number in the full sequence (the sequence should be 1..n)."
+      ],
+      "outputs": [
+        "int - the missing integer from the range 1..n."
+      ],
+      "constraints": [
+        "Do not use input() or any interactive I/O.",
+        "The function must be named 'find_missing' and match the given test assertions.",
+        "The code must be testable with pytest.",
+        "The input array is guaranteed to be sorted in ascending order.",
+        "n is a positive integer, n >= 1.",
+        "The array length is exactly n-1.",
+        "The array contains no duplicates and all elements are within 1..n."
+      ],
+      "edge_cases": [
+        "Missing number is 1: e.g., arr=[2,3,4,5], n=5 -> return 1",
+        "Missing number is n: e.g., arr=[1,2,3,4], n=5 -> return 5",
+        "n=1: array is empty, missing number is 1",
+        "n=2: array of length 1, missing either 1 or 2",
+        "Array length is 1 and arr=[1], n=2 -> return 2",
+        "Array length is 1 and arr=[2], n=2 -> return 1 (though sorted, still valid)"
+      ],
+      "testable_points": [
+        "Test missing number in the middle (given test cases).",
+        "Test missing number is 1.",
+        "Test missing number is n.",
+        "Test with n=1 (empty array).",
+        "Test with n=2 and array [1] or [2].",
+        "Verify the function returns correct integer type."
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "Single File Module",
+      "description": "Implement the find_missing function in a single Python file. The function calculates the expected sum of numbers from 1 to n and subtracts the sum of the given array to find the missing number. Handles all edge cases and is directly importable by pytest.",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "Function accepts an array and integer n",
+        "Returns the missing integer from the range 1..n",
+        "Handles missing number at the beginning, middle, or end",
+        "Handles minimal n cases (n=1, n=2)",
+        "Code is directly testable with pytest"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "def find_missing(arr, n):\n    \"\"\"\n    Returns the missing number in a sorted array of distinct integers from 1 to n,\n    where exactly one number is missing.\n    \"\"\"\n    expected_sum = n * (n + 1) // 2\n    actual_sum = sum(arr)\n    return expected_sum - actual_sum\n\nif __name__ == \"__main__\":\n    # Simple test run when executed directly (not via pytest)\n    test_cases = [\n        ([1, 2, 3, 5], 4, 4),\n        ([1, 3, 4, 5], 4, 2),\n        ([1, 2, 3, 5, 6, 7], 5, 4),\n    ]\n    for arr, n, expected in test_cases:\n        result = find_missing(arr, n)\n        print(f\"find_missing({arr}, {n}) = {result} (expected {expected})\")\n        assert result == expected, f\"Test failed: {result} != {expected}\"\n    print(\"All tests passed.\")\n",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert find_missing([1,2,3,5],4) == 4\n    assert find_missing([1,3,4,5],4) == 2\n    assert find_missing([1,2,3,5,6,7],5) == 4\n"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert find_missing([1,2,3,5],4) == 4\nE       assert -1 == 4\nE        +  where -1 = find_missing([1, 2, 3, 5], 4)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert -1 == 4\n1 failed in 0.22s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert find_missing([1,2,3,5],4) == 4\nE       assert -1 == 4\nE        +  where -1 = find_missing([1, 2, 3, 5], 4)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert -1 == 4\n1 failed in 0.22s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3nvmzms2",
+      "total_lines": 28,
+      "repo_mode": false,
+      "failed_test_names": [
+        "test_given_cases"
+      ],
+      "traceback_summary": [
+        "E       assert -1 == 4",
+        "E        +  where -1 = find_missing([1, 2, 3, 5], 4)"
+      ],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [
+        "assert find_missing([1,2,3,5],4) == 4",
+        "test_main.py:5: AssertionError"
+      ],
+      "timeout": false,
+      "returncode": 1,
+      "final_score": 0.0323
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single File Module",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert find_missing([1,2,3,5],4) == 4\nE       assert -1 == 4\nE        +  where -1 = find_missing([1, 2, 3, 5], 4)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert -1 == 4\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert find_missing([1,2,3,5],4) == 4\nE       assert -1 == 4\nE        +  where -1 = find_missing([1, 2, 3, 5], 4)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert -1 == 4\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3nvmzms2",
+          "total_lines": 28,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       assert -1 == 4",
+            "E        +  where -1 = find_missing([1, 2, 3, 5], 4)"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert find_missing([1,2,3,5],4) == 4",
+            "test_main.py:5: AssertionError"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.3,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "assert find_missing([1,2,3,5],4) == 4",
+            "test_main.py:5: AssertionError",
+            "E       assert -1 == 4",
+            "E        +  where -1 = find_missing([1, 2, 3, 5], 4)",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "Simple Class Based Solution",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:4: in <module>\n    assert find_missing([1,2,3,5],4) == 4\nE   assert -1 == 4\nE    +  where -1 = <function find_missing at 0x0000016ADFE91D00>([1, 2, 3, 5], 4)\n=========================== short test summary info ===========================\nERROR test_main.py - assert -1 == 4\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.69s\n",
+          "stderr": "",
+          "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:4: in <module>\n    assert find_missing([1,2,3,5],4) == 4\nE   assert -1 == 4\nE    +  where -1 = <function find_missing at 0x0000016ADFE91D00>([1, 2, 3, 5], 4)\n=========================== short test summary info ===========================\nERROR test_main.py - assert -1 == 4\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.69s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d0lamauf",
+          "total_lines": 33,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [
+            "E   assert -1 == 4",
+            "E    +  where -1 = <function find_missing at 0x0000016ADFE91D00>([1, 2, 3, 5], 4)"
+          ],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert find_missing([1,2,3,5],4) == 4"
+          ],
+          "timeout": false,
+          "returncode": 2
+        },
+        "error_analysis": {
+          "error_type": "IncompleteImplementation",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+          "failure_penalty": 0.3,
+          "error_source": "Planning-level Error",
+          "severity": "large",
+          "responsible_stage": "DevelopmentStrategyAgent",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "assert find_missing([1,2,3,5],4) == 4",
+            "E   assert -1 == 4",
+            "E    +  where -1 = <function find_missing at 0x0000016ADFE91D00>([1, 2, 3, 5], 4)",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.8
+        },
+        "suggested_decision": "switch_plan",
+        "actual_decision": "switch_plan",
+        "mapped_decision": null,
+        "error_source": "Planning-level Error",
+        "severity": "large",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "memory_id": "mem_032",
+        "task_type": "unknown",
+        "requirement_summary": "Given a sorted list of integers from 1 to n with exactly one missing number, and the value n, return the missing number.",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "Single File Module",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting single_file_cli.",
+        "penalty": 0.3,
+        "created_at": "2026-07-06T04:27:41.085664+00:00",
+        "repo_mode": false
+      },
+      {
+        "memory_id": "mem_033",
+        "task_type": "unknown",
+        "requirement_summary": "Given a sorted list of integers from 1 to n with exactly one missing number, and the value n, return the missing number.",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "Simple Class Based Solution",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_source": "Planning-level Error",
+        "error_type": "IncompleteImplementation",
+        "severity": "large",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+        "lesson": "For unknown tasks, verify requirement coverage before selecting simple_class_based.",
+        "penalty": 0.3,
+        "created_at": "2026-07-06T04:27:58.169130+00:00",
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

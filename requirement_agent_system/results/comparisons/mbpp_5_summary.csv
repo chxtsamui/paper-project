@@ -1,0 +1,4 @@
+method,total_samples,success_count,success_rate,avg_test_pass_rate,avg_plans_tried,avg_repair_count,avg_switch_count,avg_runtime_seconds,avg_history_steps
+Direct,5,4,0.8,0.8,1.0,0.0,0.0,29.7817,1.0
+MultiPlan,5,4,0.8,0.8,1.2,0.0,0.4,128.23,1.2
+Ours,5,4,0.8,0.8,1.4,0.0,0.6,155.1977,1.4

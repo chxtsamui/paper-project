@@ -1,0 +1,2 @@
+"""Contact project package."""
+

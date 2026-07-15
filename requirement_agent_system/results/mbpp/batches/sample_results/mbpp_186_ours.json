@@ -1,0 +1,242 @@
+{
+  "sample_id": "mbpp_186",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": true,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 1,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 51.0829,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_xz5z4l14",
+    "total_lines": 20,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "initial_score": 0.705,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert check_literals('The quick brown fox jumps over the lazy dog.',['fox']) == 'Matched!'\n               ^^^^^^^^^^^^^^\nE       NameError: name 'check_literals' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'check_literals' is n...\n1 failed in 0.21s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert check_literals('The quick brown fox jumps over the lazy dog.',['fox']) == 'Matched!'\n               ^^^^^^^^^^^^^^\nE       NameError: name 'check_literals' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'check_literals' is n...\n1 failed in 0.21s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_dnaygmfa",
+        "total_lines": 22,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "NameError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.1
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_xz5z4l14",
+        "total_lines": 20,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to search some literals strings in a string by using regex.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert check_literals('The quick brown fox jumps over the lazy dog.',['fox']) == 'Matched!'\nassert check_literals('The quick brown fox jumps over the lazy dog.',['horse']) == 'Not Matched!'\nassert check_literals('The quick brown fox jumps over the lazy dog.',['lazy']) == 'Matched!'\n",
+  "raw_result": {
+    "success": true,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to search some literals strings in a string by using regex.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert check_literals('The quick brown fox jumps over the lazy dog.',['fox']) == 'Matched!'\nassert check_literals('The quick brown fox jumps over the lazy dog.',['horse']) == 'Not Matched!'\nassert check_literals('The quick brown fox jumps over the lazy dog.',['lazy']) == 'Matched!'\n",
+    "requirement_analysis": {
+      "summary": "实现一个使用正则表达式在字符串中搜索特定字面量字符串的函数。",
+      "functional_requirements": [
+        "函数需要能够接收两个参数：一个待搜索的字符串和一个包含多个搜索项的列表。",
+        "对于每个搜索项，如果它存在于待搜索的字符串中，则返回'Matched!'；否则返回'Not Matched!'。"
+      ],
+      "inputs": [
+        "一个字符串（待搜索的内容）",
+        "一个字符串列表（要查找的字面量字符串集合）"
+      ],
+      "outputs": [
+        "根据是否找到所有指定的字面量字符串返回'Matched!'或'Not Matched!'"
+      ],
+      "constraints": [
+        "函数名必须是check_literals。",
+        "不能使用input()函数。",
+        "程序不应具有交互性。",
+        "代码需兼容pytest测试框架。"
+      ],
+      "edge_cases": [
+        "当提供的搜索列表为空时的行为。",
+        "当待搜索字符串为空时的行为。",
+        "当搜索列表中的元素不是字符串类型时的行为。"
+      ],
+      "testable_points": [
+        "给定的测试用例能正确通过。",
+        "处理空字符串作为输入的能力。",
+        "处理空列表作为第二个参数的情况。",
+        "确保非字符串类型的搜索项被妥善处理。"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "description": "将所有功能封装在一个Python文件中，直接实现check_literals函数。此方案简单、易于测试且风险较低。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "实现满足需求的核心函数",
+        "函数名和参数必须符合给定测试用例",
+        "不要写 input()",
+        "不要写交互式程序",
+        "代码需要能被 pytest 测试"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.35,
+      "initial_score": 0.65
+    },
+    "final_files": {
+      "main.py": "import re\n\ndef check_literals(s, literals):\n    if not isinstance(s, str) or not all(isinstance(item, str) for item in literals):\n        raise ValueError('All inputs must be of string type')\n    \n    for literal in literals:\n        if re.search(re.escape(literal), s):\n            return 'Matched!'\n    return 'Not Matched!'\n\nif __name__ == \"__main__\":\n    print(check_literals('The quick brown fox jumps over the lazy dog.', ['fox']))",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert check_literals('The quick brown fox jumps over the lazy dog.',['fox']) == 'Matched!'\n    assert check_literals('The quick brown fox jumps over the lazy dog.',['horse']) == 'Not Matched!'\n    assert check_literals('The quick brown fox jumps over the lazy dog.',['lazy']) == 'Matched!'\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_xz5z4l14",
+      "total_lines": 20,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 0.705,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert check_literals('The quick brown fox jumps over the lazy dog.',['fox']) == 'Matched!'\n               ^^^^^^^^^^^^^^\nE       NameError: name 'check_literals' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'check_literals' is n...\n1 failed in 0.21s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert check_literals('The quick brown fox jumps over the lazy dog.',['fox']) == 'Matched!'\n               ^^^^^^^^^^^^^^\nE       NameError: name 'check_literals' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'check_literals' is n...\n1 failed in 0.21s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_dnaygmfa",
+          "total_lines": 22,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "NameError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.1
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_xz5z4l14",
+          "total_lines": 20,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "实现一个使用正则表达式在字符串中搜索特定字面量字符串的函数。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "基于类的简单 Python 程序",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_type": "NameError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.1,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

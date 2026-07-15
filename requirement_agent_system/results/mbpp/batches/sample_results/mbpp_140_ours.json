@@ -1,0 +1,252 @@
+{
+  "sample_id": "mbpp_140",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "TestFailure",
+  "runtime_seconds": 36.6009,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_extract_singly _____________________________\n\n    def test_extract_singly():\n>       assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE       assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE         \nE         At index 1 diff: 7 != 4\nE         Right contains 2 more items, first extra item: 7\nE         Use -v to get more diff\n\ntest_main.py:4: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_extract_singly - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n1 failed in 0.22s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_extract_singly _____________________________\n\n    def test_extract_singly():\n>       assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE       assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE         \nE         At index 1 diff: 7 != 4\nE         Right contains 2 more items, first extra item: 7\nE         Use -v to get more diff\n\ntest_main.py:4: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_extract_singly - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n1 failed in 0.22s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x134g8jd",
+    "total_lines": 14,
+    "repo_mode": false,
+    "final_score": 0.0221
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_extract_singly _____________________________\n\n    def test_extract_singly():\n>       assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE       assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE         \nE         At index 1 diff: 7 != 4\nE         Right contains 2 more items, first extra item: 7\nE         Use -v to get more diff\n\ntest_main.py:4: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_extract_singly - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_extract_singly _____________________________\n\n    def test_extract_singly():\n>       assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE       assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE         \nE         At index 1 diff: 7 != 4\nE         Right contains 2 more items, first extra item: 7\nE         Use -v to get more diff\n\ntest_main.py:4: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_extract_singly - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x134g8jd",
+        "total_lines": 14,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.48,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 0,
+        "failed_tests": 2,
+        "test_pass_rate": 0.0,
+        "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:3: in <module>\n    assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE   assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE    +  where [3, 7, 1] = <function extract_singly at 0x0000012F6D6F1D00>([(3, 4, 5), (4, 5, 7), (1, 4)])\n=========================== short test summary info ===========================\nERROR test_main.py - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.34s\n",
+        "stderr": "",
+        "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:3: in <module>\n    assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE   assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE    +  where [3, 7, 1] = <function extract_singly at 0x0000012F6D6F1D00>([(3, 4, 5), (4, 5, 7), (1, 4)])\n=========================== short test summary info ===========================\nERROR test_main.py - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.34s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_jtw0i2ok",
+        "total_lines": 16,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to extract elements that occur singly in the given tuple list.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nassert extract_singly([(1, 2, 3), (4, 2, 3), (7, 8)]) == [1, 2, 3, 4, 7, 8]\nassert extract_singly([(7, 8, 9), (10, 11, 12), (10, 11)]) == [7, 8, 9, 10, 11, 12]\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to extract elements that occur singly in the given tuple list.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nassert extract_singly([(1, 2, 3), (4, 2, 3), (7, 8)]) == [1, 2, 3, 4, 7, 8]\nassert extract_singly([(7, 8, 9), (10, 11, 12), (10, 11)]) == [7, 8, 9, 10, 11, 12]\n",
+    "requirement_analysis": {
+      "summary": "编写一个函数，用于从给定的元组列表中提取只出现一次的元素。",
+      "functional_requirements": [
+        "实现一个函数来处理元组列表",
+        "该函数需要找出并返回所有仅出现一次的元素"
+      ],
+      "inputs": [
+        "一个包含多个元组的列表，每个元组内含整数"
+      ],
+      "outputs": [
+        "一个列表，包含输入列表中所有仅出现一次的元素"
+      ],
+      "constraints": [
+        "函数名必须为 extract_singly",
+        "参数必须符合给定测试用例的要求",
+        "代码不能包含 input() 函数调用",
+        "程序不应是交互式的",
+        "代码应该能够通过 pytest 进行测试"
+      ],
+      "edge_cases": [
+        "空列表作为输入",
+        "列表中的所有元素都重复出现",
+        "列表中只有一个元组且该元组只有一个元素"
+      ],
+      "testable_points": [
+        "当输入为空列表时，输出也应为空列表",
+        "当输入列表中的所有元素都是重复的时候，输出应该是空列表",
+        "对于给定的测试用例，确保输出与预期结果一致"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "description": "实现一个简单的单文件命令行程序，该程序包含核心函数extract_singly。此方案将所有功能封装在一个.py文件中，易于理解和维护。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "实现一个函数来处理元组列表",
+        "该函数需要找出并返回所有仅出现一次的元素"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.35,
+      "initial_score": 0.65
+    },
+    "final_files": {
+      "main.py": "def extract_singly(tuples_list):\n    from collections import Counter\n    all_elements = [item for sublist in tuples_list for item in sublist]\n    element_counts = Counter(all_elements)\n    return [element for element, count in element_counts.items() if count == 1]",
+      "test_main.py": "from main import extract_singly\n\ndef test_extract_singly():\n    assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\n    assert extract_singly([(1, 2, 3), (4, 2, 3), (7, 8)]) == [1, 2, 3, 4, 7, 8]\n    assert extract_singly([(7, 8, 9), (10, 11, 12), (10, 11)]) == [7, 8, 9, 10, 11, 12]\n    assert extract_singly([]) == []\n    assert extract_singly([(1, 1), (2, 2)]) == []\n    assert extract_singly([(1,)]) == [1]"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_extract_singly _____________________________\n\n    def test_extract_singly():\n>       assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE       assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE         \nE         At index 1 diff: 7 != 4\nE         Right contains 2 more items, first extra item: 7\nE         Use -v to get more diff\n\ntest_main.py:4: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_extract_singly - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n1 failed in 0.22s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_extract_singly _____________________________\n\n    def test_extract_singly():\n>       assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE       assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE         \nE         At index 1 diff: 7 != 4\nE         Right contains 2 more items, first extra item: 7\nE         Use -v to get more diff\n\ntest_main.py:4: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_extract_singly - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n1 failed in 0.22s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x134g8jd",
+      "total_lines": 14,
+      "repo_mode": false,
+      "final_score": 0.0221
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_extract_singly _____________________________\n\n    def test_extract_singly():\n>       assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE       assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE         \nE         At index 1 diff: 7 != 4\nE         Right contains 2 more items, first extra item: 7\nE         Use -v to get more diff\n\ntest_main.py:4: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_extract_singly - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n_____________________________ test_extract_singly _____________________________\n\n    def test_extract_singly():\n>       assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE       assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE         \nE         At index 1 diff: 7 != 4\nE         Right contains 2 more items, first extra item: 7\nE         Use -v to get more diff\n\ntest_main.py:4: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_extract_singly - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x134g8jd",
+          "total_lines": 14,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 0,
+          "failed_tests": 2,
+          "test_pass_rate": 0.0,
+          "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:3: in <module>\n    assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE   assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE    +  where [3, 7, 1] = <function extract_singly at 0x0000012F6D6F1D00>([(3, 4, 5), (4, 5, 7), (1, 4)])\n=========================== short test summary info ===========================\nERROR test_main.py - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.34s\n",
+          "stderr": "",
+          "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:3: in <module>\n    assert extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)]) == [3, 4, 5, 7, 1]\nE   assert [3, 7, 1] == [3, 4, 5, 7, 1]\nE    +  where [3, 7, 1] = <function extract_singly at 0x0000012F6D6F1D00>([(3, 4, 5), (4, 5, 7), (1, 4)])\n=========================== short test summary info ===========================\nERROR test_main.py - assert [3, 7, 1] == [3, 4, 5, 7, 1]\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.34s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_jtw0i2ok",
+          "total_lines": 16,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "编写一个函数，用于从给定的元组列表中提取只出现一次的元素。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "编写一个函数，用于从给定的元组列表中提取只出现一次的元素。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "模块化 Python 程序",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

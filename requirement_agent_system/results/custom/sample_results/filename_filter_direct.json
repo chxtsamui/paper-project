@@ -1,0 +1,130 @@
+{
+  "sample_id": "filename_filter",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 16.7145,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 6,
+    "passed_tests": 6,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_yybuu1wb",
+    "total_lines": 54,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 6,
+        "passed_tests": 6,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_yybuu1wb",
+        "total_lines": 54,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现文件名过滤工具，输入文件名列表和扩展名，返回匹配该扩展名的文件名，匹配时忽略大小写。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现文件名过滤工具，输入文件名列表和扩展名，返回匹配该扩展名的文件名，匹配时忽略大小写。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "def filter_by_extension(filenames, extension):\n    \"\"\"\n    Filter filenames by given extension, case-insensitive.\n    \n    Args:\n        filenames (list of str): List of filenames to filter.\n        extension (str): Extension to match (with or without leading dot).\n    \n    Returns:\n        list of str: Filenames ending with the given extension (case-insensitive).\n    \"\"\"\n    if not extension.startswith('.'):\n        extension = '.' + extension\n    extension_lower = extension.lower()\n    result = []\n    for filename in filenames:\n        if isinstance(filename, str) and filename.lower().endswith(extension_lower):\n            result.append(filename)\n    return result\n\nif __name__ == \"__main__\":\n    # Example usage\n    files = [\"document.TXT\", \"image.png\", \"SCRIPT.PY\", \"data.csv\"]\n    ext = \"txt\"\n    matched = filter_by_extension(files, ext)\n    print(matched)",
+      "test_main.py": "import pytest\nfrom main import filter_by_extension\n\ndef test_filter_by_extension_case_insensitive():\n    files = [\"document.TXT\", \"image.png\", \"SCRIPT.PY\", \"data.csv\"]\n    assert filter_by_extension(files, \"txt\") == [\"document.TXT\"]\n    assert filter_by_extension(files, \".txt\") == [\"document.TXT\"]\n    assert filter_by_extension(files, \"TXT\") == [\"document.TXT\"]\n\ndef test_filter_by_extension_no_match():\n    files = [\"file1.jpg\", \"file2.pdf\"]\n    assert filter_by_extension(files, \"png\") == []\n\ndef test_filter_by_extension_empty_list():\n    assert filter_by_extension([], \"py\") == []\n\ndef test_filter_by_extension_empty_extension():\n    files = [\"a.txt\", \"b.TXT\"]\n    assert filter_by_extension(files, \"\") == []\n\ndef test_filter_by_extension_dot_in_filename_but_not_extension():\n    files = [\"archive.tar.gz\", \"notes.txt.bak\"]\n    assert filter_by_extension(files, \"gz\") == [\"archive.tar.gz\"]\n    assert filter_by_extension(files, \"bak\") == [\"notes.txt.bak\"]\n\ndef test_filter_by_extension_mixed_case_extensions():\n    files = [\"FILE.PY\", \"script.Py\", \"code.py\", \"TEST.PY\"]\n    assert filter_by_extension(files, \"py\") == [\"FILE.PY\", \"script.Py\", \"code.py\", \"TEST.PY\"]"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 6,
+      "passed_tests": 6,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_yybuu1wb",
+      "total_lines": 54,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 6,
+          "passed_tests": 6,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_yybuu1wb",
+          "total_lines": 54,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "sample_id": "schedule_reminder",
+  "source": "custom",
+  "method": "Direct",
+  "success": false,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 0.875,
+  "final_error_type": "Unknown",
+  "runtime_seconds": 35.5698,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 8,
+    "passed_tests": 7,
+    "failed_tests": 1,
+    "test_pass_rate": 0.875,
+    "stdout": "F.......                                                                 [100%]\n================================== FAILURES ===================================\n______________________________ test_add_schedule ______________________________\n\n    def test_add_schedule():\n        r = ScheduleReminder()\n        r.add_schedule(\"2024-01-01\", \"Meeting\")\n        assert len(r.schedules) == 1\n>       assert r.schedules[0][\"date\"] == datetime.date(2024, 1, 1)\n                                         ^^^^^^^^\nE       NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?\n\ntest_main.py:8: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_add_schedule - NameError: name 'datetime' is not de...\n1 failed, 7 passed in 0.24s\n",
+    "stderr": "",
+    "error_log": "F.......                                                                 [100%]\n================================== FAILURES ===================================\n______________________________ test_add_schedule ______________________________\n\n    def test_add_schedule():\n        r = ScheduleReminder()\n        r.add_schedule(\"2024-01-01\", \"Meeting\")\n        assert len(r.schedules) == 1\n>       assert r.schedules[0][\"date\"] == datetime.date(2024, 1, 1)\n                                         ^^^^^^^^\nE       NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?\n\ntest_main.py:8: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_add_schedule - NameError: name 'datetime' is not de...\n1 failed, 7 passed in 0.24s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_zwimizla",
+    "total_lines": 110,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 8,
+        "passed_tests": 7,
+        "failed_tests": 1,
+        "test_pass_rate": 0.875,
+        "stdout": "F.......                                                                 [100%]\n================================== FAILURES ===================================\n______________________________ test_add_schedule ______________________________\n\n    def test_add_schedule():\n        r = ScheduleReminder()\n        r.add_schedule(\"2024-01-01\", \"Meeting\")\n        assert len(r.schedules) == 1\n>       assert r.schedules[0][\"date\"] == datetime.date(2024, 1, 1)\n                                         ^^^^^^^^\nE       NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?\n\ntest_main.py:8: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_add_schedule - NameError: name 'datetime' is not de...\n1 failed, 7 passed in 0.24s\n",
+        "stderr": "",
+        "error_log": "F.......                                                                 [100%]\n================================== FAILURES ===================================\n______________________________ test_add_schedule ______________________________\n\n    def test_add_schedule():\n        r = ScheduleReminder()\n        r.add_schedule(\"2024-01-01\", \"Meeting\")\n        assert len(r.schedules) == 1\n>       assert r.schedules[0][\"date\"] == datetime.date(2024, 1, 1)\n                                         ^^^^^^^^\nE       NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?\n\ntest_main.py:8: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_add_schedule - NameError: name 'datetime' is not de...\n1 failed, 7 passed in 0.24s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_zwimizla",
+        "total_lines": 110,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "Unknown",
+        "error_level": "large",
+        "decision": "failed",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现日程提醒系统，支持添加日程、删除日程、按日期查询日程、列出所有日程。",
+  "raw_result": {
+    "success": false,
+    "requirement": "实现日程提醒系统，支持添加日程、删除日程、按日期查询日程、列出所有日程。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "import datetime\n\nclass ScheduleReminder:\n    def __init__(self):\n        self.schedules = []  # list of dicts: {\"date\": date_obj, \"event\": str}\n\n    def add_schedule(self, date_str: str, event: str) -> None:\n        \"\"\"Add a schedule with date in 'YYYY-MM-DD' format and event description.\"\"\"\n        try:\n            date_obj = datetime.date.fromisoformat(date_str)\n        except ValueError:\n            raise ValueError(f\"Invalid date format: {date_str}. Use 'YYYY-MM-DD'.\")\n        self.schedules.append({\"date\": date_obj, \"event\": event})\n\n    def delete_schedule(self, date_str: str, event: str) -> bool:\n        \"\"\"Delete first matching schedule by date and event. Return True if deleted.\"\"\"\n        try:\n            date_obj = datetime.date.fromisoformat(date_str)\n        except ValueError:\n            raise ValueError(f\"Invalid date format: {date_str}. Use 'YYYY-MM-DD'.\")\n        for i, s in enumerate(self.schedules):\n            if s[\"date\"] == date_obj and s[\"event\"] == event:\n                self.schedules.pop(i)\n                return True\n        return False\n\n    def get_schedules_by_date(self, date_str: str) -> list:\n        \"\"\"Return list of event strings for given date string.\"\"\"\n        try:\n            date_obj = datetime.date.fromisoformat(date_str)\n        except ValueError:\n            raise ValueError(f\"Invalid date format: {date_str}. Use 'YYYY-MM-DD'.\")\n        return [s[\"event\"] for s in self.schedules if s[\"date\"] == date_obj]\n\n    def list_all_schedules(self) -> list:\n        \"\"\"Return list of all schedules as (date_str, event) tuples.\"\"\"\n        return [(s[\"date\"].isoformat(), s[\"event\"]) for s in self.schedules]\n\n# Global instance for CLI usage\n_reminder = ScheduleReminder()\n\n\ndef main():\n    # Example usage (not interactive)\n    _reminder.add_schedule(\"2024-01-01\", \"New Year's Day\")\n    _reminder.add_schedule(\"2024-01-01\", \"Family Dinner\")\n    _reminder.add_schedule(\"2024-01-02\", \"Team Meeting\")\n    \n    print(\"All schedules:\", _reminder.list_all_schedules())\n    print(\"Schedules on 2024-01-01:\", _reminder.get_schedules_by_date(\"2024-01-01\"))\n    \n    _reminder.delete_schedule(\"2024-01-01\", \"Family Dinner\")\n    print(\"After deletion, schedules on 2024-01-01:\", _reminder.get_schedules_by_date(\"2024-01-01\"))\n\n\nif __name__ == \"__main__\":\n    main()",
+      "test_main.py": "import pytest\nfrom main import ScheduleReminder\n\ndef test_add_schedule():\n    r = ScheduleReminder()\n    r.add_schedule(\"2024-01-01\", \"Meeting\")\n    assert len(r.schedules) == 1\n    assert r.schedules[0][\"date\"] == datetime.date(2024, 1, 1)\n    assert r.schedules[0][\"event\"] == \"Meeting\"\n\ndef test_add_schedule_invalid_date():\n    r = ScheduleReminder()\n    with pytest.raises(ValueError, match=\"Invalid date format\"):\n        r.add_schedule(\"2024/01/01\", \"Invalid\")\n\ndef test_delete_schedule():\n    r = ScheduleReminder()\n    r.add_schedule(\"2024-01-01\", \"Meeting\")\n    r.add_schedule(\"2024-01-01\", \"Lunch\")\n    assert r.delete_schedule(\"2024-01-01\", \"Meeting\") is True\n    assert len(r.schedules) == 1\n    assert r.schedules[0][\"event\"] == \"Lunch\"\n\ndef test_delete_nonexistent_schedule():\n    r = ScheduleReminder()\n    r.add_schedule(\"2024-01-01\", \"Meeting\")\n    assert r.delete_schedule(\"2024-01-02\", \"Dinner\") is False\n    assert len(r.schedules) == 1\n\ndef test_get_schedules_by_date():\n    r = ScheduleReminder()\n    r.add_schedule(\"2024-01-01\", \"Meeting\")\n    r.add_schedule(\"2024-01-01\", \"Lunch\")\n    r.add_schedule(\"2024-01-02\", \"Call\")\n    assert r.get_schedules_by_date(\"2024-01-01\") == [\"Meeting\", \"Lunch\"]\n    assert r.get_schedules_by_date(\"2024-01-02\") == [\"Call\"]\n    assert r.get_schedules_by_date(\"2024-01-03\") == []\n\ndef test_get_schedules_by_date_invalid_format():\n    r = ScheduleReminder()\n    with pytest.raises(ValueError, match=\"Invalid date format\"):\n        r.get_schedules_by_date(\"01/01/2024\")\n\ndef test_list_all_schedules():\n    r = ScheduleReminder()\n    r.add_schedule(\"2024-01-01\", \"Meeting\")\n    r.add_schedule(\"2024-01-02\", \"Lunch\")\n    expected = [(\"2024-01-01\", \"Meeting\"), (\"2024-01-02\", \"Lunch\")]\n    assert r.list_all_schedules() == expected\n\ndef test_empty_list_all_schedules():\n    r = ScheduleReminder()\n    assert r.list_all_schedules() == []"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 8,
+      "passed_tests": 7,
+      "failed_tests": 1,
+      "test_pass_rate": 0.875,
+      "stdout": "F.......                                                                 [100%]\n================================== FAILURES ===================================\n______________________________ test_add_schedule ______________________________\n\n    def test_add_schedule():\n        r = ScheduleReminder()\n        r.add_schedule(\"2024-01-01\", \"Meeting\")\n        assert len(r.schedules) == 1\n>       assert r.schedules[0][\"date\"] == datetime.date(2024, 1, 1)\n                                         ^^^^^^^^\nE       NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?\n\ntest_main.py:8: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_add_schedule - NameError: name 'datetime' is not de...\n1 failed, 7 passed in 0.24s\n",
+      "stderr": "",
+      "error_log": "F.......                                                                 [100%]\n================================== FAILURES ===================================\n______________________________ test_add_schedule ______________________________\n\n    def test_add_schedule():\n        r = ScheduleReminder()\n        r.add_schedule(\"2024-01-01\", \"Meeting\")\n        assert len(r.schedules) == 1\n>       assert r.schedules[0][\"date\"] == datetime.date(2024, 1, 1)\n                                         ^^^^^^^^\nE       NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?\n\ntest_main.py:8: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_add_schedule - NameError: name 'datetime' is not de...\n1 failed, 7 passed in 0.24s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_zwimizla",
+      "total_lines": 110,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 8,
+          "passed_tests": 7,
+          "failed_tests": 1,
+          "test_pass_rate": 0.875,
+          "stdout": "F.......                                                                 [100%]\n================================== FAILURES ===================================\n______________________________ test_add_schedule ______________________________\n\n    def test_add_schedule():\n        r = ScheduleReminder()\n        r.add_schedule(\"2024-01-01\", \"Meeting\")\n        assert len(r.schedules) == 1\n>       assert r.schedules[0][\"date\"] == datetime.date(2024, 1, 1)\n                                         ^^^^^^^^\nE       NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?\n\ntest_main.py:8: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_add_schedule - NameError: name 'datetime' is not de...\n1 failed, 7 passed in 0.24s\n",
+          "stderr": "",
+          "error_log": "F.......                                                                 [100%]\n================================== FAILURES ===================================\n______________________________ test_add_schedule ______________________________\n\n    def test_add_schedule():\n        r = ScheduleReminder()\n        r.add_schedule(\"2024-01-01\", \"Meeting\")\n        assert len(r.schedules) == 1\n>       assert r.schedules[0][\"date\"] == datetime.date(2024, 1, 1)\n                                         ^^^^^^^^\nE       NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?\n\ntest_main.py:8: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_add_schedule - NameError: name 'datetime' is not de...\n1 failed, 7 passed in 0.24s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_zwimizla",
+          "total_lines": 110,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "failed",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

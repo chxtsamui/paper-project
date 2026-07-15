@@ -1,0 +1,221 @@
+{
+  "sample_id": "grade_level_converter",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 58.5178,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 21,
+    "passed_tests": 21,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".....................                                                    [100%]\n21 passed in 0.05s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lyl9ukbn",
+    "total_lines": 135,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 21,
+        "passed_tests": 21,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".....................                                                    [100%]\n21 passed in 0.05s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lyl9ukbn",
+        "total_lines": 135,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现成绩等级转换器，将0到100的分数转换为 A、B、C、D、F，非法分数抛出 ValueError。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现成绩等级转换器，将0到100的分数转换为 A、B、C、D、F，非法分数抛出 ValueError。",
+    "requirement_analysis": {
+      "summary": "将0-100范围内的整数或浮点数分数转换为对应字母等级（A-F），超出范围或非数字输入抛出ValueError。",
+      "functional_requirements": [
+        "接收一个数值输入，表示学生成绩",
+        "根据分数区间映射到对应等级：A(90-100), B(80-89), C(70-79), D(60-69), F(0-59)",
+        "对非数字类型输入（如字符串、None、列表等）抛出ValueError",
+        "对小于0或大于100的数值输入抛出ValueError",
+        "支持整数和浮点数输入"
+      ],
+      "inputs": [
+        "number: int or float, representing the score"
+      ],
+      "outputs": [
+        "grade: str, one of ['A', 'B', 'C', 'D', 'F']"
+      ],
+      "constraints": [
+        "Input must be a number (int or float)",
+        "Input must be in the inclusive range [0, 100]",
+        "Output must be uppercase single-character string",
+        "No rounding or normalization applied to input"
+      ],
+      "edge_cases": [
+        "input = 0",
+        "input = 100",
+        "input = 59.999",
+        "input = 60.0",
+        "input = -0.0",
+        "input = 100.0",
+        "input = 90.0",
+        "input = 89.999999",
+        "input = None",
+        "input = '95'",
+        "input = float('nan')",
+        "input = float('inf')"
+      ],
+      "testable_points": [
+        "returns 'A' for input 95",
+        "returns 'B' for input 85",
+        "returns 'C' for input 75",
+        "returns 'D' for input 65",
+        "returns 'F' for input 45",
+        "raises ValueError for input -1",
+        "raises ValueError for input 101",
+        "raises ValueError for input 'abc'",
+        "raises ValueError for input None",
+        "raises ValueError for input float('nan')",
+        "raises ValueError for input float('inf')",
+        "returns 'A' for input 100.0",
+        "returns 'F' for input 0.0",
+        "returns 'D' for input 60",
+        "returns 'B' for input 89.999999"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "description": "单文件命令行程序，定义 grade_converter 函数，主逻辑内联，直接处理 sys.argv 输入或提供简单函数接口，支持直接导入调用和 CLI 使用。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "接收一个数值输入",
+        "根据分数区间映射到对应等级",
+        "对非数字类型输入抛出ValueError",
+        "对小于0或大于100的数值输入抛出ValueError",
+        "支持整数和浮点数输入"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "def grade_converter(score):\n    \"\"\"\n    Convert a numeric score (0-100) to a letter grade.\n    \n    Args:\n        score: int or float representing the score\n    \n    Returns:\n        str: one of ['A', 'B', 'C', 'D', 'F']\n    \n    Raises:\n        ValueError: if score is not a number, or outside [0, 100]\n    \"\"\"\n    # Check for non-numeric types (including None, str, list, etc.)\n    if not isinstance(score, (int, float)):\n        raise ValueError(\"Score must be a number\")\n    \n    # Check for NaN and infinity\n    if isinstance(score, float):\n        if score != score:  # NaN check\n            raise ValueError(\"Score must be a number\")\n        if score == float('inf') or score == float('-inf'):\n            raise ValueError(\"Score must be a number\")\n    \n    # Check range\n    if score < 0 or score > 100:\n        raise ValueError(\"Score must be between 0 and 100 inclusive\")\n    \n    # Map to grade\n    if score >= 90:\n        return 'A'\n    elif score >= 80:\n        return 'B'\n    elif score >= 70:\n        return 'C'\n    elif score >= 60:\n        return 'D'\n    else:\n        return 'F'\n\n\nif __name__ == \"__main__\":\n    import sys\n    if len(sys.argv) != 2:\n        print(\"Usage: python main.py <score>\")\n        sys.exit(1)\n    try:\n        # Try to parse as float to support both int and float strings\n        score_input = float(sys.argv[1])\n        # But we need to ensure it's not a string like '95abc' — float() already raises for that\n        grade = grade_converter(score_input)\n        print(grade)\n    except ValueError as e:\n        if str(e) == \"Score must be a number\":\n            # Re-raise with more context if original input was non-numeric string\n            print(f\"Error: {e}\")\n            sys.exit(1)\n        else:\n            print(f\"Error: {e}\")\n            sys.exit(1)\n    except Exception as e:\n        print(f\"Error: {e}\")\n        sys.exit(1)",
+      "test_main.py": "import pytest\nfrom main import grade_converter\n\ndef test_returns_A_for_95():\n    assert grade_converter(95) == 'A'\n\ndef test_returns_B_for_85():\n    assert grade_converter(85) == 'B'\n\ndef test_returns_C_for_75():\n    assert grade_converter(75) == 'C'\n\ndef test_returns_D_for_65():\n    assert grade_converter(65) == 'D'\n\ndef test_returns_F_for_45():\n    assert grade_converter(45) == 'F'\n\ndef test_raises_ValueError_for_minus_1():\n    with pytest.raises(ValueError, match=\"Score must be between 0 and 100 inclusive\"):\n        grade_converter(-1)\n\ndef test_raises_ValueError_for_101():\n    with pytest.raises(ValueError, match=\"Score must be between 0 and 100 inclusive\"):\n        grade_converter(101)\n\ndef test_raises_ValueError_for_abc():\n    with pytest.raises(ValueError, match=\"Score must be a number\"):\n        grade_converter('abc')\n\ndef test_raises_ValueError_for_None():\n    with pytest.raises(ValueError, match=\"Score must be a number\"):\n        grade_converter(None)\n\ndef test_raises_ValueError_for_nan():\n    import math\n    with pytest.raises(ValueError, match=\"Score must be a number\"):\n        grade_converter(float('nan'))\n\ndef test_raises_ValueError_for_inf():\n    with pytest.raises(ValueError, match=\"Score must be a number\"):\n        grade_converter(float('inf'))\n\ndef test_returns_A_for_100_0():\n    assert grade_converter(100.0) == 'A'\n\ndef test_returns_F_for_0_0():\n    assert grade_converter(0.0) == 'F'\n\ndef test_returns_D_for_60():\n    assert grade_converter(60) == 'D'\n\ndef test_returns_B_for_89_999999():\n    assert grade_converter(89.999999) == 'B'\n\ndef test_edge_case_59_999():\n    assert grade_converter(59.999) == 'F'\n\ndef test_edge_case_60_0():\n    assert grade_converter(60.0) == 'D'\n\ndef test_edge_case_minus_0_0():\n    assert grade_converter(-0.0) == 'F'\n\ndef test_edge_case_90_0():\n    assert grade_converter(90.0) == 'A'\n\ndef test_edge_case_89_999999():\n    assert grade_converter(89.999999) == 'B'\n\ndef test_edge_case_100_0_again():\n    assert grade_converter(100.0) == 'A'"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 21,
+      "passed_tests": 21,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".....................                                                    [100%]\n21 passed in 0.05s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lyl9ukbn",
+      "total_lines": 135,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 21,
+          "passed_tests": 21,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....................                                                    [100%]\n21 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lyl9ukbn",
+          "total_lines": 135,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 21,
+          "passed_tests": 21,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....................                                                    [100%]\n21 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_lyl9ukbn",
+          "total_lines": 135,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

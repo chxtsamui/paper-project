@@ -1,0 +1,130 @@
+{
+  "sample_id": "bank_account_simulator",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 20.0238,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 7,
+    "passed_tests": 7,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nb8m8vdp",
+    "total_lines": 82,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 7,
+        "passed_tests": 7,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nb8m8vdp",
+        "total_lines": 82,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现银行账户模拟器，支持存款、取款、查询余额。取款不能超过余额，金额必须为正数。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现银行账户模拟器，支持存款、取款、查询余额。取款不能超过余额，金额必须为正数。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class BankAccount:\n    def __init__(self, initial_balance=0.0):\n        self._balance = max(0.0, initial_balance)\n\n    def deposit(self, amount):\n        if not isinstance(amount, (int, float)) or amount <= 0:\n            raise ValueError(\"Deposit amount must be a positive number.\")\n        self._balance += amount\n\n    def withdraw(self, amount):\n        if not isinstance(amount, (int, float)) or amount <= 0:\n            raise ValueError(\"Withdrawal amount must be a positive number.\")\n        if amount > self._balance:\n            raise ValueError(\"Insufficient funds.\")\n        self._balance -= amount\n\n    def get_balance(self):\n        return self._balance\n\n\nif __name__ == \"__main__\":\n    # Example usage\n    account = BankAccount(100.0)\n    account.deposit(50.0)\n    print(f\"Balance after deposit: {account.get_balance()}\")\n    account.withdraw(30.0)\n    print(f\"Balance after withdrawal: {account.get_balance()}\")",
+      "test_main.py": "import pytest\nfrom main import BankAccount\n\ndef test_initial_balance():\n    account = BankAccount()\n    assert account.get_balance() == 0.0\n\n    account_with_init = BankAccount(50.0)\n    assert account_with_init.get_balance() == 50.0\n\n\ndef test_deposit_positive_amount():\n    account = BankAccount()\n    account.deposit(100.0)\n    assert account.get_balance() == 100.0\n\n\ndef test_deposit_zero_or_negative_raises_error():\n    account = BankAccount()\n    with pytest.raises(ValueError, match=\"Deposit amount must be a positive number.\"):\n        account.deposit(0)\n    with pytest.raises(ValueError, match=\"Deposit amount must be a positive number.\"):\n        account.deposit(-10)\n\n\ndef test_withdraw_valid_amount():\n    account = BankAccount(200.0)\n    account.withdraw(75.0)\n    assert account.get_balance() == 125.0\n\n\ndef test_withdraw_more_than_balance_raises_error():\n    account = BankAccount(50.0)\n    with pytest.raises(ValueError, match=\"Insufficient funds.\"):\n        account.withdraw(100.0)\n\n\ndef test_withdraw_zero_or_negative_raises_error():\n    account = BankAccount(100.0)\n    with pytest.raises(ValueError, match=\"Withdrawal amount must be a positive number.\"):\n        account.withdraw(0)\n    with pytest.raises(ValueError, match=\"Withdrawal amount must be a positive number.\"):\n        account.withdraw(-5)\n\n\ndef test_balance_unchanged_after_failed_operations():\n    account = BankAccount(100.0)\n    # Invalid deposit\n    with pytest.raises(ValueError):\n        account.deposit(-10)\n    assert account.get_balance() == 100.0\n    # Invalid withdraw\n    with pytest.raises(ValueError):\n        account.withdraw(200)\n    assert account.get_balance() == 100.0"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 7,
+      "passed_tests": 7,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nb8m8vdp",
+      "total_lines": 82,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 7,
+          "passed_tests": 7,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nb8m8vdp",
+          "total_lines": 82,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

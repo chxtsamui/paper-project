@@ -1,0 +1,210 @@
+{
+  "sample_id": "student_grade_manager",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 60.5423,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_les2lkow",
+    "total_lines": 120,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行学生成绩管理器",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_les2lkow",
+        "total_lines": 120,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+    "requirement_analysis": {
+      "summary": "学生成绩管理系统，支持学生添加、成绩录入、单学生平均分查询，成绩值域为0-100。",
+      "functional_requirements": [
+        "支持添加学生（需唯一标识，如学号或姓名）",
+        "支持为指定学生录入一门或多门课程的成绩",
+        "支持根据学生标识查询该学生的所有成绩并计算平均分"
+      ],
+      "inputs": [
+        "学生信息（如学号、姓名）",
+        "课程名称与对应成绩（数值）",
+        "查询请求中的学生标识"
+      ],
+      "outputs": [
+        "添加成功/失败状态提示",
+        "成绩录入成功/失败状态提示（含成绩范围校验反馈）",
+        "查询返回的学生平均分（保留小数点后两位），或不存在学生的错误提示"
+      ],
+      "constraints": [
+        "成绩必须为数字且在0到100之间（含边界）",
+        "学生标识在系统内需唯一",
+        "同一学生可有多门课程成绩，但不可重复录入同一课程（或未明确要求去重，暂不限制）",
+        "平均分计算需基于有效成绩（非空、合法范围）"
+      ],
+      "edge_cases": [
+        "添加重复学号的学生",
+        "录入成绩为空、非数字、负数、大于100的值",
+        "查询不存在的学生",
+        "查询学生无任何成绩记录",
+        "成绩为0或100（边界值）",
+        "大量成绩数据下的平均分精度问题（如浮点误差）"
+      ],
+      "testable_points": [
+        "输入成绩=0时系统接受并参与平均分计算",
+        "输入成绩=100时系统接受并参与平均分计算",
+        "输入成绩=-1时拒绝录入并返回错误",
+        "输入成绩=101时拒绝录入并返回错误",
+        "查询无成绩学生时返回平均分为0或提示无成绩",
+        "添加两个同名学生时系统拒绝或报错（取决于唯一性定义）",
+        "录入多门课程成绩后平均分计算结果正确（如80,90,100 → 90.00）"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行学生成绩管理器",
+      "description": "一个纯内存、单文件 Python CLI 程序，使用字典存储学生（学号为键）及其成绩列表；所有操作通过简单命令行参数或交互式输入完成；无外部依赖，成绩校验严格，平均分保留两位小数。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持添加学生（需唯一标识，如学号或姓名）",
+        "支持为指定学生录入一门或多门课程的成绩",
+        "支持根据学生标识查询该学生的所有成绩并计算平均分",
+        "成绩必须为数字且在0到100之间（含边界）",
+        "学生标识在系统内需唯一",
+        "平均分计算需基于有效成绩（非空、合法范围）"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class GradeManager:\n    def __init__(self):\n        self.students = {}  # {student_id: [score1, score2, ...]}\n\n    def add_student(self, student_id):\n        if student_id in self.students:\n            return False\n        self.students[student_id] = []\n        return True\n\n    def record_score(self, student_id, score):\n        if student_id not in self.students:\n            return False\n        if not isinstance(score, (int, float)) or score < 0 or score > 100:\n            return False\n        self.students[student_id].append(float(score))\n        return True\n\n    def get_average(self, student_id):\n        if student_id not in self.students:\n            return None\n        scores = self.students[student_id]\n        if len(scores) == 0:\n            return 0.0\n        avg = sum(scores) / len(scores)\n        return round(avg, 2)\n\n\n# Global instance for CLI usage\nmanager = GradeManager()\n\n\nif __name__ == \"__main__\":\n    import sys\n    if len(sys.argv) < 2:\n        print(\"Usage: python main.py <command> [args...]\")\n        print(\"Commands: add <id>, record <id> <score>, avg <id>\")\n        sys.exit(1)\n\n    cmd = sys.argv[1]\n\n    if cmd == \"add\" and len(sys.argv) == 3:\n        sid = sys.argv[2]\n        if manager.add_student(sid):\n            print(f\"Student {sid} added successfully.\")\n        else:\n            print(f\"Error: Student {sid} already exists.\")\n\n    elif cmd == \"record\" and len(sys.argv) == 4:\n        sid = sys.argv[2]\n        try:\n            score = float(sys.argv[3])\n        except ValueError:\n            print(f\"Error: Score must be a number.\")\n            sys.exit(1)\n        if manager.record_score(sid, score):\n            print(f\"Score {score} recorded for {sid}.\")\n        else:\n            print(f\"Error: Invalid score or student {sid} does not exist.\")\n\n    elif cmd == \"avg\" and len(sys.argv) == 3:\n        sid = sys.argv[2]\n        avg = manager.get_average(sid)\n        if avg is None:\n            print(f\"Error: Student {sid} does not exist.\")\n        else:\n            print(f\"Average score for {sid}: {avg:.2f}\")\n\n    else:\n        print(\"Error: Invalid command or arguments.\")\n        sys.exit(1)",
+      "test_main.py": "import pytest\nfrom main import GradeManager\n\ndef test_grade_manager():\n    mgr = GradeManager()\n\n    # Test adding student\n    assert mgr.add_student(\"S001\") == True\n    assert mgr.add_student(\"S001\") == False\n\n    # Test recording valid scores (including boundaries)\n    assert mgr.record_score(\"S001\", 0) == True\n    assert mgr.record_score(\"S001\", 100) == True\n    assert mgr.record_score(\"S001\", 85.5) == True\n\n    # Test invalid scores\n    assert mgr.record_score(\"S001\", -1) == False\n    assert mgr.record_score(\"S001\", 101) == False\n    assert mgr.record_score(\"S001\", \"abc\") == False\n\n    # Test average calculation\n    assert mgr.get_average(\"S001\") == 61.83  # (0 + 100 + 85.5) / 3 = 61.833... → 61.83\n\n    # Test non-existent student\n    assert mgr.get_average(\"S999\") is None\n\n    # Test student with no scores\n    assert mgr.add_student(\"S002\") == True\n    assert mgr.get_average(\"S002\") == 0.0\n\n    # Given test cases from requirements\n    mgr2 = GradeManager()\n    mgr2.add_student(\"Alice\")\n    assert mgr2.record_score(\"Alice\", 0) == True\n    assert mgr2.record_score(\"Alice\", 100) == True\n    assert mgr2.record_score(\"Alice\", -1) == False\n    assert mgr2.record_score(\"Alice\", 101) == False\n    assert mgr2.get_average(\"Alice\") == 50.00\n\n    # Test multi-course average: 80,90,100 → 90.00\n    mgr3 = GradeManager()\n    mgr3.add_student(\"Bob\")\n    assert mgr3.record_score(\"Bob\", 80) == True\n    assert mgr3.record_score(\"Bob\", 90) == True\n    assert mgr3.record_score(\"Bob\", 100) == True\n    assert mgr3.get_average(\"Bob\") == 90.00\n\n    # Test query non-existent student\n    assert mgr3.get_average(\"Charlie\") is None"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_les2lkow",
+      "total_lines": 120,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行学生成绩管理器",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_les2lkow",
+          "total_lines": 120,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行学生成绩管理器",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_les2lkow",
+          "total_lines": 120,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

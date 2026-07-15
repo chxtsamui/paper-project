@@ -1,0 +1,3 @@
+method,total_samples,success_count,success_rate,avg_test_pass_rate,avg_plans_tried,avg_repair_count,avg_switch_count,timeout_count,missing_symbols_count,avg_confidence,repair_code_suggested_count,switch_plan_suggested_count,regenerate_tests_suggested_count,avg_runtime_seconds,avg_history_steps,memory_record_count,memory_hit_count,avg_memory_hits_per_sample,avg_failure_penalty,avg_memory_penalty
+MemoryOff,5,0,0.0,0.0,3.0,0.0,3.0,0,0,0.6,0,15,0,16.8674,3.0,15,0,0.0,0.25,0.0
+MemoryOn,5,0,0.0,0.0,3.0,0.0,3.0,0,0,0.6,0,15,0,17.1902,3.0,15,7,1.4,0.34,0.28

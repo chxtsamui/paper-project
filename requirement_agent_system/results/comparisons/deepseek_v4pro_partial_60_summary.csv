@@ -1,0 +1,2 @@
+method,total_samples,success_count,success_rate,avg_test_pass_rate,avg_plans_tried,avg_repair_count,avg_switch_count,timeout_count,missing_symbols_count,avg_confidence,repair_code_suggested_count,switch_plan_suggested_count,regenerate_tests_suggested_count,avg_runtime_seconds,avg_history_steps,memory_record_count,memory_hit_count,avg_memory_hits_per_sample,avg_failure_penalty,avg_memory_penalty
+DeepSeek-v4Pro-60,60,59,0.9833,0.9833,1.05,0.0833,0.0667,2,0,0.986,5,4,0,93.3853,1.1333,4,0,0.0,0.0258,0.0

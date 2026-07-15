@@ -1,0 +1,253 @@
+{
+  "sample_id": "mbpp_138",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "AssertionError",
+  "runtime_seconds": 49.2968,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_Sum_Of_Powers_Of_Two(10) == True\n               ^^^^^^^^^^^^^^^^^^^^^^^\nE       NameError: name 'is_Sum_Of_Powers_Of_Two' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_Sum_Of_Powers_Of_...\n1 failed in 0.22s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_Sum_Of_Powers_Of_Two(10) == True\n               ^^^^^^^^^^^^^^^^^^^^^^^\nE       NameError: name 'is_Sum_Of_Powers_Of_Two' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_Sum_Of_Powers_Of_...\n1 failed in 0.22s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_gv3_i18c",
+    "total_lines": 15,
+    "repo_mode": false,
+    "final_score": 0.224
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "initial_score": 0.705,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_Sum_Of_Powers_Of_Two(10) == True\n               ^^^^^^^^^^^^^^^^^^^^^^^\nE       NameError: name 'is_Sum_Of_Powers_Of_Two' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_Sum_Of_Powers_Of_...\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_Sum_Of_Powers_Of_Two(10) == True\n               ^^^^^^^^^^^^^^^^^^^^^^^\nE       NameError: name 'is_Sum_Of_Powers_Of_Two' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_Sum_Of_Powers_Of_...\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_gv3_i18c",
+        "total_lines": 15,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "NameError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.1
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_is_Sum_Of_Powers_Of_Two _________________________\n\n    def test_is_Sum_Of_Powers_Of_Two():\n        assert is_Sum_Of_Powers_Of_Two(10) == True\n>       assert is_Sum_Of_Powers_Of_Two(7) == False\nE       assert True == False\nE        +  where True = is_Sum_Of_Powers_Of_Two(7)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_is_Sum_Of_Powers_Of_Two - assert True == False\n1 failed in 0.25s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_is_Sum_Of_Powers_Of_Two _________________________\n\n    def test_is_Sum_Of_Powers_Of_Two():\n        assert is_Sum_Of_Powers_Of_Two(10) == True\n>       assert is_Sum_Of_Powers_Of_Two(7) == False\nE       assert True == False\nE        +  where True = is_Sum_Of_Powers_Of_Two(7)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_is_Sum_Of_Powers_Of_Two - assert True == False\n1 failed in 0.25s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_k9yfu73g",
+        "total_lines": 16,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_Sum_Of_Powers_Of_Two(10) == True\nassert is_Sum_Of_Powers_Of_Two(7) == False\nassert is_Sum_Of_Powers_Of_Two(14) == True\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_Sum_Of_Powers_Of_Two(10) == True\nassert is_Sum_Of_Powers_Of_Two(7) == False\nassert is_Sum_Of_Powers_Of_Two(14) == True\n",
+    "requirement_analysis": {
+      "summary": "编写一个Python函数，用于判断给定的数字是否可以表示为非零2的幂之和。",
+      "functional_requirements": [
+        "定义一个函数，该函数接收一个整数作为输入。",
+        "函数需要判断这个整数是否能够被分解成若干个不同且非零的2的幂次方之和。",
+        "如果可以，则返回True；否则返回False。"
+      ],
+      "inputs": [
+        "一个整数n（n >= 0）"
+      ],
+      "outputs": [
+        "布尔值：如果n能被表示为非零2的幂之和则返回True，否则返回False。"
+      ],
+      "constraints": [
+        "函数名必须是is_Sum_Of_Powers_Of_Two。",
+        "参数列表应该只有一个整数。",
+        "代码不能包含input()调用或任何形式的用户交互。",
+        "代码需兼容pytest框架以便进行单元测试。"
+      ],
+      "edge_cases": [
+        "当输入为0时，应返回False，因为题目要求是非零的2的幂。",
+        "当输入为1时，应返回True，因为1本身就是2^0。",
+        "对于非常大的数值，考虑算法效率问题。"
+      ],
+      "testable_points": [
+        "使用assert语句验证特定输入下的输出结果，如is_Sum_Of_Powers_Of_Two(10) == True。",
+        "检查边界条件，例如最小可能的正整数1。",
+        "确保对负数或非整数类型的输入有适当的错误处理机制（尽管根据当前需求描述，这可能不是必需的）。"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "description": "创建一个简单的类来封装逻辑，其中包含静态方法is_Sum_Of_Powers_Of_Two。这种方法有助于未来可能的功能扩展或属性添加，同时保持代码结构清晰。",
+      "architecture": "simple_class_based",
+      "covered_requirements": [
+        "定义一个函数，该函数接收一个整数作为输入。",
+        "函数需要判断这个整数是否能够被分解成若干个不同且非零的2的幂次方之和。",
+        "如果可以，则返回True；否则返回False。"
+      ],
+      "risk": "medium",
+      "testability": "high",
+      "simplicity": "medium",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.175,
+      "initial_score": 0.705
+    },
+    "final_files": {
+      "main.py": "class PowerOfTwoChecker:\n    @staticmethod\n    def is_Sum_Of_Powers_Of_Two(n: int) -> bool:\n        # A number can be represented as a sum of non-zero powers of 2 if and only if it's not zero and its binary representation contains exactly one '1'.\n        return n != 0 and (n & (n - 1)) == 0\n\nif __name__ == \"__main__\":\n    print(PowerOfTwoChecker.is_Sum_Of_Powers_Of_Two(10))",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert is_Sum_Of_Powers_Of_Two(10) == True\n    assert is_Sum_Of_Powers_Of_Two(7) == False\n    assert is_Sum_Of_Powers_Of_Two(14) == True\n"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_Sum_Of_Powers_Of_Two(10) == True\n               ^^^^^^^^^^^^^^^^^^^^^^^\nE       NameError: name 'is_Sum_Of_Powers_Of_Two' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_Sum_Of_Powers_Of_...\n1 failed in 0.22s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_Sum_Of_Powers_Of_Two(10) == True\n               ^^^^^^^^^^^^^^^^^^^^^^^\nE       NameError: name 'is_Sum_Of_Powers_Of_Two' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_Sum_Of_Powers_Of_...\n1 failed in 0.22s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_gv3_i18c",
+      "total_lines": 15,
+      "repo_mode": false,
+      "final_score": 0.224
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 0.705,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_Sum_Of_Powers_Of_Two(10) == True\n               ^^^^^^^^^^^^^^^^^^^^^^^\nE       NameError: name 'is_Sum_Of_Powers_Of_Two' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_Sum_Of_Powers_Of_...\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_Sum_Of_Powers_Of_Two(10) == True\n               ^^^^^^^^^^^^^^^^^^^^^^^\nE       NameError: name 'is_Sum_Of_Powers_Of_Two' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_Sum_Of_Powers_Of_...\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_gv3_i18c",
+          "total_lines": 15,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "NameError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.1
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_is_Sum_Of_Powers_Of_Two _________________________\n\n    def test_is_Sum_Of_Powers_Of_Two():\n        assert is_Sum_Of_Powers_Of_Two(10) == True\n>       assert is_Sum_Of_Powers_Of_Two(7) == False\nE       assert True == False\nE        +  where True = is_Sum_Of_Powers_Of_Two(7)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_is_Sum_Of_Powers_Of_Two - assert True == False\n1 failed in 0.25s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_is_Sum_Of_Powers_Of_Two _________________________\n\n    def test_is_Sum_Of_Powers_Of_Two():\n        assert is_Sum_Of_Powers_Of_Two(10) == True\n>       assert is_Sum_Of_Powers_Of_Two(7) == False\nE       assert True == False\nE        +  where True = is_Sum_Of_Powers_Of_Two(7)\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_is_Sum_Of_Powers_Of_Two - assert True == False\n1 failed in 0.25s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_k9yfu73g",
+          "total_lines": 16,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "编写一个Python函数，用于判断给定的数字是否可以表示为非零2的幂之和。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "基于类的简单 Python 程序",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_type": "NameError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.1,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "编写一个Python函数，用于判断给定的数字是否可以表示为非零2的幂之和。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

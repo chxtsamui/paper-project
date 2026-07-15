@@ -1,0 +1,43 @@
+[
+  {
+    "method": "DeepSeek-ClassEval10",
+    "total_samples": 10,
+    "success_count": 10,
+    "success_rate": 1.0,
+    "avg_test_pass_rate": 1.0,
+    "avg_plans_tried": 1.0,
+    "avg_repair_count": 0.1,
+    "avg_switch_count": 0.0,
+    "avg_runtime_seconds": 153.2434,
+    "error_source_distribution": {
+      "Implementation-level Error": 11
+    },
+    "error_type_distribution": {
+      "None": 10,
+      "SyntaxError": 1
+    },
+    "suggested_decision_distribution": {
+      "success": 10,
+      "repair_code": 1
+    },
+    "decision_distribution": {
+      "success": 10,
+      "repair": 1
+    },
+    "severity_distribution": {
+      "small": 11
+    },
+    "avg_confidence": 0.9955,
+    "repair_code_suggested_count": 1,
+    "switch_plan_suggested_count": 0,
+    "regenerate_tests_suggested_count": 0,
+    "timeout_count": 0,
+    "missing_symbols_count": 0,
+    "avg_history_steps": 1.1,
+    "memory_record_count": 0,
+    "memory_hit_count": 0,
+    "avg_memory_hits_per_sample": 0.0,
+    "avg_failure_penalty": 0.01,
+    "avg_memory_penalty": 0.0
+  }
+]

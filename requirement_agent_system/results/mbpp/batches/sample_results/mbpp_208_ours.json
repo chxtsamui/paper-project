@@ -1,0 +1,258 @@
+{
+  "sample_id": "mbpp_208",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "AssertionError",
+  "runtime_seconds": 42.5455,
+  "execution_result": {
+    "success": false,
+    "build_status": false,
+    "syntax_ok": true,
+    "total_tests": 2,
+    "passed_tests": 0,
+    "failed_tests": 2,
+    "test_pass_rate": 0.0,
+    "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x000001C45E761D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.36s\n",
+    "stderr": "",
+    "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x000001C45E761D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.36s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3_gly1cp",
+    "total_lines": 17,
+    "repo_mode": false,
+    "final_score": 0.0
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 0,
+        "failed_tests": 2,
+        "test_pass_rate": 0.0,
+        "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x000001C45E761D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.36s\n",
+        "stderr": "",
+        "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x000001C45E761D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.36s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3_gly1cp",
+        "total_lines": 17,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.48,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 0,
+        "failed_tests": 2,
+        "test_pass_rate": 0.0,
+        "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x0000022C00AB1D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.42s\n",
+        "stderr": "",
+        "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x0000022C00AB1D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.42s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_kephc68w",
+        "total_lines": 14,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check the given decimal with a precision of 2 by using regex.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_decimal('123.11') == True\nassert is_decimal('0.21') == True\nassert is_decimal('123.1214') == False\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check the given decimal with a precision of 2 by using regex.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_decimal('123.11') == True\nassert is_decimal('0.21') == True\nassert is_decimal('123.1214') == False\n",
+    "requirement_analysis": {
+      "summary": "编写一个使用正则表达式检查给定小数是否具有两位精度的函数。",
+      "functional_requirements": [
+        "创建一个名为 is_decimal 的函数，该函数接受一个字符串参数。",
+        "函数应使用正则表达式来验证输入字符串是否为具有两位小数的小数。"
+      ],
+      "inputs": [
+        "一个表示待验证数字的字符串"
+      ],
+      "outputs": [
+        "如果输入字符串是格式正确的、具有两位小数的小数，则返回 True；否则返回 False。"
+      ],
+      "constraints": [
+        "必须使用正则表达式实现功能。",
+        "函数名必须为 is_decimal。",
+        "代码不能包含 input() 函数或任何形式的用户交互。",
+        "代码需要能够通过 pytest 进行测试。"
+      ],
+      "edge_cases": [
+        "空字符串",
+        "非数字字符组成的字符串",
+        "整数形式的字符串（如 '123'）",
+        "超过两位小数的数字（如 '123.123'）",
+        "少于两位小数的数字（如 '123.1'）",
+        "负数形式的小数（如 '-123.11'）"
+      ],
+      "testable_points": [
+        "is_decimal('123.11') 应返回 True",
+        "is_decimal('0.21') 应返回 True",
+        "is_decimal('123.1214') 应返回 False",
+        "is_decimal('') 应返回 False",
+        "is_decimal('abc') 应返回 False",
+        "is_decimal('123') 应返回 False",
+        "is_decimal('-123.11') 应返回 False"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "description": "在一个单独的Python文件中实现is_decimal函数，该函数使用正则表达式来验证输入字符串是否为具有两位小数的小数。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "创建一个名为 is_decimal 的函数，该函数接受一个字符串参数。",
+        "函数应使用正则表达式来验证输入字符串是否为具有两位小数的小数。"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.35,
+      "initial_score": 0.65
+    },
+    "final_files": {
+      "main.py": "import re\n\ndef is_decimal(s):\n    pattern = r'^-?\\d+\\.\\d{2}$'\n    return bool(re.match(pattern, s))\n\nif __name__ == \"__main__\":\n    pass",
+      "test_main.py": "from main import is_decimal\n\nassert is_decimal('123.11') == True\nassert is_decimal('0.21') == True\nassert is_decimal('123.1214') == False\nassert is_decimal('') == False\nassert is_decimal('abc') == False\nassert is_decimal('123') == False\nassert is_decimal('-123.11') == False"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": false,
+      "syntax_ok": true,
+      "total_tests": 2,
+      "passed_tests": 0,
+      "failed_tests": 2,
+      "test_pass_rate": 0.0,
+      "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x000001C45E761D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.36s\n",
+      "stderr": "",
+      "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x000001C45E761D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.36s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3_gly1cp",
+      "total_lines": 17,
+      "repo_mode": false,
+      "final_score": 0.0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 0,
+          "failed_tests": 2,
+          "test_pass_rate": 0.0,
+          "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x000001C45E761D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.36s\n",
+          "stderr": "",
+          "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x000001C45E761D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.36s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3_gly1cp",
+          "total_lines": 17,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 0,
+          "failed_tests": 2,
+          "test_pass_rate": 0.0,
+          "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x0000022C00AB1D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.42s\n",
+          "stderr": "",
+          "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\ntest_main.py:9: in <module>\n    assert is_decimal('-123.11') == False\nE   AssertionError: assert True == False\nE    +  where True = <function is_decimal at 0x0000022C00AB1D00>('-123.11')\n=========================== short test summary info ===========================\nERROR test_main.py - AssertionError: assert True == False\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.42s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_kephc68w",
+          "total_lines": 14,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "编写一个使用正则表达式检查给定小数是否具有两位精度的函数。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "编写一个使用正则表达式检查给定小数是否具有两位精度的函数。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "模块化 Python 程序",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

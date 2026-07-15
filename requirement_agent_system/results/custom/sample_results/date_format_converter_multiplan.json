@@ -1,0 +1,210 @@
+{
+  "sample_id": "date_format_converter",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 49.2922,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 3,
+    "passed_tests": 3,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3v9p12ci",
+    "total_lines": 60,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_date_converter",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 3,
+        "passed_tests": 3,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3v9p12ci",
+        "total_lines": 60,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现日期格式转换器，将 YYYY-MM-DD 格式转换为 DD/MM/YYYY，非法日期字符串抛出 ValueError。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现日期格式转换器，将 YYYY-MM-DD 格式转换为 DD/MM/YYYY，非法日期字符串抛出 ValueError。",
+    "requirement_analysis": {
+      "summary": "将标准ISO日期字符串（YYYY-MM-DD）转换为DD/MM/YYYY格式，对非法输入进行校验并抛出ValueError。",
+      "functional_requirements": [
+        "支持将合法的YYYY-MM-DD格式字符串转换为DD/MM/YYYY格式",
+        "验证输入字符串是否符合YYYY-MM-DD格式",
+        "验证日期逻辑有效性（如2月30日、非闰年2月29日等应视为非法）",
+        "对非法输入（格式错误或逻辑无效）抛出ValueError异常"
+      ],
+      "inputs": [
+        "字符串，预期格式为'YYYY-MM-DD'，例如'2023-12-25'"
+      ],
+      "outputs": [
+        "字符串，格式为'DD/MM/YYYY'，例如'25/12/2023'",
+        "ValueError异常（当输入非法时）"
+      ],
+      "constraints": [
+        "仅接受恰好10字符的字符串，且第4和7位为'-'",
+        "年份必须为1-9999之间的整数",
+        "月份必须为01-12",
+        "日期必须符合对应年月的有效天数（考虑闰年）",
+        "不接受空字符串、None、数字、其他格式字符串（如'YYYY/MM/DD'）"
+      ],
+      "edge_cases": [
+        "输入为空字符串或None",
+        "输入长度不为10或分隔符位置错误（如'2023.01.01'）",
+        "年份超出范围（如'0000-01-01'或'10000-01-01'）",
+        "2月30日、4月31日等明显无效日期",
+        "闰年2月29日（如'2024-02-29'）应合法，非闰年2月29日（如'2023-02-29'）应非法",
+        "带前导零与不带前导零的输入（但需求指定输入为YYYY-MM-DD，故必须带零）"
+      ],
+      "testable_points": [
+        "输入'2023-12-25'应返回'25/12/2023'",
+        "输入'2000-02-29'应返回'29/02/2000'",
+        "输入'1900-02-29'应抛出ValueError（1900非闰年）",
+        "输入'2023-02-29'应抛出ValueError",
+        "输入''应抛出ValueError",
+        "输入'2023/12/25'应抛出ValueError",
+        "输入'2023-13-01'应抛出ValueError",
+        "输入'2023-00-01'应抛出ValueError",
+        "输入'2023-01-32'应抛出ValueError",
+        "输入'2023-04-31'应抛出ValueError"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_date_converter",
+      "description": "单文件命令行工具，定义纯函数 convert_date_iso_to_dmy(input_str)；使用 datetime.date.fromisoformat() 进行解析和校验，再格式化输出；主程序支持 sys.argv 或交互式输入。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持将合法的YYYY-MM-DD格式字符串转换为DD/MM/YYYY格式",
+        "验证输入字符串是否符合YYYY-MM-DD格式",
+        "验证日期逻辑有效性",
+        "对非法输入抛出ValueError"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "import sys\nfrom datetime import date\n\ndef convert_date_iso_to_dmy(input_str):\n    if not isinstance(input_str, str):\n        raise ValueError(\"Input must be a string\")\n    if len(input_str) != 10:\n        raise ValueError(\"Invalid date format: length must be 10\")\n    if input_str[4] != '-' or input_str[7] != '-':\n        raise ValueError(\"Invalid date format: expected '-' at positions 4 and 7\")\n    \n    try:\n        # Use fromisoformat for robust parsing and validation (Python 3.7+)\n        d = date.fromisoformat(input_str)\n        return f\"{d.day:02d}/{d.month:02d}/{d.year}\"\n    except ValueError as e:\n        # Re-raise with consistent message; fromisoformat already validates format & logic\n        raise ValueError(f\"Invalid date: {input_str}\") from e\n\nif __name__ == \"__main__\":\n    if len(sys.argv) == 2:\n        try:\n            result = convert_date_iso_to_dmy(sys.argv[1])\n            print(result)\n        except ValueError as e:\n            print(f\"Error: {e}\", file=sys.stderr)\n            sys.exit(1)\n    else:\n        print(\"Usage: python main.py <YYYY-MM-DD>\", file=sys.stderr)\n        sys.exit(1)",
+      "test_main.py": "import pytest\nfrom main import convert_date_iso_to_dmy\n\ndef test_valid_dates():\n    assert convert_date_iso_to_dmy('2023-12-25') == '25/12/2023'\n    assert convert_date_iso_to_dmy('2000-02-29') == '29/02/2000'\n\ndef test_invalid_dates():\n    with pytest.raises(ValueError):\n        convert_date_iso_to_dmy('1900-02-29')\n    with pytest.raises(ValueError):\n        convert_date_iso_to_dmy('2023-02-29')\n    with pytest.raises(ValueError):\n        convert_date_iso_to_dmy('')\n    with pytest.raises(ValueError):\n        convert_date_iso_to_dmy('2023/12/25')\n    with pytest.raises(ValueError):\n        convert_date_iso_to_dmy('2023-13-01')\n    with pytest.raises(ValueError):\n        convert_date_iso_to_dmy('2023-00-01')\n    with pytest.raises(ValueError):\n        convert_date_iso_to_dmy('2023-01-32')\n    with pytest.raises(ValueError):\n        convert_date_iso_to_dmy('2023-04-31')\n\ndef test_non_string_input():\n    with pytest.raises(ValueError):\n        convert_date_iso_to_dmy(None)\n    with pytest.raises(ValueError):\n        convert_date_iso_to_dmy(123)"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 3,
+      "passed_tests": 3,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3v9p12ci",
+      "total_lines": 60,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_date_converter",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 3,
+          "passed_tests": 3,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3v9p12ci",
+          "total_lines": 60,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_date_converter",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 3,
+          "passed_tests": 3,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3v9p12ci",
+          "total_lines": 60,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

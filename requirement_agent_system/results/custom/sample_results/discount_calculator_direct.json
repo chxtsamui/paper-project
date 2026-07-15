@@ -1,0 +1,130 @@
+{
+  "sample_id": "discount_calculator",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 22.6739,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 4,
+    "passed_tests": 4,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "....                                                                     [100%]\n4 passed in 0.07s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_unmyabt4",
+    "total_lines": 49,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 4,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "....                                                                     [100%]\n4 passed in 0.07s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_unmyabt4",
+        "total_lines": 49,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现商品折扣计算器，根据原价和折扣百分比计算折后价，折扣范围必须是0到100。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现商品折扣计算器，根据原价和折扣百分比计算折后价，折扣范围必须是0到100。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "def calculate_discounted_price(original_price, discount_percent):\n    \"\"\"\n    Calculate the discounted price based on original price and discount percentage.\n    \n    Args:\n        original_price (float): The original price of the item.\n        discount_percent (float): The discount percentage (0 to 100).\n    \n    Returns:\n        float: The discounted price.\n    \n    Raises:\n        ValueError: If discount_percent is not between 0 and 100 inclusive.\n    \"\"\"\n    if not (0 <= discount_percent <= 100):\n        raise ValueError(\"Discount must be between 0 and 100.\")\n    discount_amount = original_price * (discount_percent / 100)\n    return original_price - discount_amount\n\nif __name__ == \"__main__\":\n    # Example usage\n    try:\n        price = 100.0\n        discount = 20.0\n        result = calculate_discounted_price(price, discount)\n        print(f\"Original: ${price}, Discount: {discount}%, Final: ${result:.2f}\")\n    except ValueError as e:\n        print(f\"Error: {e}\")",
+      "test_main.py": "import pytest\nfrom main import calculate_discounted_price\n\ndef test_valid_discount():\n    assert calculate_discounted_price(100.0, 0.0) == 100.0\n    assert calculate_discounted_price(100.0, 50.0) == 50.0\n    assert calculate_discounted_price(100.0, 100.0) == 0.0\n    assert calculate_discounted_price(200.0, 25.0) == 150.0\n\ndef test_invalid_discount_below_range():\n    with pytest.raises(ValueError, match=\"Discount must be between 0 and 100.\"):\n        calculate_discounted_price(100.0, -1.0)\n\ndef test_invalid_discount_above_range():\n    with pytest.raises(ValueError, match=\"Discount must be between 0 and 100.\"):\n        calculate_discounted_price(100.0, 101.0)\n\ndef test_edge_cases():\n    assert calculate_discounted_price(0.0, 50.0) == 0.0\n    assert calculate_discounted_price(99.99, 0.0) == 99.99\n    assert calculate_discounted_price(99.99, 100.0) == 0.0"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 4,
+      "passed_tests": 4,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "....                                                                     [100%]\n4 passed in 0.07s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_unmyabt4",
+      "total_lines": 49,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 4,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "....                                                                     [100%]\n4 passed in 0.07s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_unmyabt4",
+          "total_lines": 49,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

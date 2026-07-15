@@ -1,0 +1,242 @@
+{
+  "sample_id": "mbpp_141",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": true,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 1,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 62.2128,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_q96opz48",
+    "total_lines": 33,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "initial_score": 0.705,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert pancake_sort([15, 79, 25, 38, 69]) == [15, 25, 38, 69, 79]\n               ^^^^^^^^^^^^\nE       NameError: name 'pancake_sort' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'pancake_sort' is not...\n1 failed in 0.23s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert pancake_sort([15, 79, 25, 38, 69]) == [15, 25, 38, 69, 79]\n               ^^^^^^^^^^^^\nE       NameError: name 'pancake_sort' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'pancake_sort' is not...\n1 failed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4ko567d6",
+        "total_lines": 27,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "NameError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.1
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.6,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_q96opz48",
+        "total_lines": 33,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to sort a list of elements using pancake sort.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert pancake_sort([15, 79, 25, 38, 69]) == [15, 25, 38, 69, 79]\nassert pancake_sort([98, 12, 54, 36, 85]) == [12, 36, 54, 85, 98]\nassert pancake_sort([41, 42, 32, 12, 23]) == [12, 23, 32, 41, 42]\n",
+  "raw_result": {
+    "success": true,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to sort a list of elements using pancake sort.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert pancake_sort([15, 79, 25, 38, 69]) == [15, 25, 38, 69, 79]\nassert pancake_sort([98, 12, 54, 36, 85]) == [12, 36, 54, 85, 98]\nassert pancake_sort([41, 42, 32, 12, 23]) == [12, 23, 32, 41, 42]\n",
+    "requirement_analysis": {
+      "summary": "实现一个使用煎饼排序算法对列表进行排序的函数。",
+      "functional_requirements": [
+        "实现一个名为 pancake_sort 的函数，该函数接收一个整数列表作为参数，并返回一个按升序排列的新列表。"
+      ],
+      "inputs": [
+        "一个包含整数的列表"
+      ],
+      "outputs": [
+        "一个按照升序排列的整数列表"
+      ],
+      "constraints": [
+        "函数名必须为 pancake_sort",
+        "不能使用 input() 函数",
+        "程序不应是交互式的",
+        "代码需要能够被 pytest 测试框架测试"
+      ],
+      "edge_cases": [
+        "空列表输入",
+        "单元素列表输入",
+        "已经排序好的列表输入",
+        "逆序排列的列表输入",
+        "含有重复元素的列表输入"
+      ],
+      "testable_points": [
+        "给定列表 [15, 79, 25, 38, 69] 应返回 [15, 25, 38, 69, 79]",
+        "给定列表 [98, 12, 54, 36, 85] 应返回 [12, 36, 54, 85, 98]",
+        "给定列表 [41, 42, 32, 12, 23] 应返回 [12, 23, 32, 41, 42]",
+        "空列表 [] 应返回 []",
+        "单元素列表 [5] 应返回 [5]",
+        "已排序列表 [1, 2, 3, 4, 5] 应返回 [1, 2, 3, 4, 5]",
+        "逆序列表 [5, 4, 3, 2, 1] 应返回 [1, 2, 3, 4, 5]",
+        "含重复元素列表 [3, 2, 3, 1, 2] 应返回 [1, 2, 2, 3, 3]"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "模块化 Python 程序",
+      "description": "将排序逻辑封装在一个单独的模块中，便于测试和维护。",
+      "architecture": "modular_python",
+      "covered_requirements": [
+        "实现一个名为 pancake_sort 的函数，该函数接收一个整数列表作为参数，并返回一个按升序排列的新列表。"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.4,
+      "initial_score": 0.6
+    },
+    "final_files": {
+      "main.py": "def flip(arr, k):\n    arr[:k+1] = arr[:k+1][::-1]\n\n\ndef find_max_index(arr, n):\n    return arr.index(max(arr[:n]))\n\n\ndef pancake_sort(arr):\n    cur_size = len(arr)\n    while cur_size > 1:\n        max_index = find_max_index(arr, cur_size)\n        if max_index != cur_size - 1:\n            # Move the maximum number to the beginning\n            if max_index != 0:\n                flip(arr, max_index)\n            # Flip it to its correct position\n            flip(arr, cur_size - 1)\n        cur_size -= 1\n    return arr\n",
+      "test_main.py": "import pytest\nfrom main import pancake_sort\n\n\ndef test_pancake_sort():\n    assert pancake_sort([15, 79, 25, 38, 69]) == [15, 25, 38, 69, 79]\n    assert pancake_sort([98, 12, 54, 36, 85]) == [12, 36, 54, 85, 98]\n    assert pancake_sort([41, 42, 32, 12, 23]) == [12, 23, 32, 41, 42]\n    assert pancake_sort([]) == []\n    assert pancake_sort([5]) == [5]\n    assert pancake_sort([1, 2, 3, 4, 5]) == [1, 2, 3, 4, 5]\n    assert pancake_sort([5, 4, 3, 2, 1]) == [1, 2, 3, 4, 5]\n    assert pancake_sort([3, 2, 3, 1, 2]) == [1, 2, 2, 3, 3]"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_q96opz48",
+      "total_lines": 33,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 0.705,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert pancake_sort([15, 79, 25, 38, 69]) == [15, 25, 38, 69, 79]\n               ^^^^^^^^^^^^\nE       NameError: name 'pancake_sort' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'pancake_sort' is not...\n1 failed in 0.23s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert pancake_sort([15, 79, 25, 38, 69]) == [15, 25, 38, 69, 79]\n               ^^^^^^^^^^^^\nE       NameError: name 'pancake_sort' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'pancake_sort' is not...\n1 failed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4ko567d6",
+          "total_lines": 27,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "NameError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.1
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.6,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_q96opz48",
+          "total_lines": 33,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "实现一个使用煎饼排序算法对列表进行排序的函数。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "基于类的简单 Python 程序",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_type": "NameError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.1,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

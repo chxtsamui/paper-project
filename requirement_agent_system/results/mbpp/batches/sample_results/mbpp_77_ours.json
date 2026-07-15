@@ -1,0 +1,257 @@
+{
+  "sample_id": "mbpp_77",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "AssertionError",
+  "runtime_seconds": 54.8887,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.21s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.21s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y0a480uv",
+    "total_lines": 18,
+    "repo_mode": false,
+    "final_score": 0.0192
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.21s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.21s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y0a480uv",
+        "total_lines": 18,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化Python程序",
+      "initial_score": 0.52,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.25s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.25s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent__2e4n9dr",
+        "total_lines": 15,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the difference between sum of even and odd digits.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_Diff (12345) == False\nassert is_Diff(1212112) == True\nassert is_Diff(1212) == False\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the difference between sum of even and odd digits.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_Diff (12345) == False\nassert is_Diff(1212112) == True\nassert is_Diff(1212) == False\n",
+    "requirement_analysis": {
+      "summary": "编写一个Python函数，计算给定数字中偶数位与奇数位之和的差值，并根据结果返回布尔值。",
+      "functional_requirements": [
+        "计算输入整数中所有偶数位数字之和",
+        "计算输入整数中所有奇数位数字之和",
+        "比较偶数位数字总和与奇数位数字总和的差异",
+        "如果偶数位数字总和大于奇数位数字总和，则返回True；否则返回False"
+      ],
+      "inputs": [
+        "一个正整数（int类型）作为输入参数"
+      ],
+      "outputs": [
+        "一个布尔值（bool类型），表示偶数位数字总和是否大于奇数位数字总和"
+      ],
+      "constraints": [
+        "函数名必须为is_Diff",
+        "代码不能包含input()函数调用",
+        "程序不应是交互式的",
+        "代码需要能够通过pytest进行测试"
+      ],
+      "edge_cases": [
+        "当输入为0时的行为",
+        "处理非常大的整数",
+        "处理负数的情况"
+      ],
+      "testable_points": [
+        "对于特定输入12345, 函数应返回False",
+        "对于特定输入1212112, 函数应返回True",
+        "对于特定输入1212, 函数应返回False",
+        "检查函数对边界情况如0或极大数值的响应",
+        "验证函数正确处理负数输入"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "description": "创建一个简单的Python脚本，其中包含is_Diff函数。该脚本将直接实现所需功能，不依赖于外部库或复杂的架构。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "计算输入整数中所有偶数位数字之和",
+        "计算输入整数中所有奇数位数字之和",
+        "比较偶数位数字总和与奇数位数字总和的差异",
+        "如果偶数位数字总和大于奇数位数字总和，则返回True；否则返回False"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.35,
+      "initial_score": 0.65
+    },
+    "final_files": {
+      "main.py": "def is_Diff(n: int) -> bool:\n    even_sum, odd_sum = 0, 0\n    for digit in str(abs(n)):\n        if int(digit) % 2 == 0:\n            even_sum += int(digit)\n        else:\n            odd_sum += int(digit)\n    return even_sum > odd_sum\n\nif __name__ == \"__main__\":\n    print(is_Diff(12345))",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert is_Diff (12345) == False\n    assert is_Diff(1212112) == True\n    assert is_Diff(1212) == False\n"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.21s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.21s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y0a480uv",
+      "total_lines": 18,
+      "repo_mode": false,
+      "final_score": 0.0192
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.21s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.21s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y0a480uv",
+          "total_lines": 18,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化Python程序",
+        "initial_score": 0.52,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.25s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert is_Diff (12345) == False\n        assert is_Diff(1212112) == True\n>       assert is_Diff(1212) == False\nE       assert True == False\nE        +  where True = is_Diff(1212)\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert True == False\n1 failed in 0.25s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent__2e4n9dr",
+          "total_lines": 15,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "编写一个Python函数，计算给定数字中偶数位与奇数位之和的差值，并根据结果返回布尔值。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "编写一个Python函数，计算给定数字中偶数位与奇数位之和的差值，并根据结果返回布尔值。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "模块化Python程序",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

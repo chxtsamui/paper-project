@@ -1,0 +1,18 @@
+[
+  {
+    "method": "Ours",
+    "total_samples": 100,
+    "success_count": 20,
+    "success_rate": 0.2,
+    "avg_test_pass_rate": 0.2,
+    "avg_plans_tried": 2.61,
+    "avg_repair_count": 0.01,
+    "avg_switch_count": 2.41,
+    "avg_runtime_seconds": 42.319,
+    "error_type_distribution": {
+      "None": 20,
+      "NameError": 80
+    },
+    "avg_history_steps": 2.62
+  }
+]

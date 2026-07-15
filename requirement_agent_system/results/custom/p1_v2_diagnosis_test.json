@@ -1,0 +1,1352 @@
+[
+  {
+    "sample_id": "todo_manager",
+    "source": "custom",
+    "method": "Ours",
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": false,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "success": false,
+    "total_history_steps": 3,
+    "plans_tried": 3,
+    "repair_count": 0,
+    "switch_count": 3,
+    "final_test_pass_rate": 0.0,
+    "final_error_type": "Unknown",
+    "runtime_seconds": 18.4752,
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 0,
+      "passed_tests": 0,
+      "failed_tests": 0,
+      "test_pass_rate": 0.0,
+      "stdout": "\nno tests ran in 0.02s\n",
+      "stderr": "",
+      "error_log": "\nno tests ran in 0.02s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_75pp2mdt",
+      "total_lines": 0,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 5,
+      "final_score": 0.0574
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.02s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.02s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_75pp2mdt",
+          "total_lines": 0,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Fallback error analysis decision.",
+          "failure_penalty": 0.25,
+          "error_source": "Implementation-level Error",
+          "severity": "large",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.6
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.01s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.01s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9d1veijf",
+          "total_lines": 0,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Fallback error analysis decision.",
+          "failure_penalty": 0.25,
+          "error_source": "Implementation-level Error",
+          "severity": "large",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.6
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_3",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.01s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.01s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_emxputuf",
+          "total_lines": 0,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Fallback error analysis decision.",
+          "failure_penalty": 0.25,
+          "error_source": "Implementation-level Error",
+          "severity": "large",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.6
+        }
+      }
+    ],
+    "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+    "raw_result": {
+      "success": false,
+      "system_version": "v2",
+      "config": {
+        "benchmark_mode": true,
+        "use_error_analyzer_v2": true,
+        "use_error_routing": false,
+        "use_failure_memory": false,
+        "allow_test_regeneration": false,
+        "memory_scope": "none",
+        "write_memory_policy": "switch_only",
+        "max_memory_penalty": 0.4,
+        "repair_threshold": 0.5,
+        "switch_threshold": 0.4
+      },
+      "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+      "requirement_analysis": {
+        "summary": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+        "functional_requirements": [
+          "实现需求中描述的核心功能"
+        ],
+        "inputs": [
+          "需求中描述的输入参数"
+        ],
+        "outputs": [
+          "需求中描述的输出结果"
+        ],
+        "constraints": [
+          "使用 Python 标准库实现"
+        ],
+        "edge_cases": [
+          "空输入或不存在的查询目标"
+        ],
+        "testable_points": [
+          "核心功能可以被 pytest 验证"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 程序",
+        "description": "使用一个 main.py 实现核心功能，保留 CLI 入口并暴露可测试函数或类。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "实现需求中描述的核心功能"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.35,
+        "initial_score": 0.65
+      },
+      "final_files": {
+        "main.py": "",
+        "test_main.py": ""
+      },
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 0,
+        "passed_tests": 0,
+        "failed_tests": 0,
+        "test_pass_rate": 0.0,
+        "stdout": "\nno tests ran in 0.02s\n",
+        "stderr": "",
+        "error_log": "\nno tests ran in 0.02s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_75pp2mdt",
+        "total_lines": 0,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 5,
+        "final_score": 0.0574
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件 CLI 程序",
+          "initial_score": 0.65,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.02s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.02s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_75pp2mdt",
+            "total_lines": 0,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "Unknown",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Fallback error analysis decision.",
+            "failure_penalty": 0.25,
+            "error_source": "Implementation-level Error",
+            "severity": "large",
+            "responsible_stage": "Unknown",
+            "suggested_decision": "switch_plan",
+            "affected_requirements": [],
+            "evidence": [
+              "test_pass_rate=0.0"
+            ],
+            "confidence": 0.6
+          }
+        },
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_2",
+          "plan_name": "基于类的简单 Python 程序",
+          "initial_score": 0.65,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.01s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.01s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_9d1veijf",
+            "total_lines": 0,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "Unknown",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Fallback error analysis decision.",
+            "failure_penalty": 0.25,
+            "error_source": "Implementation-level Error",
+            "severity": "large",
+            "responsible_stage": "Unknown",
+            "suggested_decision": "switch_plan",
+            "affected_requirements": [],
+            "evidence": [
+              "test_pass_rate=0.0"
+            ],
+            "confidence": 0.6
+          }
+        },
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_3",
+          "plan_name": "模块化 Python 程序",
+          "initial_score": 0.48,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.01s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.01s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_emxputuf",
+            "total_lines": 0,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "Unknown",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Fallback error analysis decision.",
+            "failure_penalty": 0.25,
+            "error_source": "Implementation-level Error",
+            "severity": "large",
+            "responsible_stage": "Unknown",
+            "suggested_decision": "switch_plan",
+            "affected_requirements": [],
+            "evidence": [
+              "test_pass_rate=0.0"
+            ],
+            "confidence": 0.6
+          }
+        }
+      ],
+      "failure_memory_added": [
+        {
+          "requirement_summary": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+          "failed_plan_id": "plan_1",
+          "failed_plan_name": "单文件 CLI 程序",
+          "failed_architecture": "single_file_cli",
+          "target_files": [],
+          "error_type": "Unknown",
+          "error_level": "large",
+          "failure_reason": "Fallback error analysis decision.",
+          "penalty": 0.25,
+          "repo_mode": false
+        },
+        {
+          "requirement_summary": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+          "failed_plan_id": "plan_2",
+          "failed_plan_name": "基于类的简单 Python 程序",
+          "failed_architecture": "simple_class_based",
+          "target_files": [],
+          "error_type": "Unknown",
+          "error_level": "large",
+          "failure_reason": "Fallback error analysis decision.",
+          "penalty": 0.25,
+          "repo_mode": false
+        },
+        {
+          "requirement_summary": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+          "failed_plan_id": "plan_3",
+          "failed_plan_name": "模块化 Python 程序",
+          "failed_architecture": "modular_python",
+          "target_files": [],
+          "error_type": "Unknown",
+          "error_level": "large",
+          "failure_reason": "Fallback error analysis decision.",
+          "penalty": 0.25,
+          "repo_mode": false
+        }
+      ],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  },
+  {
+    "sample_id": "book_manager",
+    "source": "custom",
+    "method": "Ours",
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": false,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "success": false,
+    "total_history_steps": 3,
+    "plans_tried": 3,
+    "repair_count": 0,
+    "switch_count": 3,
+    "final_test_pass_rate": 0.0,
+    "final_error_type": "Unknown",
+    "runtime_seconds": 17.453,
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 0,
+      "passed_tests": 0,
+      "failed_tests": 0,
+      "test_pass_rate": 0.0,
+      "stdout": "\nno tests ran in 0.01s\n",
+      "stderr": "",
+      "error_log": "\nno tests ran in 0.01s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_yp8sb7we",
+      "total_lines": 0,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 5,
+      "final_score": 0.0574
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.01s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.01s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_yp8sb7we",
+          "total_lines": 0,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Fallback error analysis decision.",
+          "failure_penalty": 0.25,
+          "error_source": "Implementation-level Error",
+          "severity": "large",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.6
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.01s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.01s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d_0irbeg",
+          "total_lines": 0,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Fallback error analysis decision.",
+          "failure_penalty": 0.25,
+          "error_source": "Implementation-level Error",
+          "severity": "large",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.6
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_3",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.01s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.01s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_dgbvxuu6",
+          "total_lines": 0,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Fallback error analysis decision.",
+          "failure_penalty": 0.25,
+          "error_source": "Implementation-level Error",
+          "severity": "large",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.6
+        }
+      }
+    ],
+    "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+    "raw_result": {
+      "success": false,
+      "system_version": "v2",
+      "config": {
+        "benchmark_mode": true,
+        "use_error_analyzer_v2": true,
+        "use_error_routing": false,
+        "use_failure_memory": false,
+        "allow_test_regeneration": false,
+        "memory_scope": "none",
+        "write_memory_policy": "switch_only",
+        "max_memory_penalty": 0.4,
+        "repair_threshold": 0.5,
+        "switch_threshold": 0.4
+      },
+      "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+      "requirement_analysis": {
+        "summary": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+        "functional_requirements": [
+          "实现需求中描述的核心功能"
+        ],
+        "inputs": [
+          "需求中描述的输入参数"
+        ],
+        "outputs": [
+          "需求中描述的输出结果"
+        ],
+        "constraints": [
+          "使用 Python 标准库实现"
+        ],
+        "edge_cases": [
+          "空输入或不存在的查询目标"
+        ],
+        "testable_points": [
+          "核心功能可以被 pytest 验证"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 程序",
+        "description": "使用一个 main.py 实现核心功能，保留 CLI 入口并暴露可测试函数或类。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "实现需求中描述的核心功能"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.35,
+        "initial_score": 0.65
+      },
+      "final_files": {
+        "main.py": "",
+        "test_main.py": ""
+      },
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 0,
+        "passed_tests": 0,
+        "failed_tests": 0,
+        "test_pass_rate": 0.0,
+        "stdout": "\nno tests ran in 0.01s\n",
+        "stderr": "",
+        "error_log": "\nno tests ran in 0.01s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_yp8sb7we",
+        "total_lines": 0,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 5,
+        "final_score": 0.0574
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件 CLI 程序",
+          "initial_score": 0.65,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.01s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.01s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_yp8sb7we",
+            "total_lines": 0,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "Unknown",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Fallback error analysis decision.",
+            "failure_penalty": 0.25,
+            "error_source": "Implementation-level Error",
+            "severity": "large",
+            "responsible_stage": "Unknown",
+            "suggested_decision": "switch_plan",
+            "affected_requirements": [],
+            "evidence": [
+              "test_pass_rate=0.0"
+            ],
+            "confidence": 0.6
+          }
+        },
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_2",
+          "plan_name": "基于类的简单 Python 程序",
+          "initial_score": 0.65,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.01s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.01s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d_0irbeg",
+            "total_lines": 0,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "Unknown",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Fallback error analysis decision.",
+            "failure_penalty": 0.25,
+            "error_source": "Implementation-level Error",
+            "severity": "large",
+            "responsible_stage": "Unknown",
+            "suggested_decision": "switch_plan",
+            "affected_requirements": [],
+            "evidence": [
+              "test_pass_rate=0.0"
+            ],
+            "confidence": 0.6
+          }
+        },
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_3",
+          "plan_name": "模块化 Python 程序",
+          "initial_score": 0.48,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.01s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.01s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_dgbvxuu6",
+            "total_lines": 0,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "Unknown",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Fallback error analysis decision.",
+            "failure_penalty": 0.25,
+            "error_source": "Implementation-level Error",
+            "severity": "large",
+            "responsible_stage": "Unknown",
+            "suggested_decision": "switch_plan",
+            "affected_requirements": [],
+            "evidence": [
+              "test_pass_rate=0.0"
+            ],
+            "confidence": 0.6
+          }
+        }
+      ],
+      "failure_memory_added": [
+        {
+          "requirement_summary": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+          "failed_plan_id": "plan_1",
+          "failed_plan_name": "单文件 CLI 程序",
+          "failed_architecture": "single_file_cli",
+          "target_files": [],
+          "error_type": "Unknown",
+          "error_level": "large",
+          "failure_reason": "Fallback error analysis decision.",
+          "penalty": 0.25,
+          "repo_mode": false
+        },
+        {
+          "requirement_summary": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+          "failed_plan_id": "plan_2",
+          "failed_plan_name": "基于类的简单 Python 程序",
+          "failed_architecture": "simple_class_based",
+          "target_files": [],
+          "error_type": "Unknown",
+          "error_level": "large",
+          "failure_reason": "Fallback error analysis decision.",
+          "penalty": 0.25,
+          "repo_mode": false
+        },
+        {
+          "requirement_summary": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+          "failed_plan_id": "plan_3",
+          "failed_plan_name": "模块化 Python 程序",
+          "failed_architecture": "modular_python",
+          "target_files": [],
+          "error_type": "Unknown",
+          "error_level": "large",
+          "failure_reason": "Fallback error analysis decision.",
+          "penalty": 0.25,
+          "repo_mode": false
+        }
+      ],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  },
+  {
+    "sample_id": "student_grade_manager",
+    "source": "custom",
+    "method": "Ours",
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": false,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "success": false,
+    "total_history_steps": 3,
+    "plans_tried": 3,
+    "repair_count": 0,
+    "switch_count": 3,
+    "final_test_pass_rate": 0.0,
+    "final_error_type": "Unknown",
+    "runtime_seconds": 17.7366,
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 0,
+      "passed_tests": 0,
+      "failed_tests": 0,
+      "test_pass_rate": 0.0,
+      "stdout": "\nno tests ran in 0.01s\n",
+      "stderr": "",
+      "error_log": "\nno tests ran in 0.01s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_m6i4utvh",
+      "total_lines": 0,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 5,
+      "final_score": 0.0574
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.01s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.01s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_m6i4utvh",
+          "total_lines": 0,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Fallback error analysis decision.",
+          "failure_penalty": 0.25,
+          "error_source": "Implementation-level Error",
+          "severity": "large",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.6
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.01s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.01s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_endqemkd",
+          "total_lines": 0,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Fallback error analysis decision.",
+          "failure_penalty": 0.25,
+          "error_source": "Implementation-level Error",
+          "severity": "large",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.6
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_3",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.01s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.01s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_iurnkdio",
+          "total_lines": 0,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Fallback error analysis decision.",
+          "failure_penalty": 0.25,
+          "error_source": "Implementation-level Error",
+          "severity": "large",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "switch_plan",
+          "affected_requirements": [],
+          "evidence": [
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.6
+        }
+      }
+    ],
+    "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+    "raw_result": {
+      "success": false,
+      "system_version": "v2",
+      "config": {
+        "benchmark_mode": true,
+        "use_error_analyzer_v2": true,
+        "use_error_routing": false,
+        "use_failure_memory": false,
+        "allow_test_regeneration": false,
+        "memory_scope": "none",
+        "write_memory_policy": "switch_only",
+        "max_memory_penalty": 0.4,
+        "repair_threshold": 0.5,
+        "switch_threshold": 0.4
+      },
+      "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+      "requirement_analysis": {
+        "summary": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+        "functional_requirements": [
+          "实现需求中描述的核心功能"
+        ],
+        "inputs": [
+          "需求中描述的输入参数"
+        ],
+        "outputs": [
+          "需求中描述的输出结果"
+        ],
+        "constraints": [
+          "使用 Python 标准库实现"
+        ],
+        "edge_cases": [
+          "空输入或不存在的查询目标"
+        ],
+        "testable_points": [
+          "核心功能可以被 pytest 验证"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 程序",
+        "description": "使用一个 main.py 实现核心功能，保留 CLI 入口并暴露可测试函数或类。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "实现需求中描述的核心功能"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.35,
+        "initial_score": 0.65
+      },
+      "final_files": {
+        "main.py": "",
+        "test_main.py": ""
+      },
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 0,
+        "passed_tests": 0,
+        "failed_tests": 0,
+        "test_pass_rate": 0.0,
+        "stdout": "\nno tests ran in 0.01s\n",
+        "stderr": "",
+        "error_log": "\nno tests ran in 0.01s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_m6i4utvh",
+        "total_lines": 0,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 5,
+        "final_score": 0.0574
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件 CLI 程序",
+          "initial_score": 0.65,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.01s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.01s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_m6i4utvh",
+            "total_lines": 0,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "Unknown",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Fallback error analysis decision.",
+            "failure_penalty": 0.25,
+            "error_source": "Implementation-level Error",
+            "severity": "large",
+            "responsible_stage": "Unknown",
+            "suggested_decision": "switch_plan",
+            "affected_requirements": [],
+            "evidence": [
+              "test_pass_rate=0.0"
+            ],
+            "confidence": 0.6
+          }
+        },
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_2",
+          "plan_name": "基于类的简单 Python 程序",
+          "initial_score": 0.65,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.01s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.01s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_endqemkd",
+            "total_lines": 0,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "Unknown",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Fallback error analysis decision.",
+            "failure_penalty": 0.25,
+            "error_source": "Implementation-level Error",
+            "severity": "large",
+            "responsible_stage": "Unknown",
+            "suggested_decision": "switch_plan",
+            "affected_requirements": [],
+            "evidence": [
+              "test_pass_rate=0.0"
+            ],
+            "confidence": 0.6
+          }
+        },
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_3",
+          "plan_name": "模块化 Python 程序",
+          "initial_score": 0.48,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.01s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.01s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_iurnkdio",
+            "total_lines": 0,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "Unknown",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Fallback error analysis decision.",
+            "failure_penalty": 0.25,
+            "error_source": "Implementation-level Error",
+            "severity": "large",
+            "responsible_stage": "Unknown",
+            "suggested_decision": "switch_plan",
+            "affected_requirements": [],
+            "evidence": [
+              "test_pass_rate=0.0"
+            ],
+            "confidence": 0.6
+          }
+        }
+      ],
+      "failure_memory_added": [
+        {
+          "requirement_summary": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+          "failed_plan_id": "plan_1",
+          "failed_plan_name": "单文件 CLI 程序",
+          "failed_architecture": "single_file_cli",
+          "target_files": [],
+          "error_type": "Unknown",
+          "error_level": "large",
+          "failure_reason": "Fallback error analysis decision.",
+          "penalty": 0.25,
+          "repo_mode": false
+        },
+        {
+          "requirement_summary": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+          "failed_plan_id": "plan_2",
+          "failed_plan_name": "基于类的简单 Python 程序",
+          "failed_architecture": "simple_class_based",
+          "target_files": [],
+          "error_type": "Unknown",
+          "error_level": "large",
+          "failure_reason": "Fallback error analysis decision.",
+          "penalty": 0.25,
+          "repo_mode": false
+        },
+        {
+          "requirement_summary": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+          "failed_plan_id": "plan_3",
+          "failed_plan_name": "模块化 Python 程序",
+          "failed_architecture": "modular_python",
+          "target_files": [],
+          "error_type": "Unknown",
+          "error_level": "large",
+          "failure_reason": "Fallback error analysis decision.",
+          "penalty": 0.25,
+          "repo_mode": false
+        }
+      ],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  }
+]

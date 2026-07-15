@@ -1,0 +1,130 @@
+{
+  "sample_id": "todo_manager",
+  "source": "custom",
+  "method": "Direct",
+  "success": false,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 0.75,
+  "final_error_type": "Unknown",
+  "runtime_seconds": 25.9209,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 4,
+    "passed_tests": 3,
+    "failed_tests": 1,
+    "test_pass_rate": 0.75,
+    "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n________________________ test_list_tasks_returns_copy _________________________\n\n    def test_list_tasks_returns_copy():\n        manager = TodoManager()\n        manager.add_task(\"Test task\")\n        tasks = manager.list_tasks()\n        tasks[0]['completed'] = True\n        # Original should remain unchanged\n>       assert manager.list_tasks()[0]['completed'] is False\nE       assert True is False\n\ntest_main.py:34: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_tasks_returns_copy - assert True is False\n1 failed, 3 passed in 0.65s\n",
+    "stderr": "",
+    "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n________________________ test_list_tasks_returns_copy _________________________\n\n    def test_list_tasks_returns_copy():\n        manager = TodoManager()\n        manager.add_task(\"Test task\")\n        tasks = manager.list_tasks()\n        tasks[0]['completed'] = True\n        # Original should remain unchanged\n>       assert manager.list_tasks()[0]['completed'] is False\nE       assert True is False\n\ntest_main.py:34: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_tasks_returns_copy - assert True is False\n1 failed, 3 passed in 0.65s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_0cldqtq0",
+    "total_lines": 98,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 3,
+        "failed_tests": 1,
+        "test_pass_rate": 0.75,
+        "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n________________________ test_list_tasks_returns_copy _________________________\n\n    def test_list_tasks_returns_copy():\n        manager = TodoManager()\n        manager.add_task(\"Test task\")\n        tasks = manager.list_tasks()\n        tasks[0]['completed'] = True\n        # Original should remain unchanged\n>       assert manager.list_tasks()[0]['completed'] is False\nE       assert True is False\n\ntest_main.py:34: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_tasks_returns_copy - assert True is False\n1 failed, 3 passed in 0.65s\n",
+        "stderr": "",
+        "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n________________________ test_list_tasks_returns_copy _________________________\n\n    def test_list_tasks_returns_copy():\n        manager = TodoManager()\n        manager.add_task(\"Test task\")\n        tasks = manager.list_tasks()\n        tasks[0]['completed'] = True\n        # Original should remain unchanged\n>       assert manager.list_tasks()[0]['completed'] is False\nE       assert True is False\n\ntest_main.py:34: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_tasks_returns_copy - assert True is False\n1 failed, 3 passed in 0.65s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_0cldqtq0",
+        "total_lines": 98,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "Unknown",
+        "error_level": "large",
+        "decision": "failed",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+  "raw_result": {
+    "success": false,
+    "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class TodoManager:\n    def __init__(self):\n        self.todos = []\n        self.next_id = 1\n\n    def add_task(self, description):\n        task = {\n            'id': self.next_id,\n            'description': description,\n            'completed': False\n        }\n        self.todos.append(task)\n        self.next_id += 1\n        return task['id']\n\n    def complete_task(self, task_id):\n        for task in self.todos:\n            if task['id'] == task_id:\n                task['completed'] = True\n                return True\n        return False\n\n    def delete_task(self, task_id):\n        for i, task in enumerate(self.todos):\n            if task['id'] == task_id:\n                self.todos.pop(i)\n                return True\n        return False\n\n    def list_tasks(self):\n        return self.todos.copy()\n\n# CLI interface\nif __name__ == \"__main__\":\n    manager = TodoManager()\n    \n    # Example usage (not interactive, for demonstration and testability)\n    # In real use, this would be replaced with argparse or input loop\n    print(\"Adding tasks...\")\n    id1 = manager.add_task(\"Buy groceries\")\n    id2 = manager.add_task(\"Call mom\")\n    print(f\"Added task {id1}: Buy groceries\")\n    print(f\"Added task {id2}: Call mom\")\n    \n    print(\"\\nListing all tasks:\")\n    for t in manager.list_tasks():\n        status = \"✓\" if t['completed'] else \"✗\"\n        print(f\"[{status}] {t['id']}. {t['description']}\")\n    \n    print(\"\\nCompleting task 1...\")\n    manager.complete_task(id1)\n    \n    print(\"\\nListing all tasks after completion:\")\n    for t in manager.list_tasks():\n        status = \"✓\" if t['completed'] else \"✗\"\n        print(f\"[{status}] {t['id']}. {t['description']}\")\n    \n    print(\"\\nDeleting task 2...\")\n    manager.delete_task(id2)\n    \n    print(\"\\nListing all tasks after deletion:\")\n    for t in manager.list_tasks():\n        status = \"✓\" if t['completed'] else \"✗\"\n        print(f\"[{status}] {t['id']}. {t['description']}\")",
+      "test_main.py": "import pytest\nfrom main import TodoManager\n\ndef test_add_task():\n    manager = TodoManager()\n    assert manager.add_task(\"Test task\") == 1\n    assert len(manager.list_tasks()) == 1\n    assert manager.list_tasks()[0]['description'] == \"Test task\"\n    assert manager.list_tasks()[0]['completed'] is False\n\ndef test_complete_task():\n    manager = TodoManager()\n    manager.add_task(\"Test task\")\n    assert manager.complete_task(1) is True\n    assert manager.list_tasks()[0]['completed'] is True\n    assert manager.complete_task(999) is False  # non-existent ID\n\ndef test_delete_task():\n    manager = TodoManager()\n    manager.add_task(\"Task 1\")\n    manager.add_task(\"Task 2\")\n    assert len(manager.list_tasks()) == 2\n    assert manager.delete_task(1) is True\n    assert len(manager.list_tasks()) == 1\n    assert manager.list_tasks()[0]['description'] == \"Task 2\"\n    assert manager.delete_task(999) is False  # non-existent ID\n\ndef test_list_tasks_returns_copy():\n    manager = TodoManager()\n    manager.add_task(\"Test task\")\n    tasks = manager.list_tasks()\n    tasks[0]['completed'] = True\n    # Original should remain unchanged\n    assert manager.list_tasks()[0]['completed'] is False"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 4,
+      "passed_tests": 3,
+      "failed_tests": 1,
+      "test_pass_rate": 0.75,
+      "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n________________________ test_list_tasks_returns_copy _________________________\n\n    def test_list_tasks_returns_copy():\n        manager = TodoManager()\n        manager.add_task(\"Test task\")\n        tasks = manager.list_tasks()\n        tasks[0]['completed'] = True\n        # Original should remain unchanged\n>       assert manager.list_tasks()[0]['completed'] is False\nE       assert True is False\n\ntest_main.py:34: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_tasks_returns_copy - assert True is False\n1 failed, 3 passed in 0.65s\n",
+      "stderr": "",
+      "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n________________________ test_list_tasks_returns_copy _________________________\n\n    def test_list_tasks_returns_copy():\n        manager = TodoManager()\n        manager.add_task(\"Test task\")\n        tasks = manager.list_tasks()\n        tasks[0]['completed'] = True\n        # Original should remain unchanged\n>       assert manager.list_tasks()[0]['completed'] is False\nE       assert True is False\n\ntest_main.py:34: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_tasks_returns_copy - assert True is False\n1 failed, 3 passed in 0.65s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_0cldqtq0",
+      "total_lines": 98,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 3,
+          "failed_tests": 1,
+          "test_pass_rate": 0.75,
+          "stdout": "...F                                                                     [100%]\n================================== FAILURES ===================================\n________________________ test_list_tasks_returns_copy _________________________\n\n    def test_list_tasks_returns_copy():\n        manager = TodoManager()\n        manager.add_task(\"Test task\")\n        tasks = manager.list_tasks()\n        tasks[0]['completed'] = True\n        # Original should remain unchanged\n>       assert manager.list_tasks()[0]['completed'] is False\nE       assert True is False\n\ntest_main.py:34: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_tasks_returns_copy - assert True is False\n1 failed, 3 passed in 0.65s\n",
+          "stderr": "",
+          "error_log": "...F                                                                     [100%]\n================================== FAILURES ===================================\n________________________ test_list_tasks_returns_copy _________________________\n\n    def test_list_tasks_returns_copy():\n        manager = TodoManager()\n        manager.add_task(\"Test task\")\n        tasks = manager.list_tasks()\n        tasks[0]['completed'] = True\n        # Original should remain unchanged\n>       assert manager.list_tasks()[0]['completed'] is False\nE       assert True is False\n\ntest_main.py:34: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_list_tasks_returns_copy - assert True is False\n1 failed, 3 passed in 0.65s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_0cldqtq0",
+          "total_lines": 98,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "Unknown",
+          "error_level": "large",
+          "decision": "failed",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

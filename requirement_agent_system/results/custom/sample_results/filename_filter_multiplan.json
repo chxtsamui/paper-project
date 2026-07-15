@@ -1,0 +1,394 @@
+{
+  "sample_id": "filename_filter",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": false,
+  "total_history_steps": 3,
+  "plans_tried": 3,
+  "repair_count": 0,
+  "switch_count": 3,
+  "final_test_pass_rate": 0.875,
+  "final_error_type": "TestFailure",
+  "runtime_seconds": 113.4183,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 8,
+    "passed_tests": 7,
+    "failed_tests": 1,
+    "test_pass_rate": 0.875,
+    "stdout": ".F......                                                                 [100%]\n================================== FAILURES ===================================\n_______ test_given_file_test_datajson_and_empty_extension_returns_test ________\n\n    def test_given_file_test_datajson_and_empty_extension_returns_test():\n        f = FileNameFilter()\n>       assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_file_test_datajson_and_empty_extension_returns_test\n1 failed, 7 passed in 0.22s\n",
+    "stderr": "",
+    "error_log": ".F......                                                                 [100%]\n================================== FAILURES ===================================\n_______ test_given_file_test_datajson_and_empty_extension_returns_test ________\n\n    def test_given_file_test_datajson_and_empty_extension_returns_test():\n        f = FileNameFilter()\n>       assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_file_test_datajson_and_empty_extension_returns_test\n1 failed, 7 passed in 0.22s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_cqgpw3ki",
+    "total_lines": 62,
+    "repo_mode": false,
+    "final_score": 0.8514
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": false,
+        "total_tests": 0,
+        "passed_tests": 0,
+        "failed_tests": 0,
+        "test_pass_rate": 0.0,
+        "stdout": "",
+        "stderr": "  File \"main.py\", line 61\n    print(\"Usage: python main.py \\\"[\\\\\"file1.txt\\\\\", ...]\\\" <extension>\", file=sys.stderr)\n                                                 ^\nSyntaxError: unexpected character after line continuation character\n",
+        "error_log": "  File \"main.py\", line 61\n    print(\"Usage: python main.py \\\"[\\\\\"file1.txt\\\\\", ...]\\\" <extension>\", file=sys.stderr)\n                                                 ^\nSyntaxError: unexpected character after line continuation character\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_g8qxmey1",
+        "total_lines": 132,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "modular_python",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 1,
+        "failed_tests": 1,
+        "test_pass_rate": 0.5,
+        "stdout": "F.                                                                       [100%]\n================================== FAILURES ===================================\n____________________________ test_given_test_cases ____________________________\n\n    def test_given_test_cases():\n        # Given [\"A.TXT\", \"b.Png\", \"c.pdf\"] and \"txt\", returns [\"A.TXT\"]\n        assert filter_by_extension([\"A.TXT\", \"b.Png\", \"c.pdf\"], \"txt\") == [\"A.TXT\"]\n    \n        # Given [\"file.\", \"test\", \"data.json\"] and \"\" (empty extension), returns [\"test\"]\n>       assert filter_by_extension([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_test_cases - AssertionError: assert ['file.',...\n1 failed, 1 passed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F.                                                                       [100%]\n================================== FAILURES ===================================\n____________________________ test_given_test_cases ____________________________\n\n    def test_given_test_cases():\n        # Given [\"A.TXT\", \"b.Png\", \"c.pdf\"] and \"txt\", returns [\"A.TXT\"]\n        assert filter_by_extension([\"A.TXT\", \"b.Png\", \"c.pdf\"], \"txt\") == [\"A.TXT\"]\n    \n        # Given [\"file.\", \"test\", \"data.json\"] and \"\" (empty extension), returns [\"test\"]\n>       assert filter_by_extension([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_test_cases - AssertionError: assert ['file.',...\n1 failed, 1 passed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_oqx8wzop",
+        "total_lines": 77,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_3",
+      "plan_name": "simple_class_based",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 8,
+        "passed_tests": 7,
+        "failed_tests": 1,
+        "test_pass_rate": 0.875,
+        "stdout": ".F......                                                                 [100%]\n================================== FAILURES ===================================\n_______ test_given_file_test_datajson_and_empty_extension_returns_test ________\n\n    def test_given_file_test_datajson_and_empty_extension_returns_test():\n        f = FileNameFilter()\n>       assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_file_test_datajson_and_empty_extension_returns_test\n1 failed, 7 passed in 0.22s\n",
+        "stderr": "",
+        "error_log": ".F......                                                                 [100%]\n================================== FAILURES ===================================\n_______ test_given_file_test_datajson_and_empty_extension_returns_test ________\n\n    def test_given_file_test_datajson_and_empty_extension_returns_test():\n        f = FileNameFilter()\n>       assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_file_test_datajson_and_empty_extension_returns_test\n1 failed, 7 passed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_cqgpw3ki",
+        "total_lines": 62,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现文件名过滤工具，输入文件名列表和扩展名，返回匹配该扩展名的文件名，匹配时忽略大小写。",
+  "raw_result": {
+    "success": false,
+    "requirement": "实现文件名过滤工具，输入文件名列表和扩展名，返回匹配该扩展名的文件名，匹配时忽略大小写。",
+    "requirement_analysis": {
+      "summary": "实现一个文件名过滤工具，根据指定扩展名（忽略大小写）筛选输入的文件名列表。",
+      "functional_requirements": [
+        "支持接收文件名字符串列表和目标扩展名字符串作为输入",
+        "对每个文件名提取其扩展名（以最后一个点为分隔符，点后部分为扩展名）",
+        "比较文件扩展名与目标扩展名时忽略大小写",
+        "返回所有扩展名匹配的原始文件名（保持原格式，不修改大小写）"
+      ],
+      "inputs": [
+        "文件名字符串列表，如 [\"file.TXT\", \"image.png\", \"DOC.PDF\"]",
+        "目标扩展名字符串，如 \"txt\" 或 \"TXT\""
+      ],
+      "outputs": [
+        "匹配目标扩展名的文件名子列表，如输入 [\"a.TXT\", \"b.jpg\"] 和 \"txt\" 时输出 [\"a.TXT\"]",
+        "空列表当无匹配项时"
+      ],
+      "constraints": [
+        "扩展名匹配必须忽略大小写",
+        "扩展名提取应基于最后一个点（.）分割；若文件名无点，则无扩展名，不匹配任何非空扩展名",
+        "输入文件名列表可为空",
+        "目标扩展名可为空字符串：此时仅匹配无扩展名的文件名（即不含点的文件名）",
+        "不修改原始文件名的大小写或内容"
+      ],
+      "edge_cases": [
+        "文件名以点结尾，如 \"archive.\"，应视为扩展名为空",
+        "文件名包含多个点，如 \"my.file.tar.gz\"，只取最后一个点后的部分（\"gz\"）作为扩展名",
+        "目标扩展名为空字符串，需匹配所有不含点的文件名（如 [\"README\", \"Makefile\"]）",
+        "目标扩展名含点，如 \".txt\"，应按字面匹配（即要求扩展名等于 \".txt\"，而非 \"txt\"），但通常用户传入不带点的扩展名；需求未明确要求自动补点，故不自动处理",
+        "输入列表含重复文件名或空字符串文件名"
+      ],
+      "testable_points": [
+        "给定 [\"A.TXT\", \"b.Png\", \"c.pdf\"] 和 \"txt\"，返回 [\"A.TXT\"]",
+        "给定 [\"file.\", \"test\", \"data.json\"] 和 \"\"（空扩展名），返回 [\"test\"]",
+        "给定 [\"image.jpeg\", \"notes.TXT\"] 和 \"JPEG\"，返回 [\"image.jpeg\"]",
+        "给定 [\"script.py\", \"config\"] 和 \"py\"，返回 [\"script.py\"]",
+        "给定 [] 和 \"txt\"，返回 []",
+        "给定 [\"noext\", \"with.dot.txt\"] 和 \"\"，返回 [\"noext\"]",
+        "给定 [\"FILE.TXT\", \"file.txt\", \"File.Txt\"] 和 \"txt\"，返回全部三个",
+        "给定 [\"archive.tar.gz\"] 和 \"gz\"，返回 [\"archive.tar.gz\"]"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_3",
+      "plan_name": "simple_class_based",
+      "description": "基于类的简单Python程序：封装为FileNameFilter类，提供filter()方法，支持实例化后多次调用，状态无关，无副作用。",
+      "architecture": "simple_class_based",
+      "covered_requirements": [
+        "支持接收文件名字符串列表和目标扩展名字符串作为输入",
+        "对每个文件名提取其扩展名（以最后一个点为分隔符，点后部分为扩展名）",
+        "比较文件扩展名与目标扩展名时忽略大小写",
+        "返回所有扩展名匹配的原始文件名（保持原格式，不修改大小写）",
+        "扩展名提取应基于最后一个点（.）分割；若文件名无点，则无扩展名，不匹配任何非空扩展名",
+        "输入文件名列表可为空",
+        "目标扩展名可为空字符串：此时仅匹配无扩展名的文件名（即不含点的文件名）",
+        "不修改原始文件名的大小写或内容"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class FileNameFilter:\n    def filter(self, filenames, extension):\n        result = []\n        for filename in filenames:\n            if '.' in filename:\n                # Extract extension after last dot\n                parts = filename.rsplit('.', 1)\n                if len(parts) == 2:\n                    ext_part = parts[1]\n                else:\n                    ext_part = \"\"\n            else:\n                ext_part = \"\"\n            \n            # If extension is empty string, match only files without any dot\n            if extension == \"\":\n                if ext_part == \"\":\n                    result.append(filename)\n            else:\n                # Compare extensions case-insensitively\n                if ext_part.lower() == extension.lower():\n                    result.append(filename)\n        return result\n\n\nif __name__ == \"__main__\":\n    # Example usage (not required for tests)\n    pass",
+      "test_main.py": "import pytest\nfrom main import FileNameFilter\n\ndef test_given_ATXT_bPng_cpdf_and_txt_returns_ATXT():\n    f = FileNameFilter()\n    assert f.filter([\"A.TXT\", \"b.Png\", \"c.pdf\"], \"txt\") == [\"A.TXT\"]\n\ndef test_given_file_test_datajson_and_empty_extension_returns_test():\n    f = FileNameFilter()\n    assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\n\ndef test_given_imagejpeg_notesTXT_and_JPEG_returns_imagejpeg():\n    f = FileNameFilter()\n    assert f.filter([\"image.jpeg\", \"notes.TXT\"], \"JPEG\") == [\"image.jpeg\"]\n\ndef test_given_scriptpy_config_and_py_returns_scriptpy():\n    f = FileNameFilter()\n    assert f.filter([\"script.py\", \"config\"], \"py\") == [\"script.py\"]\n\ndef test_given_empty_list_and_txt_returns_empty_list():\n    f = FileNameFilter()\n    assert f.filter([], \"txt\") == []\n\ndef test_given_noext_withdottxt_and_empty_extension_returns_noext():\n    f = FileNameFilter()\n    assert f.filter([\"noext\", \"with.dot.txt\"], \"\") == [\"noext\"]\n\ndef test_given_FILETXT_filetxt_FileTxt_and_txt_returns_all_three():\n    f = FileNameFilter()\n    assert f.filter([\"FILE.TXT\", \"file.txt\", \"File.Txt\"], \"txt\") == [\"FILE.TXT\", \"file.txt\", \"File.Txt\"]\n\ndef test_given_archivetargz_and_gz_returns_archivetargz():\n    f = FileNameFilter()\n    assert f.filter([\"archive.tar.gz\"], \"gz\") == [\"archive.tar.gz\"]"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 8,
+      "passed_tests": 7,
+      "failed_tests": 1,
+      "test_pass_rate": 0.875,
+      "stdout": ".F......                                                                 [100%]\n================================== FAILURES ===================================\n_______ test_given_file_test_datajson_and_empty_extension_returns_test ________\n\n    def test_given_file_test_datajson_and_empty_extension_returns_test():\n        f = FileNameFilter()\n>       assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_file_test_datajson_and_empty_extension_returns_test\n1 failed, 7 passed in 0.22s\n",
+      "stderr": "",
+      "error_log": ".F......                                                                 [100%]\n================================== FAILURES ===================================\n_______ test_given_file_test_datajson_and_empty_extension_returns_test ________\n\n    def test_given_file_test_datajson_and_empty_extension_returns_test():\n        f = FileNameFilter()\n>       assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_file_test_datajson_and_empty_extension_returns_test\n1 failed, 7 passed in 0.22s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_cqgpw3ki",
+      "total_lines": 62,
+      "repo_mode": false,
+      "final_score": 0.8514
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": false,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "",
+          "stderr": "  File \"main.py\", line 61\n    print(\"Usage: python main.py \\\"[\\\\\"file1.txt\\\\\", ...]\\\" <extension>\", file=sys.stderr)\n                                                 ^\nSyntaxError: unexpected character after line continuation character\n",
+          "error_log": "  File \"main.py\", line 61\n    print(\"Usage: python main.py \\\"[\\\\\"file1.txt\\\\\", ...]\\\" <extension>\", file=sys.stderr)\n                                                 ^\nSyntaxError: unexpected character after line continuation character\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_g8qxmey1",
+          "total_lines": 132,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "modular_python",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 1,
+          "failed_tests": 1,
+          "test_pass_rate": 0.5,
+          "stdout": "F.                                                                       [100%]\n================================== FAILURES ===================================\n____________________________ test_given_test_cases ____________________________\n\n    def test_given_test_cases():\n        # Given [\"A.TXT\", \"b.Png\", \"c.pdf\"] and \"txt\", returns [\"A.TXT\"]\n        assert filter_by_extension([\"A.TXT\", \"b.Png\", \"c.pdf\"], \"txt\") == [\"A.TXT\"]\n    \n        # Given [\"file.\", \"test\", \"data.json\"] and \"\" (empty extension), returns [\"test\"]\n>       assert filter_by_extension([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_test_cases - AssertionError: assert ['file.',...\n1 failed, 1 passed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F.                                                                       [100%]\n================================== FAILURES ===================================\n____________________________ test_given_test_cases ____________________________\n\n    def test_given_test_cases():\n        # Given [\"A.TXT\", \"b.Png\", \"c.pdf\"] and \"txt\", returns [\"A.TXT\"]\n        assert filter_by_extension([\"A.TXT\", \"b.Png\", \"c.pdf\"], \"txt\") == [\"A.TXT\"]\n    \n        # Given [\"file.\", \"test\", \"data.json\"] and \"\" (empty extension), returns [\"test\"]\n>       assert filter_by_extension([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_test_cases - AssertionError: assert ['file.',...\n1 failed, 1 passed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_oqx8wzop",
+          "total_lines": 77,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_3",
+        "plan_name": "simple_class_based",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 8,
+          "passed_tests": 7,
+          "failed_tests": 1,
+          "test_pass_rate": 0.875,
+          "stdout": ".F......                                                                 [100%]\n================================== FAILURES ===================================\n_______ test_given_file_test_datajson_and_empty_extension_returns_test ________\n\n    def test_given_file_test_datajson_and_empty_extension_returns_test():\n        f = FileNameFilter()\n>       assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_file_test_datajson_and_empty_extension_returns_test\n1 failed, 7 passed in 0.22s\n",
+          "stderr": "",
+          "error_log": ".F......                                                                 [100%]\n================================== FAILURES ===================================\n_______ test_given_file_test_datajson_and_empty_extension_returns_test ________\n\n    def test_given_file_test_datajson_and_empty_extension_returns_test():\n        f = FileNameFilter()\n>       assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_file_test_datajson_and_empty_extension_returns_test\n1 failed, 7 passed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_cqgpw3ki",
+          "total_lines": 62,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": false,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "",
+          "stderr": "  File \"main.py\", line 61\n    print(\"Usage: python main.py \\\"[\\\\\"file1.txt\\\\\", ...]\\\" <extension>\", file=sys.stderr)\n                                                 ^\nSyntaxError: unexpected character after line continuation character\n",
+          "error_log": "  File \"main.py\", line 61\n    print(\"Usage: python main.py \\\"[\\\\\"file1.txt\\\\\", ...]\\\" <extension>\", file=sys.stderr)\n                                                 ^\nSyntaxError: unexpected character after line continuation character\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_g8qxmey1",
+          "total_lines": 132,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "modular_python",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 1,
+          "failed_tests": 1,
+          "test_pass_rate": 0.5,
+          "stdout": "F.                                                                       [100%]\n================================== FAILURES ===================================\n____________________________ test_given_test_cases ____________________________\n\n    def test_given_test_cases():\n        # Given [\"A.TXT\", \"b.Png\", \"c.pdf\"] and \"txt\", returns [\"A.TXT\"]\n        assert filter_by_extension([\"A.TXT\", \"b.Png\", \"c.pdf\"], \"txt\") == [\"A.TXT\"]\n    \n        # Given [\"file.\", \"test\", \"data.json\"] and \"\" (empty extension), returns [\"test\"]\n>       assert filter_by_extension([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_test_cases - AssertionError: assert ['file.',...\n1 failed, 1 passed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F.                                                                       [100%]\n================================== FAILURES ===================================\n____________________________ test_given_test_cases ____________________________\n\n    def test_given_test_cases():\n        # Given [\"A.TXT\", \"b.Png\", \"c.pdf\"] and \"txt\", returns [\"A.TXT\"]\n        assert filter_by_extension([\"A.TXT\", \"b.Png\", \"c.pdf\"], \"txt\") == [\"A.TXT\"]\n    \n        # Given [\"file.\", \"test\", \"data.json\"] and \"\" (empty extension), returns [\"test\"]\n>       assert filter_by_extension([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:9: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_test_cases - AssertionError: assert ['file.',...\n1 failed, 1 passed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_oqx8wzop",
+          "total_lines": 77,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_3",
+        "plan_name": "simple_class_based",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 8,
+          "passed_tests": 7,
+          "failed_tests": 1,
+          "test_pass_rate": 0.875,
+          "stdout": ".F......                                                                 [100%]\n================================== FAILURES ===================================\n_______ test_given_file_test_datajson_and_empty_extension_returns_test ________\n\n    def test_given_file_test_datajson_and_empty_extension_returns_test():\n        f = FileNameFilter()\n>       assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_file_test_datajson_and_empty_extension_returns_test\n1 failed, 7 passed in 0.22s\n",
+          "stderr": "",
+          "error_log": ".F......                                                                 [100%]\n================================== FAILURES ===================================\n_______ test_given_file_test_datajson_and_empty_extension_returns_test ________\n\n    def test_given_file_test_datajson_and_empty_extension_returns_test():\n        f = FileNameFilter()\n>       assert f.filter([\"file.\", \"test\", \"data.json\"], \"\") == [\"test\"]\nE       AssertionError: assert ['file.', 'test'] == ['test']\nE         \nE         At index 0 diff: 'file.' != 'test'\nE         Left contains one more item: 'test'\nE         Use -v to get more diff\n\ntest_main.py:10: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_file_test_datajson_and_empty_extension_returns_test\n1 failed, 7 passed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_cqgpw3ki",
+          "total_lines": 62,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

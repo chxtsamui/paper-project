@@ -1,0 +1,130 @@
+{
+  "sample_id": "simple_search_tool",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 16.7252,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 7,
+    "passed_tests": 7,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d7kgq867",
+    "total_lines": 61,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 7,
+        "passed_tests": 7,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d7kgq867",
+        "total_lines": 61,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现简单搜索工具，输入字符串列表和关键词，返回包含关键词的字符串，搜索时忽略大小写。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现简单搜索工具，输入字符串列表和关键词，返回包含关键词的字符串，搜索时忽略大小写。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "def search_strings(string_list, keyword):\n    \"\"\"\n    Search for strings containing the keyword (case-insensitive).\n    \n    Args:\n        string_list (list of str): List of strings to search in.\n        keyword (str): Keyword to search for.\n    \n    Returns:\n        list of str: Strings that contain the keyword (case-insensitive).\n    \"\"\"\n    if not isinstance(string_list, list):\n        raise TypeError(\"string_list must be a list\")\n    if not isinstance(keyword, str):\n        raise TypeError(\"keyword must be a string\")\n    \n    keyword_lower = keyword.lower()\n    result = []\n    for s in string_list:\n        if isinstance(s, str) and keyword_lower in s.lower():\n            result.append(s)\n    return result\n\n\nif __name__ == \"__main__\":\n    # Example usage\n    strings = [\"Apple\", \"banana\", \"Cherry\", \"apple pie\"]\n    keyword = \"apple\"\n    matches = search_strings(strings, keyword)\n    print(matches)",
+      "test_main.py": "import pytest\nfrom main import search_strings\n\ndef test_search_strings_case_insensitive():\n    strings = [\"Apple\", \"banana\", \"Cherry\", \"apple pie\"]\n    assert search_strings(strings, \"apple\") == [\"Apple\", \"apple pie\"]\n\ndef test_search_strings_empty_list():\n    assert search_strings([], \"test\") == []\n\ndef test_search_strings_no_match():\n    strings = [\"hello\", \"world\"]\n    assert search_strings(strings, \"xyz\") == []\n\ndef test_search_strings_exact_case_mismatch():\n    strings = [\"HELLO\", \"World\"]\n    assert search_strings(strings, \"hello\") == [\"HELLO\"]\n\ndef test_search_strings_keyword_empty():\n    strings = [\"a\", \"b\", \"c\"]\n    assert search_strings(strings, \"\") == [\"a\", \"b\", \"c\"]\n\ndef test_search_strings_non_string_elements_ignored():\n    strings = [\"hello\", 123, \"world\", None, \"Hello there\"]\n    assert search_strings(strings, \"hello\") == [\"hello\", \"Hello there\"]\n\ndef test_search_strings_type_errors():\n    with pytest.raises(TypeError):\n        search_strings(\"not a list\", \"test\")\n    with pytest.raises(TypeError):\n        search_strings([\"a\", \"b\"], 123)"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 7,
+      "passed_tests": 7,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d7kgq867",
+      "total_lines": 61,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 7,
+          "passed_tests": 7,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".......                                                                  [100%]\n7 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_d7kgq867",
+          "total_lines": 61,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

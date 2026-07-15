@@ -1,0 +1,1381 @@
+{
+  "sample_id": "mbpp_20",
+  "source": "mbpp",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": false,
+  "total_history_steps": 9,
+  "plans_tried": 3,
+  "repair_count": 6,
+  "switch_count": 9,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "MissingFunction",
+  "runtime_seconds": 35.6383,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_f4g5f9ts",
+    "total_lines": 7,
+    "repo_mode": false,
+    "failed_test_names": [
+      "test_given_cases"
+    ],
+    "traceback_summary": [
+      "E       NameError: name 'is_woodall' is not defined"
+    ],
+    "missing_symbols": [
+      "is_woodall"
+    ],
+    "import_errors": [],
+    "assertion_errors": [
+      "assert is_woodall(383) == True"
+    ],
+    "timeout": false,
+    "returncode": 1,
+    "final_score": 0.25
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件 CLI 程序",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_f4g5f9ts",
+        "total_lines": 7,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       NameError: name 'is_woodall' is not defined"
+        ],
+        "missing_symbols": [
+          "is_woodall"
+        ],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert is_woodall(383) == True"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "MissingFunction",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "failure_penalty": 0.1,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "is_woodall",
+          "assert is_woodall(383) == True",
+          "E       NameError: name 'is_woodall' is not defined",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.9
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_1",
+      "plan_name": "单文件 CLI 程序",
+      "initial_score": 1.0,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.24s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.24s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ejv6lodn",
+        "total_lines": 7,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       NameError: name 'is_woodall' is not defined"
+        ],
+        "missing_symbols": [
+          "is_woodall"
+        ],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert is_woodall(383) == True"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "MissingFunction",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "failure_penalty": 0.1,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "is_woodall",
+          "assert is_woodall(383) == True",
+          "E       NameError: name 'is_woodall' is not defined",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.9
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_1",
+      "plan_name": "单文件 CLI 程序",
+      "initial_score": 1.0,
+      "repair_attempt": 2,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nn5xc_ib",
+        "total_lines": 7,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       NameError: name 'is_woodall' is not defined"
+        ],
+        "missing_symbols": [
+          "is_woodall"
+        ],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert is_woodall(383) == True"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "MissingFunction",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "failure_penalty": 0.35,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "is_woodall",
+          "assert is_woodall(383) == True",
+          "E       NameError: name 'is_woodall' is not defined",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.9
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.24s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.24s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_osj1uppj",
+        "total_lines": 7,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       NameError: name 'is_woodall' is not defined"
+        ],
+        "missing_symbols": [
+          "is_woodall"
+        ],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert is_woodall(383) == True"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "MissingFunction",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "failure_penalty": 0.1,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "is_woodall",
+          "assert is_woodall(383) == True",
+          "E       NameError: name 'is_woodall' is not defined",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.9
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "initial_score": 1.0,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3fgx87ua",
+        "total_lines": 7,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       NameError: name 'is_woodall' is not defined"
+        ],
+        "missing_symbols": [
+          "is_woodall"
+        ],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert is_woodall(383) == True"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "MissingFunction",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "failure_penalty": 0.1,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "is_woodall",
+          "assert is_woodall(383) == True",
+          "E       NameError: name 'is_woodall' is not defined",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.9
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "initial_score": 1.0,
+      "repair_attempt": 2,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_w1yop2fb",
+        "total_lines": 7,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       NameError: name 'is_woodall' is not defined"
+        ],
+        "missing_symbols": [
+          "is_woodall"
+        ],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert is_woodall(383) == True"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "MissingFunction",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "failure_penalty": 0.35,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "is_woodall",
+          "assert is_woodall(383) == True",
+          "E       NameError: name 'is_woodall' is not defined",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.9
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_3",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.88,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.27s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.27s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_o9qb1zn8",
+        "total_lines": 7,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       NameError: name 'is_woodall' is not defined"
+        ],
+        "missing_symbols": [
+          "is_woodall"
+        ],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert is_woodall(383) == True"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "MissingFunction",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "failure_penalty": 0.1,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "is_woodall",
+          "assert is_woodall(383) == True",
+          "E       NameError: name 'is_woodall' is not defined",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.9
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_3",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.88,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.28s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.28s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_my853gwk",
+        "total_lines": 7,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       NameError: name 'is_woodall' is not defined"
+        ],
+        "missing_symbols": [
+          "is_woodall"
+        ],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert is_woodall(383) == True"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "MissingFunction",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "failure_penalty": 0.1,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "is_woodall",
+          "assert is_woodall(383) == True",
+          "E       NameError: name 'is_woodall' is not defined",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.9
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_3",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.88,
+      "repair_attempt": 2,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y2wwjsly",
+        "total_lines": 7,
+        "repo_mode": false,
+        "failed_test_names": [
+          "test_given_cases"
+        ],
+        "traceback_summary": [
+          "E       NameError: name 'is_woodall' is not defined"
+        ],
+        "missing_symbols": [
+          "is_woodall"
+        ],
+        "import_errors": [],
+        "assertion_errors": [
+          "assert is_woodall(383) == True"
+        ],
+        "timeout": false,
+        "returncode": 1
+      },
+      "error_analysis": {
+        "error_type": "MissingFunction",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "failure_penalty": 0.35,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "CodeGenerationAgent",
+        "suggested_decision": "repair_code",
+        "affected_requirements": [],
+        "evidence": [
+          "test_given_cases",
+          "is_woodall",
+          "assert is_woodall(383) == True",
+          "E       NameError: name 'is_woodall' is not defined",
+          "failed_tests=1",
+          "test_pass_rate=0.0"
+        ],
+        "confidence": 0.9
+      },
+      "suggested_decision": "repair_code",
+      "actual_decision": "repair_code",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check if the given number is woodball or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_woodall(383) == True\nassert is_woodall(254) == False\nassert is_woodall(200) == False\n",
+  "raw_result": {
+    "success": false,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check if the given number is woodball or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_woodall(383) == True\nassert is_woodall(254) == False\nassert is_woodall(200) == False\n",
+    "requirement_analysis": {
+      "summary": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check if the given number is woodball or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数",
+      "functional_requirements": [
+        "实现需求中描述的核心功能"
+      ],
+      "inputs": [
+        "需求中描述的输入参数"
+      ],
+      "outputs": [
+        "需求中描述的输出结果"
+      ],
+      "constraints": [
+        "使用 Python 标准库实现"
+      ],
+      "edge_cases": [
+        "空输入或不存在的查询目标"
+      ],
+      "testable_points": [
+        "核心功能可以被 pytest 验证"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件 CLI 程序",
+      "description": "使用一个 main.py 实现核心功能，保留 CLI 入口并暴露可测试函数或类。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "实现需求中描述的核心功能"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert is_woodall(383) == True\n    assert is_woodall(254) == False\n    assert is_woodall(200) == False\n"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_f4g5f9ts",
+      "total_lines": 7,
+      "repo_mode": false,
+      "failed_test_names": [
+        "test_given_cases"
+      ],
+      "traceback_summary": [
+        "E       NameError: name 'is_woodall' is not defined"
+      ],
+      "missing_symbols": [
+        "is_woodall"
+      ],
+      "import_errors": [],
+      "assertion_errors": [
+        "assert is_woodall(383) == True"
+      ],
+      "timeout": false,
+      "returncode": 1,
+      "final_score": 0.25
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 程序",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_f4g5f9ts",
+          "total_lines": 7,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       NameError: name 'is_woodall' is not defined"
+          ],
+          "missing_symbols": [
+            "is_woodall"
+          ],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert is_woodall(383) == True"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "MissingFunction",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+          "failure_penalty": 0.1,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "is_woodall",
+            "assert is_woodall(383) == True",
+            "E       NameError: name 'is_woodall' is not defined",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.9
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 程序",
+        "initial_score": 1.0,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.24s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.24s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ejv6lodn",
+          "total_lines": 7,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       NameError: name 'is_woodall' is not defined"
+          ],
+          "missing_symbols": [
+            "is_woodall"
+          ],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert is_woodall(383) == True"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "MissingFunction",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+          "failure_penalty": 0.1,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "is_woodall",
+            "assert is_woodall(383) == True",
+            "E       NameError: name 'is_woodall' is not defined",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.9
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_1",
+        "plan_name": "单文件 CLI 程序",
+        "initial_score": 1.0,
+        "repair_attempt": 2,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.25s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_nn5xc_ib",
+          "total_lines": 7,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       NameError: name 'is_woodall' is not defined"
+          ],
+          "missing_symbols": [
+            "is_woodall"
+          ],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert is_woodall(383) == True"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "MissingFunction",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+          "failure_penalty": 0.35,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "is_woodall",
+            "assert is_woodall(383) == True",
+            "E       NameError: name 'is_woodall' is not defined",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.9
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.24s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.24s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_osj1uppj",
+          "total_lines": 7,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       NameError: name 'is_woodall' is not defined"
+          ],
+          "missing_symbols": [
+            "is_woodall"
+          ],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert is_woodall(383) == True"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "MissingFunction",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+          "failure_penalty": 0.1,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "is_woodall",
+            "assert is_woodall(383) == True",
+            "E       NameError: name 'is_woodall' is not defined",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.9
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 1.0,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_3fgx87ua",
+          "total_lines": 7,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       NameError: name 'is_woodall' is not defined"
+          ],
+          "missing_symbols": [
+            "is_woodall"
+          ],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert is_woodall(383) == True"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "MissingFunction",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+          "failure_penalty": 0.1,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "is_woodall",
+            "assert is_woodall(383) == True",
+            "E       NameError: name 'is_woodall' is not defined",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.9
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 1.0,
+        "repair_attempt": 2,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_w1yop2fb",
+          "total_lines": 7,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       NameError: name 'is_woodall' is not defined"
+          ],
+          "missing_symbols": [
+            "is_woodall"
+          ],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert is_woodall(383) == True"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "MissingFunction",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+          "failure_penalty": 0.35,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "is_woodall",
+            "assert is_woodall(383) == True",
+            "E       NameError: name 'is_woodall' is not defined",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.9
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_3",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.88,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.27s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.27s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_o9qb1zn8",
+          "total_lines": 7,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       NameError: name 'is_woodall' is not defined"
+          ],
+          "missing_symbols": [
+            "is_woodall"
+          ],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert is_woodall(383) == True"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "MissingFunction",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+          "failure_penalty": 0.1,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "is_woodall",
+            "assert is_woodall(383) == True",
+            "E       NameError: name 'is_woodall' is not defined",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.9
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_3",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.88,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.28s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.28s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_my853gwk",
+          "total_lines": 7,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       NameError: name 'is_woodall' is not defined"
+          ],
+          "missing_symbols": [
+            "is_woodall"
+          ],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert is_woodall(383) == True"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "MissingFunction",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+          "failure_penalty": 0.1,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "is_woodall",
+            "assert is_woodall(383) == True",
+            "E       NameError: name 'is_woodall' is not defined",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.9
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_3",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.88,
+        "repair_attempt": 2,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n>       assert is_woodall(383) == True\n               ^^^^^^^^^^\nE       NameError: name 'is_woodall' is not defined\n\ntest_main.py:5: NameError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - NameError: name 'is_woodall' is not d...\n1 failed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_y2wwjsly",
+          "total_lines": 7,
+          "repo_mode": false,
+          "failed_test_names": [
+            "test_given_cases"
+          ],
+          "traceback_summary": [
+            "E       NameError: name 'is_woodall' is not defined"
+          ],
+          "missing_symbols": [
+            "is_woodall"
+          ],
+          "import_errors": [],
+          "assertion_errors": [
+            "assert is_woodall(383) == True"
+          ],
+          "timeout": false,
+          "returncode": 1
+        },
+        "error_analysis": {
+          "error_type": "MissingFunction",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+          "failure_penalty": 0.35,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "CodeGenerationAgent",
+          "suggested_decision": "repair_code",
+          "affected_requirements": [],
+          "evidence": [
+            "test_given_cases",
+            "is_woodall",
+            "assert is_woodall(383) == True",
+            "E       NameError: name 'is_woodall' is not defined",
+            "failed_tests=1",
+            "test_pass_rate=0.0"
+          ],
+          "confidence": 0.9
+        },
+        "suggested_decision": "repair_code",
+        "actual_decision": "repair_code",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "memory_id": "mem_085",
+        "task_type": "unknown",
+        "requirement_summary": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check if the given number is woodball or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件 CLI 程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_source": "Implementation-level Error",
+        "error_type": "MissingFunction",
+        "severity": "small",
+        "error_level": "small",
+        "decision": "switch_plan",
+        "failure_reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "lesson": "Check generated symbols and public APIs against the tests before retrying.",
+        "penalty": 0.35,
+        "created_at": "2026-07-06T08:56:53.698578+00:00",
+        "repo_mode": false
+      },
+      {
+        "memory_id": "mem_086",
+        "task_type": "unknown",
+        "requirement_summary": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check if the given number is woodball or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "基于类的简单 Python 程序",
+        "failed_architecture": "simple_class_based",
+        "target_files": [],
+        "error_source": "Implementation-level Error",
+        "error_type": "MissingFunction",
+        "severity": "small",
+        "error_level": "small",
+        "decision": "switch_plan",
+        "failure_reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "lesson": "Check generated symbols and public APIs against the tests before retrying.",
+        "penalty": 0.35,
+        "created_at": "2026-07-06T08:57:04.168925+00:00",
+        "repo_mode": false
+      },
+      {
+        "memory_id": "mem_087",
+        "task_type": "unknown",
+        "requirement_summary": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check if the given number is woodball or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数",
+        "failed_plan_id": "plan_3",
+        "failed_plan_name": "模块化 Python 程序",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_source": "Implementation-level Error",
+        "error_type": "MissingFunction",
+        "severity": "small",
+        "error_level": "small",
+        "decision": "switch_plan",
+        "failure_reason": "Execution output reports missing symbols, so the generated implementation likely omitted required functions or classes.",
+        "lesson": "Check generated symbols and public APIs against the tests before retrying.",
+        "penalty": 0.35,
+        "created_at": "2026-07-06T08:57:15.568808+00:00",
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

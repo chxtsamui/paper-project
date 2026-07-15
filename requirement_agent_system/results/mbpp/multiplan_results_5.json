@@ -1,0 +1,1121 @@
+[
+  {
+    "sample_id": "mbpp_11",
+    "source": "mbpp",
+    "method": "MultiPlan",
+    "success": false,
+    "total_history_steps": 2,
+    "plans_tried": 2,
+    "repair_count": 0,
+    "switch_count": 2,
+    "final_test_pass_rate": 0.0,
+    "final_error_type": "TestFailure",
+    "runtime_seconds": 140.5131,
+    "execution_result": {
+      "success": false,
+      "build_status": false,
+      "syntax_ok": true,
+      "total_tests": 2,
+      "passed_tests": 0,
+      "failed_tests": 2,
+      "test_pass_rate": 0.0,
+      "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+      "stderr": "",
+      "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1",
+      "total_lines": 23,
+      "repo_mode": false,
+      "final_score": 0.1783
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件纯函数实现",
+        "initial_score": 0.8833,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 0,
+          "failed_tests": 2,
+          "test_pass_rate": 0.0,
+          "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+          "stderr": "",
+          "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1",
+          "total_lines": 23,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化分离实现",
+        "initial_score": 0.8617,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": false,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 0,
+          "failed_tests": 2,
+          "test_pass_rate": 0.0,
+          "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c5ptjdy7\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+          "stderr": "",
+          "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c5ptjdy7\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c5ptjdy7",
+          "total_lines": 23,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to remove first and last occurrence of a given character from the string.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert remove_Occ(\"hello\",\"l\") == \"heo\"\nassert remove_Occ(\"abcda\",\"a\") == \"bcd\"\nassert remove_Occ(\"PHP\",\"P\") == \"H\"\n",
+    "raw_result": {
+      "success": false,
+      "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to remove first and last occurrence of a given character from the string.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert remove_Occ(\"hello\",\"l\") == \"heo\"\nassert remove_Occ(\"abcda\",\"a\") == \"bcd\"\nassert remove_Occ(\"PHP\",\"P\") == \"H\"\n",
+      "requirement_analysis": {
+        "summary": "实现一个Python函数 remove_Occ，用于从给定字符串中移除指定字符的第一次和最后一次出现，需满足特定测试用例且支持pytest自动化测试。",
+        "functional_requirements": [
+          "实现名为 remove_Occ 的函数",
+          "函数接收两个参数：目标字符串和要移除的字符",
+          "移除目标字符在字符串中的第一次出现",
+          "移除目标字符在字符串中的最后一次出现",
+          "如果第一次和最后一次出现是同一个位置（即只出现一次），则仅移除该位置的一个字符",
+          "返回处理后的新字符串"
+        ],
+        "inputs": [
+          "string: 待处理的原始字符串",
+          "character: 需要被移除的目标字符"
+        ],
+        "outputs": [
+          "string: 移除了目标字符第一次和最后一次出现后的新字符串"
+        ],
+        "constraints": [
+          "函数名必须严格为 remove_Occ",
+          "禁止使用 input() 函数",
+          "禁止编写交互式程序",
+          "代码必须是纯函数，无副作用，以便能被 pytest 框架直接测试"
+        ],
+        "edge_cases": [
+          "目标字符在字符串中未出现（应返回原字符串）",
+          "目标字符在字符串中仅出现一次（第一次和最后一次重合，应只移除一个该字符）",
+          "目标字符在字符串中恰好出现两次（移除这两个字符）",
+          "输入字符串为空字符串",
+          "目标字符为空格或特殊字符"
+        ],
+        "testable_points": [
+          "验证 remove_Occ('hello', 'l') 是否返回 'heo'",
+          "验证 remove_Occ('abcda', 'a') 是否返回 'bcd'",
+          "验证 remove_Occ('PHP', 'P') 是否返回 'H'",
+          "验证目标字符不存在时的返回值是否等于原字符串",
+          "验证目标字符仅出现一次时的返回值是否正确移除该字符",
+          "验证空字符串输入时的返回值是否为空字符串"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "单文件纯函数实现",
+        "description": "在一个单一的 Python 文件中实现 remove_Occ 函数。这是最简单、最直接的方法，完全满足纯函数和 pytest 测试的需求，无需复杂的目录结构。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "实现名为 remove_Occ 的函数",
+          "移除第一次和最后一次出现",
+          "纯函数无副作用",
+          "支持 pytest 测试"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.0,
+        "initial_score": 0.8833
+      },
+      "final_files": {
+        "main.py": "def remove_Occ(string, character):\n    \"\"\"Remove first and last occurrence of a given character from the string.\"\"\"\n    first = string.find(character)\n    if first == -1:\n        return string\n    last = string.rfind(character)\n    if first == last:\n        return string[:first] + string[first + 1:]\n    else:\n        return string[:first] + string[first + 1:last] + string[last + 1:]\n\n\nif __name__ == \"__main__\":\n    print(remove_Occ(\"hello\", \"l\"))\n    print(remove_Occ(\"abcda\", \"a\"))\n    print(remove_Occ(\"PHP\", \"P\"))",
+        "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert remove_Occ(\"hello\",\"l\") == \"heo\n    assert remove_Occ(\"abcda\",\"a\") == \"bcd\n    assert remove_Occ(\"PHP\",\"P\") == \"H\n"
+      },
+      "execution_result": {
+        "success": false,
+        "build_status": false,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 0,
+        "failed_tests": 2,
+        "test_pass_rate": 0.0,
+        "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+        "stderr": "",
+        "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1",
+        "total_lines": 23,
+        "repo_mode": false,
+        "final_score": 0.1783
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件纯函数实现",
+          "initial_score": 0.8833,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": false,
+            "syntax_ok": true,
+            "total_tests": 2,
+            "passed_tests": 0,
+            "failed_tests": 2,
+            "test_pass_rate": 0.0,
+            "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+            "stderr": "",
+            "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1",
+            "total_lines": 23,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "TestFailure",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        },
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_2",
+          "plan_name": "模块化分离实现",
+          "initial_score": 0.8617,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": false,
+            "syntax_ok": true,
+            "total_tests": 2,
+            "passed_tests": 0,
+            "failed_tests": 2,
+            "test_pass_rate": 0.0,
+            "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c5ptjdy7\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+            "stderr": "",
+            "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c5ptjdy7\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c5ptjdy7",
+            "total_lines": 23,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "TestFailure",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "plan_results": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件纯函数实现",
+          "initial_score": 0.8833,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": false,
+            "syntax_ok": true,
+            "total_tests": 2,
+            "passed_tests": 0,
+            "failed_tests": 2,
+            "test_pass_rate": 0.0,
+            "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+            "stderr": "",
+            "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_8_wm39r1",
+            "total_lines": 23,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "TestFailure",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        },
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_2",
+          "plan_name": "模块化分离实现",
+          "initial_score": 0.8617,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": false,
+            "syntax_ok": true,
+            "total_tests": 2,
+            "passed_tests": 0,
+            "failed_tests": 2,
+            "test_pass_rate": 0.0,
+            "stdout": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c5ptjdy7\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+            "stderr": "",
+            "error_log": "\n=================================== ERRORS ====================================\n________________________ ERROR collecting test_main.py ________________________\nD:\\Python313\\Lib\\site-packages\\_pytest\\python.py:507: in importtestmodule\n    mod = import_path(\nD:\\Python313\\Lib\\site-packages\\_pytest\\pathlib.py:587: in import_path\n    importlib.import_module(module_name)\nD:\\Python313\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:188: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:357: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\Python313\\Lib\\ast.py:50: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c5ptjdy7\\test_main.py\", line 5\nE       assert remove_Occ(\"hello\",\"l\") == \"heo\nE                                         ^\nE   SyntaxError: unterminated string literal (detected at line 5)\n=========================== short test summary info ===========================\nERROR test_main.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.40s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_c5ptjdy7",
+            "total_lines": 23,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "TestFailure",
+            "error_level": "large",
+            "decision": "switch_plan",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": []
+    }
+  },
+  {
+    "sample_id": "mbpp_12",
+    "source": "mbpp",
+    "method": "MultiPlan",
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 100.3743,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_k5vyyl8k",
+      "total_lines": 16,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single File Pure Function",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_k5vyyl8k",
+          "total_lines": 16,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to sort a given matrix in ascending order according to the sum of its rows.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]\nassert sort_matrix([[1, 2, 3], [-2, 4, -5], [1, -1, 1]])==[[-2, 4, -5], [1, -1, 1], [1, 2, 3]]\nassert sort_matrix([[5,8,9],[6,4,3],[2,1,4]])==[[2, 1, 4], [6, 4, 3], [5, 8, 9]]\n",
+    "raw_result": {
+      "success": true,
+      "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to sort a given matrix in ascending order according to the sum of its rows.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]\nassert sort_matrix([[1, 2, 3], [-2, 4, -5], [1, -1, 1]])==[[-2, 4, -5], [1, -1, 1], [1, 2, 3]]\nassert sort_matrix([[5,8,9],[6,4,3],[2,1,4]])==[[2, 1, 4], [6, 4, 3], [5, 8, 9]]\n",
+      "requirement_analysis": {
+        "summary": "实现一个名为 sort_matrix 的 Python 函数，接收一个二维列表（矩阵）作为输入，根据每一行元素之和进行升序排序，并返回排序后的矩阵。代码需满足无交互式输入、可被 pytest 测试的要求。",
+        "functional_requirements": [
+          "实现名为 sort_matrix 的核心函数",
+          "计算输入矩阵中每一行的元素之和",
+          "根据计算出的行和，对矩阵的行进行升序排序",
+          "返回排序后的矩阵"
+        ],
+        "inputs": [
+          "一个二维列表（矩阵），元素为数值（包含正数、负数等）"
+        ],
+        "outputs": [
+          "一个二维列表，表示按行和升序排序后的矩阵"
+        ],
+        "constraints": [
+          "函数名必须严格为 sort_matrix",
+          "禁止使用 input() 函数",
+          "禁止编写交互式程序",
+          "代码必须能被 pytest 自动化测试（即无副作用、无标准输入输出阻塞）"
+        ],
+        "edge_cases": [
+          "空矩阵（如 []）",
+          "包含空行的矩阵（如 [[], [1, 2]]，空行和视为0）",
+          "所有行和相等的矩阵（需考虑排序稳定性）",
+          "只包含单行的矩阵",
+          "矩阵中包含负数导致行和为负数的情况"
+        ],
+        "testable_points": [
+          "验证全正数矩阵按行和升序排序的正确性（对应测试用例1）",
+          "验证包含负数矩阵按行和升序排序的正确性（对应测试用例2）",
+          "验证乱序矩阵按行和升序排序的正确性（对应测试用例3）",
+          "验证函数名是否为 sort_matrix",
+          "验证代码中不存在 input() 调用",
+          "验证代码不存在阻塞式交互逻辑，可被 pytest 正常执行"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "Single File Pure Function",
+        "description": "Implement the sort_matrix function directly in a single Python file using the built-in sorted() function with a custom key function (sum). This is the most straightforward and Pythonic approach for a simple data transformation.",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "Implement sort_matrix function",
+          "Calculate row sums",
+          "Sort rows ascending",
+          "Return sorted matrix",
+          "No input/interactive",
+          "pytest testable"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.0,
+        "initial_score": 1.0
+      },
+      "final_files": {
+        "main.py": "def sort_matrix(matrix):\n    \"\"\"Sort a matrix in ascending order according to the sum of its rows.\"\"\"\n    return sorted(matrix, key=sum)\n\n\nif __name__ == \"__main__\":\n    # Demo usage\n    test = [[1, 2, 3], [2, 4, 5], [1, 1, 1]]\n    print(sort_matrix(test))",
+        "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert sort_matrix([[1, 2, 3], [2, 4, 5], [1, 1, 1]])==[[1, 1, 1], [1, 2, 3], [2, 4, 5]]\n    assert sort_matrix([[1, 2, 3], [-2, 4, -5], [1, -1, 1]])==[[-2, 4, -5], [1, -1, 1], [1, 2, 3]]\n    assert sort_matrix([[5,8,9],[6,4,3],[2,1,4]])==[[2, 1, 4], [6, 4, 3], [5, 8, 9]]\n"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_k5vyyl8k",
+        "total_lines": 16,
+        "repo_mode": false
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "Single File Pure Function",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 1,
+            "passed_tests": 1,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_k5vyyl8k",
+            "total_lines": 16,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "plan_results": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "Single File Pure Function",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 1,
+            "passed_tests": 1,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_k5vyyl8k",
+            "total_lines": 16,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": []
+    }
+  },
+  {
+    "sample_id": "mbpp_13",
+    "source": "mbpp",
+    "method": "MultiPlan",
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 151.4291,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 10,
+      "passed_tests": 10,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..........                                                               [100%]\n10 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x5s8_x81",
+      "total_lines": 98,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Standard Library Counter Approach",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x5s8_x81",
+          "total_lines": 98,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to count the most common words in a dictionary.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert count_common(['red','green','black','pink','black','white','black','eyes','white','black','orange','pink','pink','red','red','white','orange','white',\"black\",'pink','green','green','pink','green','pink','white','orange',\"orange\",'red']) == [('pink', 6), ('black', 5), ('white', 5), ('red', 4)]\nassert count_common(['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']) == [('one', 4), ('two', 2), ('three', 2), ('four', 1)]\nassert count_common(['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']) == [('Apple', 2), ('Amazon', 2), ('Netflix', 2), ('Facebook', 1)]\n",
+    "raw_result": {
+      "success": true,
+      "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to count the most common words in a dictionary.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert count_common(['red','green','black','pink','black','white','black','eyes','white','black','orange','pink','pink','red','red','white','orange','white',\"black\",'pink','green','green','pink','green','pink','white','orange',\"orange\",'red']) == [('pink', 6), ('black', 5), ('white', 5), ('red', 4)]\nassert count_common(['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']) == [('one', 4), ('two', 2), ('three', 2), ('four', 1)]\nassert count_common(['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']) == [('Apple', 2), ('Amazon', 2), ('Netflix', 2), ('Facebook', 1)]\n",
+      "requirement_analysis": {
+        "summary": "实现一个名为 count_common 的 Python 函数，用于统计给定单词列表中出现频率最高的单词及其次数。函数需按频次降序返回结果，频次相同时按单词首次出现的顺序排列，并默认只返回前 4 个最常见的单词。",
+        "functional_requirements": [
+          "实现名为 count_common 的核心函数",
+          "接收一个字符串列表作为输入参数",
+          "统计列表中每个字符串的出现频次",
+          "按频次降序对结果进行排序",
+          "当频次相同时，按单词在列表中首次出现的顺序进行稳定排序",
+          "默认返回频次最高的前 4 个单词（或支持指定数量参数且默认值为 4）",
+          "返回结果格式为包含元组的列表，元组结构为 (word, count)"
+        ],
+        "inputs": [
+          "一个包含字符串元素的列表（单词列表）",
+          "一个可选的整数参数，表示返回的最常见单词的数量（默认值为 4）"
+        ],
+        "outputs": [
+          "一个列表，元素为元组 (word, count)，表示单词及其对应的出现次数"
+        ],
+        "constraints": [
+          "函数名必须严格为 count_common",
+          "禁止使用 input() 函数",
+          "禁止编写交互式程序",
+          "代码必须能够被 pytest 框架直接测试和运行",
+          "排序算法必须是稳定的，以保证同频次单词的相对顺序"
+        ],
+        "edge_cases": [
+          "输入列表为空",
+          "输入列表中唯一单词的种类少于 4 个",
+          "输入列表中所有单词的出现频次完全相同",
+          "请求返回的数量参数大于列表中唯一单词的总数",
+          "列表中包含大小写不同的相似单词（需严格区分大小写）"
+        ],
+        "testable_points": [
+          "验证函数名是否为 count_common",
+          "验证测试用例 1 的输入输出是否完全一致（包含排序和截断逻辑）",
+          "验证测试用例 2 的输入输出是否完全一致",
+          "验证测试用例 3 的输入输出是否完全一致（验证同频次按首次出现顺序排序及截断逻辑）",
+          "验证输入空列表时是否返回空列表",
+          "验证唯一单词数不足 4 个时是否返回所有单词而不报错",
+          "验证代码中不存在 input() 函数调用"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "Standard Library Counter Approach",
+        "description": "使用 Python 标准库 collections.Counter 进行词频统计，结合 sorted 函数和自定义排序键（先按频次降序，再按首次出现索引升序）实现单文件函数。这是最符合 Pythonic 风格且代码最简洁的方案。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "实现名为 count_common 的核心函数",
+          "接收一个字符串列表作为输入参数",
+          "统计列表中每个字符串的出现频次",
+          "按频次降序对结果进行排序",
+          "当频次相同时，按单词在列表中首次出现的顺序进行稳定排序",
+          "默认返回频次最高的前 4 个单词",
+          "返回结果格式为包含元组的列表"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.0,
+        "initial_score": 1.0
+      },
+      "final_files": {
+        "main.py": "from collections import Counter\n\n\ndef count_common(words, n=4):\n    \"\"\"Count the most common words in a list.\n\n    Args:\n        words: A list of strings (words).\n        n: Number of top common words to return (default 4).\n\n    Returns:\n        A list of tuples (word, count) sorted by frequency descending,\n        with ties broken by first appearance order.\n    \"\"\"\n    if not words:\n        return []\n\n    # Count frequencies\n    counts = Counter(words)\n\n    # Record first appearance index for each word\n    first_index = {}\n    for i, word in enumerate(words):\n        if word not in first_index:\n            first_index[word] = i\n\n    # Sort by frequency descending, then by first appearance ascending\n    sorted_words = sorted(counts.keys(), key=lambda w: (-counts[w], first_index[w]))\n\n    # Return top n\n    return [(w, counts[w]) for w in sorted_words[:n]]\n\n\nif __name__ == \"__main__\":\n    # Demo usage\n    words1 = [\n        'red', 'green', 'black', 'pink', 'black', 'white', 'black', 'eyes',\n        'white', 'black', 'orange', 'pink', 'pink', 'red', 'red', 'white',\n        'orange', 'white', 'black', 'pink', 'green', 'green', 'pink', 'green',\n        'pink', 'white', 'orange', 'orange', 'red'\n    ]\n    print(\"Test 1:\", count_common(words1))\n\n    words2 = ['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']\n    print(\"Test 2:\", count_common(words2))\n\n    words3 = ['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']\n    print(\"Test 3:\", count_common(words3))\n",
+        "test_main.py": "from main import count_common\n\n\ndef test_given_test_case_1():\n    assert count_common(['red','green','black','pink','black','white','black','eyes','white','black','orange','pink','pink','red','red','white','orange','white',\"black\",'pink','green','green','pink','green','pink','white','orange',\"orange\",'red']) == [('pink', 6), ('black', 5), ('white', 5), ('red', 4)]\n\n\ndef test_given_test_case_2():\n    assert count_common(['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']) == [('one', 4), ('two', 2), ('three', 2), ('four', 1)]\n\n\ndef test_given_test_case_3():\n    assert count_common(['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']) == [('Apple', 2), ('Amazon', 2), ('Netflix', 2), ('Facebook', 1)]\n\n\ndef test_empty_list():\n    assert count_common([]) == []\n\n\ndef test_fewer_than_four_unique_words():\n    result = count_common(['a', 'b', 'a'])\n    assert result == [('a', 2), ('b', 1)]\n\n\ndef test_custom_n_parameter():\n    result = count_common(['a', 'b', 'c', 'a', 'b', 'a'], n=2)\n    assert result == [('a', 3), ('b', 2)]\n\n\ndef test_n_larger_than_unique_words():\n    result = count_common(['x', 'y'], n=10)\n    assert result == [('x', 1), ('y', 1)]\n\n\ndef test_all_same_frequency():\n    result = count_common(['a', 'b', 'c', 'd', 'e'], n=3)\n    assert result == [('a', 1), ('b', 1), ('c', 1)]\n\n\ndef test_case_sensitivity():\n    result = count_common(['Apple', 'apple', 'Apple', 'apple'])\n    assert result == [('Apple', 2), ('apple', 2)]\n\n\ndef test_no_input_call():\n    \"\"\"Verify that main.py does not contain input() calls.\"\"\"\n    import inspect\n    import main\n    source = inspect.getsource(main)\n    assert 'input(' not in source\n"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 10,
+        "passed_tests": 10,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..........                                                               [100%]\n10 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x5s8_x81",
+        "total_lines": 98,
+        "repo_mode": false
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "Standard Library Counter Approach",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 10,
+            "passed_tests": 10,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": "..........                                                               [100%]\n10 passed in 0.03s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x5s8_x81",
+            "total_lines": 98,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "plan_results": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "Standard Library Counter Approach",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 10,
+            "passed_tests": 10,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": "..........                                                               [100%]\n10 passed in 0.03s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x5s8_x81",
+            "total_lines": 98,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": []
+    }
+  },
+  {
+    "sample_id": "mbpp_14",
+    "source": "mbpp",
+    "method": "MultiPlan",
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 114.1719,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l7divprv",
+      "total_lines": 25,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single File Pure Function",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l7divprv",
+          "total_lines": 25,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the volume of a triangular prism.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert find_Volume(10,8,6) == 240\nassert find_Volume(3,2,2) == 6\nassert find_Volume(1,2,1) == 1\n",
+    "raw_result": {
+      "success": true,
+      "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find the volume of a triangular prism.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert find_Volume(10,8,6) == 240\nassert find_Volume(3,2,2) == 6\nassert find_Volume(1,2,1) == 1\n",
+      "requirement_analysis": {
+        "summary": "实现一个名为 find_Volume 的 Python 函数，用于计算三棱柱的体积。函数接收三个参数（底边长、底边高、棱柱高），返回计算出的体积。代码需为纯函数，不包含输入输出交互，且能通过 pytest 测试。",
+        "functional_requirements": [
+          "实现计算三棱柱体积的核心函数。",
+          "函数名必须严格为 find_Volume。",
+          "函数必须接收三个参数，分别代表底边长、底边高和棱柱高。",
+          "体积计算逻辑需符合三棱柱体积公式：0.5 * 底边长 * 底边高 * 棱柱高。"
+        ],
+        "inputs": [
+          "三个数值型参数（int 或 float），分别表示三棱柱的底边长、底边高和棱柱高。"
+        ],
+        "outputs": [
+          "一个数值型结果（int 或 float），表示三棱柱的体积。"
+        ],
+        "constraints": [
+          "函数名必须严格为 find_Volume。",
+          "禁止使用 input() 函数。",
+          "禁止编写交互式程序。",
+          "代码必须是纯函数，无副作用，以便能被 pytest 直接测试。"
+        ],
+        "edge_cases": [
+          "输入参数包含 0 时，体积应正确返回 0。",
+          "输入参数为浮点数时，应能正确计算并返回对应的浮点数结果。",
+          "输入参数为负数时（几何上无意义），需明确代码的数学计算行为（如直接返回负值或抛出异常）。"
+        ],
+        "testable_points": [
+          "验证 find_Volume(10, 8, 6) 的返回值是否等于 240。",
+          "验证 find_Volume(3, 2, 2) 的返回值是否等于 6。",
+          "验证 find_Volume(1, 2, 1) 的返回值是否等于 1。",
+          "验证函数是否接受三个参数。",
+          "验证代码中是否不包含 input() 调用及交互式逻辑。"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "Single File Pure Function",
+        "description": "在一个单独的 Python 文件中直接实现 find_Volume 纯函数。这是最简单、最直接的方法，完全满足需求，没有任何多余的架构开销，极度易于 pytest 测试。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "实现计算三棱柱体积的核心函数",
+          "函数名严格为 find_Volume",
+          "纯函数无副作用",
+          "能被 pytest 直接测试"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.0,
+        "initial_score": 1.0
+      },
+      "final_files": {
+        "main.py": "def find_Volume(base_length, base_height, prism_height):\n    \"\"\"Calculate the volume of a triangular prism.\n    \n    Args:\n        base_length: Length of the base triangle's side.\n        base_height: Height of the base triangle.\n        prism_height: Height (length) of the prism.\n    \n    Returns:\n        The volume of the triangular prism.\n    \"\"\"\n    return 0.5 * base_length * base_height * prism_height\n\n\nif __name__ == \"__main__\":\n    print(find_Volume(10, 8, 6))\n    print(find_Volume(3, 2, 2))\n    print(find_Volume(1, 2, 1))",
+        "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert find_Volume(10,8,6) == 240\n    assert find_Volume(3,2,2) == 6\n    assert find_Volume(1,2,1) == 1\n"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l7divprv",
+        "total_lines": 25,
+        "repo_mode": false
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "Single File Pure Function",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 1,
+            "passed_tests": 1,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l7divprv",
+            "total_lines": 25,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "plan_results": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "Single File Pure Function",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 1,
+            "passed_tests": 1,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_l7divprv",
+            "total_lines": 25,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": []
+    }
+  },
+  {
+    "sample_id": "mbpp_15",
+    "source": "mbpp",
+    "method": "MultiPlan",
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 134.6618,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4q4m8u52",
+      "total_lines": 23,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件正则表达式实现",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4q4m8u52",
+          "total_lines": 23,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to split a string at lowercase letters.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert split_lowerstring(\"AbCd\")==['bC','d']\nassert split_lowerstring(\"Python\")==['y', 't', 'h', 'o', 'n']\nassert split_lowerstring(\"Programming\")==['r', 'o', 'g', 'r', 'a', 'm', 'm', 'i', 'n', 'g']\n",
+    "raw_result": {
+      "success": true,
+      "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to split a string at lowercase letters.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert split_lowerstring(\"AbCd\")==['bC','d']\nassert split_lowerstring(\"Python\")==['y', 't', 'h', 'o', 'n']\nassert split_lowerstring(\"Programming\")==['r', 'o', 'g', 'r', 'a', 'm', 'm', 'i', 'n', 'g']\n",
+      "requirement_analysis": {
+        "summary": "实现一个名为 split_lowerstring 的 Python 函数，接收一个字符串，以小写字母为起点进行分割（每个片段以小写字母开头，包含其后直到下一个小写字母前的所有字符），返回分割后的字符串列表。",
+        "functional_requirements": [
+          "实现核心函数 split_lowerstring",
+          "函数接收一个字符串参数",
+          "返回一个字符串列表",
+          "分割逻辑：忽略开头非小写字符，从第一个小写字母开始提取，每个片段包含该小写字母及其后连续的非小写字母，直到遇到下一个小写字母或字符串结束"
+        ],
+        "inputs": [
+          "一个字符串 (str)，表示待分割的原始文本"
+        ],
+        "outputs": [
+          "一个列表 (List[str])，包含按规则分割后的子串集合"
+        ],
+        "constraints": [
+          "函数名必须严格为 split_lowerstring",
+          "禁止使用 input() 函数",
+          "禁止编写交互式程序",
+          "代码结构必须支持 pytest 框架直接进行测试"
+        ],
+        "edge_cases": [
+          "输入为空字符串，应返回空列表 []",
+          "输入字符串不包含任何小写字母（如全大写或纯数字），应返回空列表 []",
+          "输入字符串全为小写字母，应返回每个字母单独作为元素的列表",
+          "输入字符串包含数字或特殊字符，非小写字母应归属于其前一个小写字母所在的片段"
+        ],
+        "testable_points": [
+          "验证 split_lowerstring('AbCd') 返回 ['bC', 'd']",
+          "验证 split_lowerstring('Python') 返回 ['y', 't', 'h', 'o', 'n']",
+          "验证 split_lowerstring('Programming') 返回 ['r', 'o', 'g', 'r', 'a', 'm', 'm', 'i', 'n', 'g']",
+          "验证空字符串输入返回 []",
+          "验证无小写字母输入返回 []",
+          "验证代码中不存在 input() 调用"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_1",
+        "plan_name": "单文件正则表达式实现",
+        "description": "在单个 Python 文件中实现 split_lowerstring 函数，使用正则表达式 re.findall 匹配以小写字母开头的片段。代码最简洁，无外部依赖，直接支持 pytest 测试。",
+        "architecture": "single_file_cli",
+        "covered_requirements": [
+          "实现核心函数 split_lowerstring",
+          "函数接收一个字符串参数",
+          "返回一个字符串列表",
+          "分割逻辑正确",
+          "禁止使用 input()",
+          "支持 pytest 测试"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.0,
+        "initial_score": 1.0
+      },
+      "final_files": {
+        "main.py": "import re\n\n\ndef split_lowerstring(s: str) -> list:\n    \"\"\"Split a string at lowercase letters.\n    \n    Each segment starts with a lowercase letter and includes all\n    following non-lowercase characters until the next lowercase letter.\n    \"\"\"\n    return re.findall(r'[a-z][^a-z]*', s)\n\n\nif __name__ == \"__main__\":\n    print(split_lowerstring(\"AbCd\"))\n    print(split_lowerstring(\"Python\"))\n    print(split_lowerstring(\"Programming\"))",
+        "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert split_lowerstring(\"AbCd\")==['bC','d']\n    assert split_lowerstring(\"Python\")==['y', 't', 'h', 'o', 'n']\n    assert split_lowerstring(\"Programming\")==['r', 'o', 'g', 'r', 'a', 'm', 'm', 'i', 'n', 'g']\n"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4q4m8u52",
+        "total_lines": 23,
+        "repo_mode": false
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件正则表达式实现",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 1,
+            "passed_tests": 1,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4q4m8u52",
+            "total_lines": 23,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "plan_results": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_1",
+          "plan_name": "单文件正则表达式实现",
+          "initial_score": 1.0,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 1,
+            "passed_tests": 1,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_4q4m8u52",
+            "total_lines": 23,
+            "repo_mode": false
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "Multi-plan baseline switches directly on failure.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": []
+    }
+  }
+]

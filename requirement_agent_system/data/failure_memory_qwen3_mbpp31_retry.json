@@ -1,0 +1,21 @@
+[
+  {
+    "memory_id": "mem_001",
+    "task_type": "unknown",
+    "requirement_summary": "实现一个函数，使用堆队列算法从多个已排序且元素互异的整数列表中找出出现频率最高的前 k 个整数。",
+    "failed_plan_id": "plan_1",
+    "failed_plan_name": "Single-file CLI-compatible Module",
+    "failed_architecture": "single_file_cli",
+    "target_files": [],
+    "error_source": "Planning-level Error",
+    "error_type": "IncompleteImplementation",
+    "severity": "large",
+    "error_level": "large",
+    "decision": "switch_plan",
+    "failure_reason": "Most tests fail, suggesting the selected plan or generated implementation is incomplete.",
+    "lesson": "For unknown tasks, verify requirement coverage before selecting single_file_cli.",
+    "penalty": 0.3,
+    "created_at": "2026-07-06T11:00:41.554465+00:00",
+    "repo_mode": false
+  }
+]

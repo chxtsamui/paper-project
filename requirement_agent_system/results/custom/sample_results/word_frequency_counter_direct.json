@@ -1,0 +1,130 @@
+{
+  "sample_id": "word_frequency_counter",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 15.0588,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 7,
+    "passed_tests": 7,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".......                                                                  [100%]\n7 passed in 0.09s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_zroyx4gi",
+    "total_lines": 55,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 7,
+        "passed_tests": 7,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".......                                                                  [100%]\n7 passed in 0.09s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_zroyx4gi",
+        "total_lines": 55,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现文本词频统计器，输入一段文本，忽略大小写和常见标点，返回每个单词出现次数。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现文本词频统计器，输入一段文本，忽略大小写和常见标点，返回每个单词出现次数。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "import re\nfrom collections import Counter\n\ndef word_frequency(text):\n    \"\"\"\n    Count word frequencies in a given text, ignoring case and common punctuation.\n    \n    Args:\n        text (str): Input text to analyze.\n    \n    Returns:\n        dict: A dictionary mapping words to their counts.\n    \"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\"Input must be a string.\")\n    # Convert to lowercase and replace non-alphanumeric characters (except spaces) with spaces\n    cleaned = re.sub(r'[^a-zA-Z0-9\\s]', ' ', text.lower())\n    # Split on whitespace and filter out empty strings\n    words = [word for word in cleaned.split() if word]\n    return dict(Counter(words))\n\nif __name__ == \"__main__\":\n    # Example usage\n    sample_text = \"Hello, world! Hello Python. World hello?\"\n    result = word_frequency(sample_text)\n    print(result)",
+      "test_main.py": "import pytest\nfrom main import word_frequency\n\ndef test_word_frequency_basic():\n    text = \"Hello, world! Hello Python. World hello?\"\n    expected = {'hello': 3, 'world': 2, 'python': 1}\n    assert word_frequency(text) == expected\n\ndef test_word_frequency_empty_string():\n    assert word_frequency(\"\") == {}\n\ndef test_word_frequency_only_punctuation():\n    assert word_frequency(\"!!! ??? ...\") == {}\n\ndef test_word_frequency_mixed_case():\n    text = \"The THE the tHe\"\n    assert word_frequency(text) == {'the': 4}\n\ndef test_word_frequency_numbers_and_words():\n    text = \"test123 123test test123 456\"\n    expected = {'test123': 2, '123test': 1, '456': 1}\n    assert word_frequency(text) == expected\n\ndef test_word_frequency_single_word():\n    assert word_frequency(\"word\") == {'word': 1}\n\ndef test_word_frequency_type_error():\n    with pytest.raises(TypeError):\n        word_frequency(123)"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 7,
+      "passed_tests": 7,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".......                                                                  [100%]\n7 passed in 0.09s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_zroyx4gi",
+      "total_lines": 55,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 7,
+          "passed_tests": 7,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".......                                                                  [100%]\n7 passed in 0.09s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_zroyx4gi",
+          "total_lines": 55,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

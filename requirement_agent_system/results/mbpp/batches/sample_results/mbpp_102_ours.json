@@ -1,0 +1,241 @@
+{
+  "sample_id": "mbpp_102",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": true,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 1,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 48.6259,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_2g4tzt7k",
+    "total_lines": 12,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 4,
+        "passed_tests": 0,
+        "failed_tests": 4,
+        "test_pass_rate": 0.0,
+        "stdout": "FFFF                                                                     [100%]\n================================== FAILURES ===================================\n______________________________ test_empty_string ______________________________\n\n    def test_empty_string():\n>       assert snake_to_camel('') == ''\nE       AssertionError: assert '_' == ''\nE         \nE         + _\n\ntest_main.py:9: AssertionError\n______________________ test_leading_trailing_underscores ______________________\n\n    def test_leading_trailing_underscores():\n>       assert snake_to_camel('_example_') == 'Example'\nE       AssertionError: assert '_Example_' == 'Example'\nE         \nE         - Example\nE         + _Example_\nE         ? +       +\n\ntest_main.py:12: AssertionError\n__________________________ test_multiple_underscores __________________________\n\n    def test_multiple_underscores():\n>       assert snake_to_camel('this___is__a___test') == 'ThisIsATest'\nE       AssertionError: assert 'This__Is_A__Test' == 'ThisIsATest'\nE         \nE         - ThisIsATest\nE         + This__Is_A__Test\nE         ?     ++  + ++\n\ntest_main.py:15: AssertionError\n___________________________ test_special_characters ___________________________\n\n    def test_special_characters():\n>       assert snake_to_camel('special__123_chars!') == 'Special123Chars'\nE       AssertionError: assert 'Special_123Chars!' == 'Special123Chars'\nE         \nE         - Special123Chars\nE         + Special_123Chars!\nE         ?        +        +\n\ntest_main.py:18: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_empty_string - AssertionError: assert '_' == ''\nFAILED test_main.py::test_leading_trailing_underscores - AssertionError: asse...\nFAILED test_main.py::test_multiple_underscores - AssertionError: assert 'This...\nFAILED test_main.py::test_special_characters - AssertionError: assert 'Specia...\n4 failed in 0.23s\n",
+        "stderr": "",
+        "error_log": "FFFF                                                                     [100%]\n================================== FAILURES ===================================\n______________________________ test_empty_string ______________________________\n\n    def test_empty_string():\n>       assert snake_to_camel('') == ''\nE       AssertionError: assert '_' == ''\nE         \nE         + _\n\ntest_main.py:9: AssertionError\n______________________ test_leading_trailing_underscores ______________________\n\n    def test_leading_trailing_underscores():\n>       assert snake_to_camel('_example_') == 'Example'\nE       AssertionError: assert '_Example_' == 'Example'\nE         \nE         - Example\nE         + _Example_\nE         ? +       +\n\ntest_main.py:12: AssertionError\n__________________________ test_multiple_underscores __________________________\n\n    def test_multiple_underscores():\n>       assert snake_to_camel('this___is__a___test') == 'ThisIsATest'\nE       AssertionError: assert 'This__Is_A__Test' == 'ThisIsATest'\nE         \nE         - ThisIsATest\nE         + This__Is_A__Test\nE         ?     ++  + ++\n\ntest_main.py:15: AssertionError\n___________________________ test_special_characters ___________________________\n\n    def test_special_characters():\n>       assert snake_to_camel('special__123_chars!') == 'Special123Chars'\nE       AssertionError: assert 'Special_123Chars!' == 'Special123Chars'\nE         \nE         - Special123Chars\nE         + Special_123Chars!\nE         ?        +        +\n\ntest_main.py:18: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_empty_string - AssertionError: assert '_' == ''\nFAILED test_main.py::test_leading_trailing_underscores - AssertionError: asse...\nFAILED test_main.py::test_multiple_underscores - AssertionError: assert 'This...\nFAILED test_main.py::test_special_characters - AssertionError: assert 'Specia...\n4 failed in 0.23s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_7get8lkm",
+        "total_lines": 23,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化Python程序",
+      "initial_score": 0.48,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_2g4tzt7k",
+        "total_lines": 12,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to convert snake case string to camel case string.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert snake_to_camel('python_program')=='PythonProgram'\nassert snake_to_camel('python_language')==('PythonLanguage')\nassert snake_to_camel('programming_language')==('ProgrammingLanguage')\n",
+  "raw_result": {
+    "success": true,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to convert snake case string to camel case string.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert snake_to_camel('python_program')=='PythonProgram'\nassert snake_to_camel('python_language')==('PythonLanguage')\nassert snake_to_camel('programming_language')==('ProgrammingLanguage')\n",
+    "requirement_analysis": {
+      "summary": "实现一个将蛇形命名法字符串转换为驼峰命名法字符串的函数。",
+      "functional_requirements": [
+        "将蛇形命名法（snake_case）的字符串转换成驼峰命名法（CamelCase）的字符串。"
+      ],
+      "inputs": [
+        "一个蛇形命名法格式的字符串，例如 'python_program'。"
+      ],
+      "outputs": [
+        "转换后的驼峰命名法格式的字符串，例如 'PythonProgram'。"
+      ],
+      "constraints": [
+        "函数名必须是 snake_to_camel。",
+        "参数必须符合给定测试用例的要求。",
+        "代码不能包含 input() 函数。",
+        "程序不应是交互式的。",
+        "代码需要能够被 pytest 测试框架进行测试。"
+      ],
+      "edge_cases": [
+        "输入为空字符串时应返回空字符串。",
+        "当输入仅包含下划线或没有字母字符时的行为。",
+        "处理首尾有下划线的情况，如 '_example_' 应转换为 'Example'。"
+      ],
+      "testable_points": [
+        "检查是否正确地将小写单词转换为首字母大写的单词。",
+        "验证多个连续下划线之间的空白单词是否被忽略。",
+        "确认函数对于不同长度和复杂性的输入都能产生正确的输出。",
+        "确保函数对特殊字符或数字在字符串中的处理方式符合预期。"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "模块化Python程序",
+      "description": "创建一个模块化的Python项目，其中包含专门处理字符串转换功能的模块。这有助于保持代码组织良好，并便于未来扩展。",
+      "architecture": "modular_python",
+      "covered_requirements": [
+        "functional_requirements",
+        "inputs",
+        "outputs",
+        "constraints",
+        "testable_points"
+      ],
+      "risk": "medium",
+      "testability": "high",
+      "simplicity": "medium",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.4,
+      "initial_score": 0.48
+    },
+    "final_files": {
+      "main.py": "def snake_to_camel(snake_str):\n    return ''.join(word.capitalize() or '_' for word in snake_str.split('_'))\n\nif __name__ == \"__main__\":\n    print(snake_to_camel('example_string'))",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert snake_to_camel('python_program')=='PythonProgram'\n    assert snake_to_camel('python_language')==('PythonLanguage')\n    assert snake_to_camel('programming_language')==('ProgrammingLanguage')\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_2g4tzt7k",
+      "total_lines": 12,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 4,
+          "passed_tests": 0,
+          "failed_tests": 4,
+          "test_pass_rate": 0.0,
+          "stdout": "FFFF                                                                     [100%]\n================================== FAILURES ===================================\n______________________________ test_empty_string ______________________________\n\n    def test_empty_string():\n>       assert snake_to_camel('') == ''\nE       AssertionError: assert '_' == ''\nE         \nE         + _\n\ntest_main.py:9: AssertionError\n______________________ test_leading_trailing_underscores ______________________\n\n    def test_leading_trailing_underscores():\n>       assert snake_to_camel('_example_') == 'Example'\nE       AssertionError: assert '_Example_' == 'Example'\nE         \nE         - Example\nE         + _Example_\nE         ? +       +\n\ntest_main.py:12: AssertionError\n__________________________ test_multiple_underscores __________________________\n\n    def test_multiple_underscores():\n>       assert snake_to_camel('this___is__a___test') == 'ThisIsATest'\nE       AssertionError: assert 'This__Is_A__Test' == 'ThisIsATest'\nE         \nE         - ThisIsATest\nE         + This__Is_A__Test\nE         ?     ++  + ++\n\ntest_main.py:15: AssertionError\n___________________________ test_special_characters ___________________________\n\n    def test_special_characters():\n>       assert snake_to_camel('special__123_chars!') == 'Special123Chars'\nE       AssertionError: assert 'Special_123Chars!' == 'Special123Chars'\nE         \nE         - Special123Chars\nE         + Special_123Chars!\nE         ?        +        +\n\ntest_main.py:18: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_empty_string - AssertionError: assert '_' == ''\nFAILED test_main.py::test_leading_trailing_underscores - AssertionError: asse...\nFAILED test_main.py::test_multiple_underscores - AssertionError: assert 'This...\nFAILED test_main.py::test_special_characters - AssertionError: assert 'Specia...\n4 failed in 0.23s\n",
+          "stderr": "",
+          "error_log": "FFFF                                                                     [100%]\n================================== FAILURES ===================================\n______________________________ test_empty_string ______________________________\n\n    def test_empty_string():\n>       assert snake_to_camel('') == ''\nE       AssertionError: assert '_' == ''\nE         \nE         + _\n\ntest_main.py:9: AssertionError\n______________________ test_leading_trailing_underscores ______________________\n\n    def test_leading_trailing_underscores():\n>       assert snake_to_camel('_example_') == 'Example'\nE       AssertionError: assert '_Example_' == 'Example'\nE         \nE         - Example\nE         + _Example_\nE         ? +       +\n\ntest_main.py:12: AssertionError\n__________________________ test_multiple_underscores __________________________\n\n    def test_multiple_underscores():\n>       assert snake_to_camel('this___is__a___test') == 'ThisIsATest'\nE       AssertionError: assert 'This__Is_A__Test' == 'ThisIsATest'\nE         \nE         - ThisIsATest\nE         + This__Is_A__Test\nE         ?     ++  + ++\n\ntest_main.py:15: AssertionError\n___________________________ test_special_characters ___________________________\n\n    def test_special_characters():\n>       assert snake_to_camel('special__123_chars!') == 'Special123Chars'\nE       AssertionError: assert 'Special_123Chars!' == 'Special123Chars'\nE         \nE         - Special123Chars\nE         + Special_123Chars!\nE         ?        +        +\n\ntest_main.py:18: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_empty_string - AssertionError: assert '_' == ''\nFAILED test_main.py::test_leading_trailing_underscores - AssertionError: asse...\nFAILED test_main.py::test_multiple_underscores - AssertionError: assert 'This...\nFAILED test_main.py::test_special_characters - AssertionError: assert 'Specia...\n4 failed in 0.23s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_7get8lkm",
+          "total_lines": 23,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化Python程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_2g4tzt7k",
+          "total_lines": 12,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "实现一个将蛇形命名法字符串转换为驼峰命名法字符串的函数。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

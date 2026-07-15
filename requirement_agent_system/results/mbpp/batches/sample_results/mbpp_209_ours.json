@@ -1,0 +1,166 @@
+{
+  "sample_id": "mbpp_209",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 29.9298,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5t56gih3",
+    "total_lines": 27,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "initial_score": 0.745,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5t56gih3",
+        "total_lines": 27,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to delete the smallest element from the given heap and then insert a new item.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nassert heap_replace([25, 44, 68, 21, 39, 23, 89],110)== [23, 25, 68, 44, 39, 110, 89]\nassert heap_replace([25, 44, 68, 21, 39, 23, 89],500)==[23, 25, 68, 44, 39, 500, 89]\n",
+  "raw_result": {
+    "success": true,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to delete the smallest element from the given heap and then insert a new item.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\nassert heap_replace([25, 44, 68, 21, 39, 23, 89],110)== [23, 25, 68, 44, 39, 110, 89]\nassert heap_replace([25, 44, 68, 21, 39, 23, 89],500)==[23, 25, 68, 44, 39, 500, 89]\n",
+    "requirement_analysis": {
+      "summary": "实现一个函数，该函数从给定的堆中删除最小元素并插入一个新的项目。",
+      "functional_requirements": [
+        "删除给定堆中的最小元素",
+        "在删除最小元素后向堆中插入新元素"
+      ],
+      "inputs": [
+        "一个整数列表，表示堆",
+        "一个整数，表示要插入的新元素"
+      ],
+      "outputs": [
+        "更新后的堆列表"
+      ],
+      "constraints": [
+        "函数名必须是 heap_replace",
+        "参数必须符合给定测试用例的要求",
+        "代码不能包含 input() 函数调用",
+        "程序不应为交互式的",
+        "代码需要能够被 pytest 测试框架测试"
+      ],
+      "edge_cases": [
+        "当堆为空时的行为",
+        "当插入的元素等于或小于堆中所有现有元素时的行为",
+        "当插入的元素大于堆中所有现有元素时的行为"
+      ],
+      "testable_points": [
+        "正确删除堆中的最小元素",
+        "正确地将新元素插入到堆中适当的位置",
+        "保持堆属性不变"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "基于类的简单 Python 程序",
+      "description": "使用一个简单的类来封装堆操作的功能。这种方法可以提供更好的封装性和面向对象的设计。",
+      "architecture": "simple_class_based",
+      "covered_requirements": [
+        "删除给定堆中的最小元素",
+        "在删除最小元素后向堆中插入新元素"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "medium",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.175,
+      "initial_score": 0.745
+    },
+    "final_files": {
+      "main.py": "import heapq\n\nclass HeapManager:\n    def __init__(self, heap):\n        self.heap = heap\n        heapq.heapify(self.heap)\n\n    def heap_replace(self, new_item):\n        if not self.heap:\n            return [new_item]\n        heapq.heapreplace(self.heap, new_item)\n        return list(self.heap)\n\n\ndef heap_replace(heap, new_item):\n    manager = HeapManager(heap)\n    return manager.heap_replace(new_item)\n\nif __name__ == \"__main__\":\n    print(heap_replace([25, 44, 68, 21, 39, 23, 89], 21))",
+      "test_main.py": "from main import *\n\n\ndef test_given_cases():\n    assert heap_replace( [25, 44, 68, 21, 39, 23, 89],21)==[21, 25, 23, 44, 39, 68, 89]\n    assert heap_replace([25, 44, 68, 21, 39, 23, 89],110)== [23, 25, 68, 44, 39, 110, 89]\n    assert heap_replace([25, 44, 68, 21, 39, 23, 89],500)==[23, 25, 68, 44, 39, 500, 89]\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5t56gih3",
+      "total_lines": 27,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单 Python 程序",
+        "initial_score": 0.745,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_5t56gih3",
+          "total_lines": 27,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

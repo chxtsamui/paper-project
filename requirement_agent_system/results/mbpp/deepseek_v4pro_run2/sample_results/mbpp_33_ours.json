@@ -1,0 +1,249 @@
+{
+  "sample_id": "mbpp_33",
+  "source": "mbpp",
+  "method": "Ours",
+  "system_version": "v2",
+  "config": {
+    "benchmark_mode": true,
+    "use_error_analyzer_v2": true,
+    "use_error_routing": true,
+    "use_failure_memory": false,
+    "allow_test_regeneration": false,
+    "memory_scope": "none",
+    "write_memory_policy": "switch_only",
+    "max_memory_penalty": 0.4,
+    "repair_threshold": 0.5,
+    "switch_threshold": 0.4
+  },
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 57.5205,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 2,
+    "passed_tests": 2,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..                                                                       [100%]\n2 passed in 0.09s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b14k7xu8",
+    "total_lines": 43,
+    "repo_mode": false,
+    "failed_test_names": [],
+    "traceback_summary": [],
+    "missing_symbols": [],
+    "import_errors": [],
+    "assertion_errors": [],
+    "timeout": false,
+    "returncode": 0
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Single-file CLI script",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 2,
+        "passed_tests": 2,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..                                                                       [100%]\n2 passed in 0.09s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b14k7xu8",
+        "total_lines": 43,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "responsible_stage": "Unknown",
+        "suggested_decision": "success",
+        "affected_requirements": [],
+        "evidence": [],
+        "confidence": 1.0
+      },
+      "suggested_decision": "success",
+      "actual_decision": "success",
+      "mapped_decision": null,
+      "error_source": "Implementation-level Error",
+      "severity": "small",
+      "routing_enabled": true
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to convert a decimal number to binary number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert decimal_To_Binary(10) == 1010\nassert decimal_To_Binary(1) == 1\nassert decimal_To_Binary(20) == 10100\n",
+  "raw_result": {
+    "success": true,
+    "system_version": "v2",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": true,
+      "use_error_routing": true,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to convert a decimal number to binary number.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert decimal_To_Binary(10) == 1010\nassert decimal_To_Binary(1) == 1\nassert decimal_To_Binary(20) == 10100\n",
+    "requirement_analysis": {
+      "summary": "实现一个Python函数 decimal_To_Binary，将十进制整数转换为二进制整数（不是字符串），返回整数值，如十进制10返回1010。",
+      "functional_requirements": [
+        "将给定的十进制非负整数转换为对应的二进制数，并以整数值形式返回（如10 -> 1010）。",
+        "函数名必须为 decimal_To_Binary，接收一个参数（十进制整数）。"
+      ],
+      "inputs": [
+        "一个非负整数（十进制），如 10、1、20"
+      ],
+      "outputs": [
+        "一个整数，表示对应的二进制值（不是字符串），如 1010、1、10100"
+      ],
+      "constraints": [
+        "函数名必须为 decimal_To_Binary",
+        "参数必须是一个整数",
+        "返回值为整数类型（不是字符串）",
+        "代码中不包含 input() 调用",
+        "代码不是交互式程序",
+        "代码必须能被 pytest 测试"
+      ],
+      "edge_cases": [
+        "输入为 0 时，应返回 0",
+        "输入为较大的十进制数，二进制表示可能超出普通整数范围（但Python支持大整数）",
+        "负数：需求未明确，测试用例均为非负，假设只处理非负整数",
+        "非整数输入（类型错误）"
+      ],
+      "testable_points": [
+        "decimal_To_Binary(10) 返回 1010",
+        "decimal_To_Binary(1) 返回 1",
+        "decimal_To_Binary(20) 返回 10100",
+        "decimal_To_Binary(0) 返回 0",
+        "对于任意非负整数 n，返回的整数应等于其二进制表示的数值形式"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "Single-file CLI script",
+      "description": "Single-file Python script containing the decimal_To_Binary function and a simple self-test block. Directly executable and easily testable with pytest.",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "将给定的十进制非负整数转换为对应的二进制数，并以整数值形式返回",
+        "函数名必须为 decimal_To_Binary，接收一个参数"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "def decimal_To_Binary(n: int) -> int:\n    if n == 0:\n        return 0\n    binary = 0\n    place = 1\n    while n > 0:\n        remainder = n % 2\n        binary += remainder * place\n        n //= 2\n        place *= 10\n    return binary\n\n\nif __name__ == \"__main__\":\n    # Simple self-test\n    print(decimal_To_Binary(10))\n    print(decimal_To_Binary(1))\n    print(decimal_To_Binary(20))\n",
+      "test_main.py": "from main import *\n\n# Given test cases (must be present as plain asserts in the module)\nassert decimal_To_Binary(10) == 1010\nassert decimal_To_Binary(1) == 1\nassert decimal_To_Binary(20) == 10100\n\n# Additional tests using pytest functions\ndef test_decimal_To_Binary_edge_cases():\n    assert decimal_To_Binary(0) == 0\n    assert decimal_To_Binary(2) == 10\n    assert decimal_To_Binary(3) == 11\n    assert decimal_To_Binary(15) == 1111\n    assert decimal_To_Binary(255) == 11111111\n    # Larger number\n    assert decimal_To_Binary(1023) == 1111111111  # 10 bits of 1\n    # Ensure return type is int\n    assert isinstance(decimal_To_Binary(10), int)\n\n\ndef test_decimal_To_Binary_consistency():\n    \"\"\"Check that returned integer equals the binary representation value.\"\"\"\n    for n in range(0, 50):\n        expected = int(bin(n)[2:])  # binary string to int\n        assert decimal_To_Binary(n) == expected, f\"Failed for {n}\"\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 2,
+      "passed_tests": 2,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..                                                                       [100%]\n2 passed in 0.09s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b14k7xu8",
+      "total_lines": 43,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Single-file CLI script",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 2,
+          "passed_tests": 2,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..                                                                       [100%]\n2 passed in 0.09s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_b14k7xu8",
+          "total_lines": 43,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0,
+          "error_source": "Implementation-level Error",
+          "severity": "small",
+          "responsible_stage": "Unknown",
+          "suggested_decision": "success",
+          "affected_requirements": [],
+          "evidence": [],
+          "confidence": 1.0
+        },
+        "suggested_decision": "success",
+        "actual_decision": "success",
+        "mapped_decision": null,
+        "error_source": "Implementation-level Error",
+        "severity": "small",
+        "routing_enabled": true
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

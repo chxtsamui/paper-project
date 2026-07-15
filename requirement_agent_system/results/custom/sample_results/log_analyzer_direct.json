@@ -1,0 +1,130 @@
+{
+  "sample_id": "log_analyzer",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 19.7468,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 6,
+    "passed_tests": 6,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ob86gix6",
+    "total_lines": 73,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 6,
+        "passed_tests": 6,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ob86gix6",
+        "total_lines": 73,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现简单日志分析器，统计日志列表中 INFO、WARNING、ERROR 各级别出现次数。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现简单日志分析器，统计日志列表中 INFO、WARNING、ERROR 各级别出现次数。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "def analyze_logs(logs):\n    \"\"\"\n    Analyze a list of log strings and count occurrences of INFO, WARNING, ERROR.\n    \n    Args:\n        logs (list of str): List of log entries.\n    \n    Returns:\n        dict: A dictionary with keys 'INFO', 'WARNING', 'ERROR' and their counts.\n    \"\"\"\n    counts = {'INFO': 0, 'WARNING': 0, 'ERROR': 0}\n    for log in logs:\n        if 'INFO' in log:\n            counts['INFO'] += 1\n        if 'WARNING' in log:\n            counts['WARNING'] += 1\n        if 'ERROR' in log:\n            counts['ERROR'] += 1\n    return counts\n\nif __name__ == \"__main__\":\n    # Example usage\n    sample_logs = [\n        \"[INFO] System started\",\n        \"[WARNING] Disk usage high\",\n        \"[ERROR] Connection failed\",\n        \"INFO: User logged in\",\n        \"WARNING: Deprecated API used\",\n        \"ERROR: Timeout exceeded\"\n    ]\n    result = analyze_logs(sample_logs)\n    print(result)",
+      "test_main.py": "import pytest\nfrom main import analyze_logs\n\ndef test_analyze_logs_empty_list():\n    assert analyze_logs([]) == {'INFO': 0, 'WARNING': 0, 'ERROR': 0}\n\ndef test_analyze_logs_single_levels():\n    logs = [\"[INFO] startup\"]\n    assert analyze_logs(logs) == {'INFO': 1, 'WARNING': 0, 'ERROR': 0}\n\ndef test_analyze_logs_multiple_levels():\n    logs = [\n        \"[INFO] startup\",\n        \"[WARNING] disk full\",\n        \"[ERROR] crash\",\n        \"INFO: ok\",\n        \"WARNING: slow\",\n        \"ERROR: fail\"\n    ]\n    assert analyze_logs(logs) == {'INFO': 2, 'WARNING': 2, 'ERROR': 2}\n\ndef test_analyze_logs_overlapping_substrings():\n    # Ensure 'ERROR' doesn't get double-counted from 'WARNING' or vice versa\n    logs = [\"WARNING\", \"ERROR\", \"INFO\"]\n    assert analyze_logs(logs) == {'INFO': 1, 'WARNING': 1, 'ERROR': 1}\n\ndef test_analyze_logs_case_insensitive_not_required():\n    # Spec does not require case insensitivity; behavior is substring match\n    logs = [\"info: lower\", \"warning: lower\", \"error: lower\"]\n    assert analyze_logs(logs) == {'INFO': 0, 'WARNING': 0, 'ERROR': 0}\n\ndef test_analyze_logs_mixed_case_and_format():\n    logs = [\n        \"[info] ignored\",\n        \"[INFO] counted\",\n        \"WARNING: yes\",\n        \"warning: no\",\n        \"ERROR=crash\",\n        \"error=ignored\"\n    ]\n    assert analyze_logs(logs) == {'INFO': 1, 'WARNING': 1, 'ERROR': 1}"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 6,
+      "passed_tests": 6,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ob86gix6",
+      "total_lines": 73,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 6,
+          "passed_tests": 6,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "......                                                                   [100%]\n6 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ob86gix6",
+          "total_lines": 73,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

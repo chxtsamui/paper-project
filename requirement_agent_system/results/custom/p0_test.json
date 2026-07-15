@@ -1,0 +1,817 @@
+[
+  {
+    "sample_id": "todo_manager",
+    "source": "custom",
+    "method": "Ours",
+    "system_version": "v1",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": false,
+      "use_error_routing": false,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 29.3352,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 5,
+      "passed_tests": 5,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_na6o61r8",
+      "total_lines": 69,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单Todo管理器",
+        "initial_score": 0.9,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_na6o61r8",
+          "total_lines": 69,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+    "raw_result": {
+      "success": true,
+      "system_version": "v1",
+      "config": {
+        "benchmark_mode": true,
+        "use_error_analyzer_v2": false,
+        "use_error_routing": false,
+        "use_failure_memory": false,
+        "allow_test_regeneration": false,
+        "memory_scope": "none",
+        "write_memory_policy": "switch_only",
+        "max_memory_penalty": 0.4,
+        "repair_threshold": 0.5,
+        "switch_threshold": 0.4
+      },
+      "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+      "requirement_analysis": {
+        "summary": "实现一个Todo管理器，支持基本的CRUD操作。",
+        "functional_requirements": [
+          "添加任务",
+          "完成任务",
+          "删除任务",
+          "列出所有任务"
+        ],
+        "inputs": [
+          "任务描述（用于添加任务）",
+          "任务ID或标识符（用于完成/删除特定任务）"
+        ],
+        "outputs": [
+          "成功/失败的状态信息",
+          "更新后的任务列表"
+        ],
+        "constraints": [],
+        "edge_cases": [
+          "尝试删除不存在的任务",
+          "尝试标记已完成的任务为完成状态",
+          "添加空的任务描述"
+        ],
+        "testable_points": [
+          "能够成功添加新任务",
+          "能够成功标记任务为已完成",
+          "能够成功删除指定任务",
+          "能够正确列出所有任务",
+          "处理尝试删除不存在的任务的情况",
+          "处理重复标记已完成任务的情况",
+          "处理添加空任务描述的情况"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单Todo管理器",
+        "description": "使用Python类来组织代码逻辑，实现基本的Todo管理功能。",
+        "architecture": "simple_class_based",
+        "covered_requirements": [
+          "添加任务",
+          "完成任务",
+          "删除任务",
+          "列出所有任务"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.1,
+        "initial_score": 0.9
+      },
+      "final_files": {
+        "main.py": "class TodoManager:\n    def __init__(self):\n        self.tasks = []\n\n    def add_task(self, description):\n        if not description.strip():\n            return 'Error: Task description cannot be empty.'\n        task = {'id': len(self.tasks) + 1, 'description': description, 'completed': False}\n        self.tasks.append(task)\n        return 'Task added successfully.'\n\n    def complete_task(self, task_id):\n        for task in self.tasks:\n            if task['id'] == task_id:\n                if task['completed']:\n                    return 'Error: Task is already completed.'\n                task['completed'] = True\n                return 'Task marked as completed.'\n        return 'Error: Task not found.'\n\n    def delete_task(self, task_id):\n        for index, task in enumerate(self.tasks):\n            if task['id'] == task_id:\n                del self.tasks[index]\n                return 'Task deleted successfully.'\n        return 'Error: Task not found.'\n\n    def list_tasks(self):\n        return self.tasks\n\nif __name__ == \"__main__\":\n    manager = TodoManager()\n    print(manager.add_task('Learn Python'))\n    print(manager.list_tasks())\n    print(manager.complete_task(1))\n    print(manager.delete_task(1))",
+        "test_main.py": "import pytest\nfrom main import TodoManager\n\n@pytest.fixture\ndef todo_manager():\n    return TodoManager()\n\ndef test_add_task(todo_manager):\n    assert todo_manager.add_task('Read a book') == 'Task added successfully.'\n    assert len(todo_manager.list_tasks()) == 1\n\ndef test_complete_task(todo_manager):\n    todo_manager.add_task('Write code')\n    assert todo_manager.complete_task(1) == 'Task marked as completed.'\n    assert todo_manager.list_tasks()[0]['completed'] == True\n\ndef test_delete_task(todo_manager):\n    todo_manager.add_task('Test deletion')\n    assert todo_manager.delete_task(1) == 'Task deleted successfully.'\n    assert len(todo_manager.list_tasks()) == 0\n\ndef test_list_tasks(todo_manager):\n    todo_manager.add_task('First task')\n    todo_manager.add_task('Second task')\n    tasks = todo_manager.list_tasks()\n    assert len(tasks) == 2\n\ndef test_error_cases(todo_manager):\n    assert todo_manager.add_task('') == 'Error: Task description cannot be empty.'\n    todo_manager.add_task('To be completed')\n    assert todo_manager.complete_task(1) == 'Task marked as completed.'\n    assert todo_manager.complete_task(1) == 'Error: Task is already completed.'\n    assert todo_manager.delete_task(99) == 'Error: Task not found.'"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 5,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_na6o61r8",
+        "total_lines": 69,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_2",
+          "plan_name": "基于类的简单Todo管理器",
+          "initial_score": 0.9,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 5,
+            "passed_tests": 5,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_na6o61r8",
+            "total_lines": 69,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 0
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "All syntax checks and pytest tests passed.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": [],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  },
+  {
+    "sample_id": "book_manager",
+    "source": "custom",
+    "method": "Ours",
+    "system_version": "v1",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": false,
+      "use_error_routing": false,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "success": true,
+    "total_history_steps": 3,
+    "plans_tried": 1,
+    "repair_count": 2,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 82.6525,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 7,
+      "passed_tests": 7,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".......                                                                  [100%]\n7 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_pee47u8s",
+      "total_lines": 64,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_6",
+        "plan_name": "基于类的简单图书管理系统",
+        "initial_score": 0.9,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.02s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.02s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_t_7jx9_v",
+          "total_lines": 0,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "NoTestsExecuted",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "没有执行任何测试，但构建状态和语法检查均通过。可能是因为缺少测试用例或测试配置问题。",
+          "failure_penalty": 0.1
+        }
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_6",
+        "plan_name": "基于类的简单图书管理系统",
+        "initial_score": 0.9,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 0,
+          "passed_tests": 0,
+          "failed_tests": 0,
+          "test_pass_rate": 0.0,
+          "stdout": "\nno tests ran in 0.03s\n",
+          "stderr": "",
+          "error_log": "\nno tests ran in 0.03s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_rs17f435",
+          "total_lines": 56,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 5
+        },
+        "error_analysis": {
+          "error_type": "NoTestsExecuted",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "没有测试被执行，但构建状态和语法检查均通过。可能是因为测试配置或发现的问题。",
+          "failure_penalty": 0.1
+        }
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_6",
+        "plan_name": "基于类的简单图书管理系统",
+        "initial_score": 0.9,
+        "repair_attempt": 2,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 7,
+          "passed_tests": 7,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".......                                                                  [100%]\n7 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_pee47u8s",
+          "total_lines": 64,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+    "raw_result": {
+      "success": true,
+      "system_version": "v1",
+      "config": {
+        "benchmark_mode": true,
+        "use_error_analyzer_v2": false,
+        "use_error_routing": false,
+        "use_failure_memory": false,
+        "allow_test_regeneration": false,
+        "memory_scope": "none",
+        "write_memory_policy": "switch_only",
+        "max_memory_penalty": 0.4,
+        "repair_threshold": 0.5,
+        "switch_threshold": 0.4
+      },
+      "requirement": "实现一个图书管理系统，支持添加图书、删除图书、根据书名查询图书、列出所有图书。",
+      "requirement_analysis": {
+        "summary": "实现一个图书管理系统，支持基本的图书管理功能。",
+        "functional_requirements": [
+          "添加图书",
+          "删除图书",
+          "根据书名查询图书",
+          "列出所有图书"
+        ],
+        "inputs": [
+          "图书信息（如书名、作者等）",
+          "书名（用于查询）"
+        ],
+        "outputs": [
+          "操作成功/失败的消息",
+          "查询到的图书信息",
+          "所有图书列表"
+        ],
+        "constraints": [],
+        "edge_cases": [
+          "尝试删除不存在的图书",
+          "查询不存在的书名",
+          "系统中没有图书时列出所有图书"
+        ],
+        "testable_points": [
+          "能否成功添加一本新书",
+          "能否成功删除已存在的图书",
+          "能否通过正确的书名查找到对应的图书",
+          "能否正确列出系统中的所有图书",
+          "处理尝试删除不存在图书的情况",
+          "处理查询不存在书名的情况",
+          "处理系统中没有任何图书时列出所有图书的情况"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_6",
+        "plan_name": "基于类的简单图书管理系统",
+        "description": "使用面向对象的方法来实现图书管理系统的各项功能。每个主要功能都由一个类或一组相关方法来处理，这有助于提高代码的组织性和可读性。",
+        "architecture": "simple_class_based",
+        "covered_requirements": [
+          "添加图书",
+          "删除图书",
+          "根据书名查询图书",
+          "列出所有图书"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "high",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.1,
+        "initial_score": 0.9
+      },
+      "final_files": {
+        "main.py": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\nclass Library:\n    def __init__(self):\n        self.books = []\n\n    def add_book(self, book):\n        self.books.append(book)\n        return 'Book added successfully'\n\n    def remove_book(self, title):\n        for i, book in enumerate(self.books):\n            if book.title == title:\n                del self.books[i]\n                return 'Book removed successfully'\n        return 'Book not found'\n\n    def find_book(self, title):\n        for book in self.books:\n            if book.title == title:\n                return book\n        return None\n\n    def list_books(self):\n        return [f'{book.title} by {book.author}' for book in self.books]",
+        "test_main.py": "from main import *\nimport pytest\n\n# 创建一个图书馆实例\nlibrary = Library()\n\n# 测试添加图书功能\ntest_book1 = Book('Python Programming', 'John Doe')\ndef test_add_book():\n    assert library.add_book(test_book1) == 'Book added successfully'\n\n# 测试根据书名查询图书功能\ndef test_find_book():\n    found_book = library.find_book('Python Programming')\n    assert found_book is not None and found_book.title == 'Python Programming'\n\n# 测试列出所有图书功能\ndef test_list_books():\n    books_list = library.list_books()\n    assert len(books_list) == 1 and 'Python Programming by John Doe' in books_list\n\n# 测试删除图书功能\ndef test_remove_book():\n    assert library.remove_book('Python Programming') == 'Book removed successfully'\n\n# 再次尝试删除已不存在的图书\ndef test_remove_nonexistent_book():\n    assert library.remove_book('Python Programming') == 'Book not found'\n\n# 查询不存在的书名\ndef test_find_nonexistent_book():\n    assert library.find_book('Nonexistent Book') is None\n\n# 当系统中没有图书时列出所有图书\ndef test_list_empty_books():\n    assert library.list_books() == []"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 7,
+        "passed_tests": 7,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".......                                                                  [100%]\n7 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_pee47u8s",
+        "total_lines": 64,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_6",
+          "plan_name": "基于类的简单图书管理系统",
+          "initial_score": 0.9,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.02s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.02s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_t_7jx9_v",
+            "total_lines": 0,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "NoTestsExecuted",
+            "error_level": "small",
+            "decision": "repair",
+            "reason": "没有执行任何测试，但构建状态和语法检查均通过。可能是因为缺少测试用例或测试配置问题。",
+            "failure_penalty": 0.1
+          }
+        },
+        {
+          "step": "repair",
+          "stage": "repair",
+          "plan_id": "plan_6",
+          "plan_name": "基于类的简单图书管理系统",
+          "initial_score": 0.9,
+          "repair_attempt": 1,
+          "execution_result": {
+            "success": false,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 0,
+            "passed_tests": 0,
+            "failed_tests": 0,
+            "test_pass_rate": 0.0,
+            "stdout": "\nno tests ran in 0.03s\n",
+            "stderr": "",
+            "error_log": "\nno tests ran in 0.03s\n",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_rs17f435",
+            "total_lines": 56,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 5
+          },
+          "error_analysis": {
+            "error_type": "NoTestsExecuted",
+            "error_level": "small",
+            "decision": "repair",
+            "reason": "没有测试被执行，但构建状态和语法检查均通过。可能是因为测试配置或发现的问题。",
+            "failure_penalty": 0.1
+          }
+        },
+        {
+          "step": "repair",
+          "stage": "repair",
+          "plan_id": "plan_6",
+          "plan_name": "基于类的简单图书管理系统",
+          "initial_score": 0.9,
+          "repair_attempt": 2,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 7,
+            "passed_tests": 7,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".......                                                                  [100%]\n7 passed in 0.04s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_pee47u8s",
+            "total_lines": 64,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 0
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "All syntax checks and pytest tests passed.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": [],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  },
+  {
+    "sample_id": "student_grade_manager",
+    "source": "custom",
+    "method": "Ours",
+    "system_version": "v1",
+    "config": {
+      "benchmark_mode": true,
+      "use_error_analyzer_v2": false,
+      "use_error_routing": false,
+      "use_failure_memory": false,
+      "allow_test_regeneration": false,
+      "memory_scope": "none",
+      "write_memory_policy": "switch_only",
+      "max_memory_penalty": 0.4,
+      "repair_threshold": 0.5,
+      "switch_threshold": 0.4
+    },
+    "success": true,
+    "total_history_steps": 1,
+    "plans_tried": 1,
+    "repair_count": 0,
+    "switch_count": 0,
+    "final_test_pass_rate": 1.0,
+    "final_error_type": "None",
+    "runtime_seconds": 30.31,
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 5,
+      "passed_tests": 5,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_rs2nb79h",
+      "total_lines": 72,
+      "repo_mode": false,
+      "failed_test_names": [],
+      "traceback_summary": [],
+      "missing_symbols": [],
+      "import_errors": [],
+      "assertion_errors": [],
+      "timeout": false,
+      "returncode": 0
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单学生成绩管理系统",
+        "initial_score": 0.82,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_rs2nb79h",
+          "total_lines": 72,
+          "repo_mode": false,
+          "failed_test_names": [],
+          "traceback_summary": [],
+          "missing_symbols": [],
+          "import_errors": [],
+          "assertion_errors": [],
+          "timeout": false,
+          "returncode": 0
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+    "raw_result": {
+      "success": true,
+      "system_version": "v1",
+      "config": {
+        "benchmark_mode": true,
+        "use_error_analyzer_v2": false,
+        "use_error_routing": false,
+        "use_failure_memory": false,
+        "allow_test_regeneration": false,
+        "memory_scope": "none",
+        "write_memory_policy": "switch_only",
+        "max_memory_penalty": 0.4,
+        "repair_threshold": 0.5,
+        "switch_threshold": 0.4
+      },
+      "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+      "requirement_analysis": {
+        "summary": "开发一个学生成绩管理系统，能够添加学生信息、录入成绩以及查询学生的平均分。",
+        "functional_requirements": [
+          "支持添加学生",
+          "支持录入成绩",
+          "支持查询某个学生的平均分"
+        ],
+        "inputs": [
+          "学生信息（如姓名等）",
+          "学生成绩"
+        ],
+        "outputs": [
+          "学生列表",
+          "特定学生的平均分"
+        ],
+        "constraints": [
+          "成绩范围必须是0到100"
+        ],
+        "edge_cases": [
+          "尝试录入不在0-100范围内的成绩",
+          "查询不存在的学生的平均分"
+        ],
+        "testable_points": [
+          "成功添加新学生",
+          "成功为学生录入有效成绩",
+          "正确计算并返回学生的平均分",
+          "处理非法成绩输入时的行为",
+          "处理查询非存在学生平均分请求时的行为"
+        ]
+      },
+      "best_plan": {
+        "plan_id": "plan_2",
+        "plan_name": "基于类的简单学生成绩管理系统",
+        "description": "通过定义几个关键类（如Student, GradeManager）来组织代码，使得逻辑更加清晰且易于扩展。此方法适合于需要一定程度上结构化但又不想过度复杂的场景。",
+        "architecture": "simple_class_based",
+        "covered_requirements": [
+          "支持添加学生",
+          "支持录入成绩",
+          "支持查询某个学生的平均分"
+        ],
+        "risk": "low",
+        "testability": "high",
+        "simplicity": "medium",
+        "architecture_clarity": "high",
+        "failure_penalty": 0.1,
+        "initial_score": 0.82
+      },
+      "final_files": {
+        "main.py": "class Student:\n    def __init__(self, name):\n        self.name = name\n        self.grades = []\n\n    def add_grade(self, grade):\n        if 0 <= grade <= 100:\n            self.grades.append(grade)\n        else:\n            raise ValueError('Grade must be between 0 and 100')\n\n    def average_grade(self):\n        if not self.grades:\n            return 0\n        return sum(self.grades) / len(self.grades)\n\n\nclass GradeManager:\n    def __init__(self):\n        self.students = {}\n\n    def add_student(self, name):\n        if name in self.students:\n            raise ValueError('Student already exists')\n        self.students[name] = Student(name)\n\n    def add_grade_for_student(self, name, grade):\n        if name not in self.students:\n            raise ValueError('Student does not exist')\n        self.students[name].add_grade(grade)\n\n    def get_average_grade(self, name):\n        if name not in self.students:\n            raise ValueError('Student does not exist')\n        return self.students[name].average_grade()\n\nif __name__ == \"__main__\":\n    manager = GradeManager()\n    manager.add_student('Alice')\n    manager.add_grade_for_student('Alice', 85)\n    print(manager.get_average_grade('Alice'))",
+        "test_main.py": "import pytest\nfrom main import *\n\ndef test_add_student():\n    manager = GradeManager()\n    manager.add_student('Bob')\n    assert 'Bob' in manager.students\n\ndef test_add_grade_for_student():\n    manager = GradeManager()\n    manager.add_student('Charlie')\n    manager.add_grade_for_student('Charlie', 90)\n    assert manager.students['Charlie'].grades == [90]\n\ndef test_get_average_grade():\n    manager = GradeManager()\n    manager.add_student('Diana')\n    manager.add_grade_for_student('Diana', 75)\n    manager.add_grade_for_student('Diana', 85)\n    assert manager.get_average_grade('Diana') == 80.0\n\ndef test_invalid_grade():\n    manager = GradeManager()\n    manager.add_student('Eve')\n    with pytest.raises(ValueError):\n        manager.add_grade_for_student('Eve', 105)\n\ndef test_nonexistent_student():\n    manager = GradeManager()\n    with pytest.raises(ValueError):\n        manager.get_average_grade('Fiona')"
+      },
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 5,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_rs2nb79h",
+        "total_lines": 72,
+        "repo_mode": false,
+        "failed_test_names": [],
+        "traceback_summary": [],
+        "missing_symbols": [],
+        "import_errors": [],
+        "assertion_errors": [],
+        "timeout": false,
+        "returncode": 0
+      },
+      "history": [
+        {
+          "step": "generate",
+          "stage": "generate",
+          "plan_id": "plan_2",
+          "plan_name": "基于类的简单学生成绩管理系统",
+          "initial_score": 0.82,
+          "repair_attempt": 0,
+          "execution_result": {
+            "success": true,
+            "build_status": true,
+            "syntax_ok": true,
+            "total_tests": 5,
+            "passed_tests": 5,
+            "failed_tests": 0,
+            "test_pass_rate": 1.0,
+            "stdout": ".....                                                                    [100%]\n5 passed in 0.04s\n",
+            "stderr": "",
+            "error_log": "",
+            "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_rs2nb79h",
+            "total_lines": 72,
+            "repo_mode": false,
+            "failed_test_names": [],
+            "traceback_summary": [],
+            "missing_symbols": [],
+            "import_errors": [],
+            "assertion_errors": [],
+            "timeout": false,
+            "returncode": 0
+          },
+          "error_analysis": {
+            "error_type": "None",
+            "error_level": "small",
+            "decision": "success",
+            "reason": "All syntax checks and pytest tests passed.",
+            "failure_penalty": 0.0
+          }
+        }
+      ],
+      "failure_memory_added": [],
+      "repo_mode": false,
+      "repo_context": null
+    }
+  }
+]

@@ -1,0 +1,212 @@
+{
+  "sample_id": "mbpp_13",
+  "source": "mbpp",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 151.4291,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 10,
+    "passed_tests": 10,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..........                                                               [100%]\n10 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x5s8_x81",
+    "total_lines": 98,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "Standard Library Counter Approach",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 10,
+        "passed_tests": 10,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..........                                                               [100%]\n10 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x5s8_x81",
+        "total_lines": 98,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to count the most common words in a dictionary.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert count_common(['red','green','black','pink','black','white','black','eyes','white','black','orange','pink','pink','red','red','white','orange','white',\"black\",'pink','green','green','pink','green','pink','white','orange',\"orange\",'red']) == [('pink', 6), ('black', 5), ('white', 5), ('red', 4)]\nassert count_common(['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']) == [('one', 4), ('two', 2), ('three', 2), ('four', 1)]\nassert count_common(['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']) == [('Apple', 2), ('Amazon', 2), ('Netflix', 2), ('Facebook', 1)]\n",
+  "raw_result": {
+    "success": true,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to count the most common words in a dictionary.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert count_common(['red','green','black','pink','black','white','black','eyes','white','black','orange','pink','pink','red','red','white','orange','white',\"black\",'pink','green','green','pink','green','pink','white','orange',\"orange\",'red']) == [('pink', 6), ('black', 5), ('white', 5), ('red', 4)]\nassert count_common(['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']) == [('one', 4), ('two', 2), ('three', 2), ('four', 1)]\nassert count_common(['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']) == [('Apple', 2), ('Amazon', 2), ('Netflix', 2), ('Facebook', 1)]\n",
+    "requirement_analysis": {
+      "summary": "实现一个名为 count_common 的 Python 函数，用于统计给定单词列表中出现频率最高的单词及其次数。函数需按频次降序返回结果，频次相同时按单词首次出现的顺序排列，并默认只返回前 4 个最常见的单词。",
+      "functional_requirements": [
+        "实现名为 count_common 的核心函数",
+        "接收一个字符串列表作为输入参数",
+        "统计列表中每个字符串的出现频次",
+        "按频次降序对结果进行排序",
+        "当频次相同时，按单词在列表中首次出现的顺序进行稳定排序",
+        "默认返回频次最高的前 4 个单词（或支持指定数量参数且默认值为 4）",
+        "返回结果格式为包含元组的列表，元组结构为 (word, count)"
+      ],
+      "inputs": [
+        "一个包含字符串元素的列表（单词列表）",
+        "一个可选的整数参数，表示返回的最常见单词的数量（默认值为 4）"
+      ],
+      "outputs": [
+        "一个列表，元素为元组 (word, count)，表示单词及其对应的出现次数"
+      ],
+      "constraints": [
+        "函数名必须严格为 count_common",
+        "禁止使用 input() 函数",
+        "禁止编写交互式程序",
+        "代码必须能够被 pytest 框架直接测试和运行",
+        "排序算法必须是稳定的，以保证同频次单词的相对顺序"
+      ],
+      "edge_cases": [
+        "输入列表为空",
+        "输入列表中唯一单词的种类少于 4 个",
+        "输入列表中所有单词的出现频次完全相同",
+        "请求返回的数量参数大于列表中唯一单词的总数",
+        "列表中包含大小写不同的相似单词（需严格区分大小写）"
+      ],
+      "testable_points": [
+        "验证函数名是否为 count_common",
+        "验证测试用例 1 的输入输出是否完全一致（包含排序和截断逻辑）",
+        "验证测试用例 2 的输入输出是否完全一致",
+        "验证测试用例 3 的输入输出是否完全一致（验证同频次按首次出现顺序排序及截断逻辑）",
+        "验证输入空列表时是否返回空列表",
+        "验证唯一单词数不足 4 个时是否返回所有单词而不报错",
+        "验证代码中不存在 input() 函数调用"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "Standard Library Counter Approach",
+      "description": "使用 Python 标准库 collections.Counter 进行词频统计，结合 sorted 函数和自定义排序键（先按频次降序，再按首次出现索引升序）实现单文件函数。这是最符合 Pythonic 风格且代码最简洁的方案。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "实现名为 count_common 的核心函数",
+        "接收一个字符串列表作为输入参数",
+        "统计列表中每个字符串的出现频次",
+        "按频次降序对结果进行排序",
+        "当频次相同时，按单词在列表中首次出现的顺序进行稳定排序",
+        "默认返回频次最高的前 4 个单词",
+        "返回结果格式为包含元组的列表"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "from collections import Counter\n\n\ndef count_common(words, n=4):\n    \"\"\"Count the most common words in a list.\n\n    Args:\n        words: A list of strings (words).\n        n: Number of top common words to return (default 4).\n\n    Returns:\n        A list of tuples (word, count) sorted by frequency descending,\n        with ties broken by first appearance order.\n    \"\"\"\n    if not words:\n        return []\n\n    # Count frequencies\n    counts = Counter(words)\n\n    # Record first appearance index for each word\n    first_index = {}\n    for i, word in enumerate(words):\n        if word not in first_index:\n            first_index[word] = i\n\n    # Sort by frequency descending, then by first appearance ascending\n    sorted_words = sorted(counts.keys(), key=lambda w: (-counts[w], first_index[w]))\n\n    # Return top n\n    return [(w, counts[w]) for w in sorted_words[:n]]\n\n\nif __name__ == \"__main__\":\n    # Demo usage\n    words1 = [\n        'red', 'green', 'black', 'pink', 'black', 'white', 'black', 'eyes',\n        'white', 'black', 'orange', 'pink', 'pink', 'red', 'red', 'white',\n        'orange', 'white', 'black', 'pink', 'green', 'green', 'pink', 'green',\n        'pink', 'white', 'orange', 'orange', 'red'\n    ]\n    print(\"Test 1:\", count_common(words1))\n\n    words2 = ['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']\n    print(\"Test 2:\", count_common(words2))\n\n    words3 = ['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']\n    print(\"Test 3:\", count_common(words3))\n",
+      "test_main.py": "from main import count_common\n\n\ndef test_given_test_case_1():\n    assert count_common(['red','green','black','pink','black','white','black','eyes','white','black','orange','pink','pink','red','red','white','orange','white',\"black\",'pink','green','green','pink','green','pink','white','orange',\"orange\",'red']) == [('pink', 6), ('black', 5), ('white', 5), ('red', 4)]\n\n\ndef test_given_test_case_2():\n    assert count_common(['one', 'two', 'three', 'four', 'five', 'one', 'two', 'one', 'three', 'one']) == [('one', 4), ('two', 2), ('three', 2), ('four', 1)]\n\n\ndef test_given_test_case_3():\n    assert count_common(['Facebook', 'Apple', 'Amazon', 'Netflix', 'Google', 'Apple', 'Netflix', 'Amazon']) == [('Apple', 2), ('Amazon', 2), ('Netflix', 2), ('Facebook', 1)]\n\n\ndef test_empty_list():\n    assert count_common([]) == []\n\n\ndef test_fewer_than_four_unique_words():\n    result = count_common(['a', 'b', 'a'])\n    assert result == [('a', 2), ('b', 1)]\n\n\ndef test_custom_n_parameter():\n    result = count_common(['a', 'b', 'c', 'a', 'b', 'a'], n=2)\n    assert result == [('a', 3), ('b', 2)]\n\n\ndef test_n_larger_than_unique_words():\n    result = count_common(['x', 'y'], n=10)\n    assert result == [('x', 1), ('y', 1)]\n\n\ndef test_all_same_frequency():\n    result = count_common(['a', 'b', 'c', 'd', 'e'], n=3)\n    assert result == [('a', 1), ('b', 1), ('c', 1)]\n\n\ndef test_case_sensitivity():\n    result = count_common(['Apple', 'apple', 'Apple', 'apple'])\n    assert result == [('Apple', 2), ('apple', 2)]\n\n\ndef test_no_input_call():\n    \"\"\"Verify that main.py does not contain input() calls.\"\"\"\n    import inspect\n    import main\n    source = inspect.getsource(main)\n    assert 'input(' not in source\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 10,
+      "passed_tests": 10,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..........                                                               [100%]\n10 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x5s8_x81",
+      "total_lines": 98,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Standard Library Counter Approach",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x5s8_x81",
+          "total_lines": 98,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "Standard Library Counter Approach",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_x5s8_x81",
+          "total_lines": 98,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

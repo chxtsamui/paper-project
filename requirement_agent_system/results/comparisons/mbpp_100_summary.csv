@@ -1,0 +1,2 @@
+method,total_samples,success_count,success_rate,avg_test_pass_rate,avg_plans_tried,avg_repair_count,avg_switch_count,avg_runtime_seconds,avg_history_steps
+Ours,100,20,0.2,0.2,2.61,0.01,2.41,42.319,2.62

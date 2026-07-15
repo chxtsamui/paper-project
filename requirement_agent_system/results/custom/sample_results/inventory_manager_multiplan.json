@@ -1,0 +1,313 @@
+{
+  "sample_id": "inventory_manager",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 1,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 112.6162,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 15,
+    "passed_tests": 15,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "...............                                                          [100%]\n15 passed in 0.04s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_v_k3xd8s",
+    "total_lines": 138,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 15,
+        "passed_tests": 14,
+        "failed_tests": 1,
+        "test_pass_rate": 0.9333,
+        "stdout": "..............F                                                          [100%]\n================================== FAILURES ===================================\n_______________________ test_non_integer_quantity_input _______________________\n\n    def test_non_integer_quantity_input():\n        # This tests behavior when non-integer passed — but main.py only accepts int args; test via string parsing is out-of-scope here.\n        # Instead, verify robustness of public API: all methods validate types.\n        manager = InventoryManager()\n        # Simulate invalid type usage\n>       with pytest.raises(TypeError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'TypeError'>\n\ntest_main.py:80: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_non_integer_quantity_input - Failed: DID NOT RAISE ...\n1 failed, 14 passed in 0.53s\n",
+        "stderr": "",
+        "error_log": "..............F                                                          [100%]\n================================== FAILURES ===================================\n_______________________ test_non_integer_quantity_input _______________________\n\n    def test_non_integer_quantity_input():\n        # This tests behavior when non-integer passed — but main.py only accepts int args; test via string parsing is out-of-scope here.\n        # Instead, verify robustness of public API: all methods validate types.\n        manager = InventoryManager()\n        # Simulate invalid type usage\n>       with pytest.raises(TypeError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'TypeError'>\n\ntest_main.py:80: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_non_integer_quantity_input - Failed: DID NOT RAISE ...\n1 failed, 14 passed in 0.53s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_wwvk2s4l",
+        "total_lines": 173,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "TestFailure",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "simple_class_based",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 15,
+        "passed_tests": 15,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "...............                                                          [100%]\n15 passed in 0.04s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_v_k3xd8s",
+        "total_lines": 138,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现简单库存管理器，支持添加商品、增加库存、减少库存、查询库存，库存不能为负数。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现简单库存管理器，支持添加商品、增加库存、减少库存、查询库存，库存不能为负数。",
+    "requirement_analysis": {
+      "summary": "实现一个简单库存管理器，支持商品的增删改查基本操作，并确保库存数量始终非负。",
+      "functional_requirements": [
+        "支持添加新商品（含商品名和初始库存数量）",
+        "支持为已有商品增加库存数量",
+        "支持为已有商品减少库存数量",
+        "支持查询指定商品的当前库存数量",
+        "拒绝导致库存变为负数的减少操作"
+      ],
+      "inputs": [
+        "商品名称（字符串）",
+        "初始库存数量（非负整数，添加商品时）",
+        "增加/减少的库存数量（正整数）"
+      ],
+      "outputs": [
+        "操作成功或失败的状态信息",
+        "查询操作返回对应商品的当前库存数量（整数）",
+        "错误提示（如商品不存在、库存不足等）"
+      ],
+      "constraints": [
+        "库存数量必须为非负整数",
+        "商品名称不能为空或仅空白字符",
+        "添加商品时初始库存不得为负数",
+        "减少库存时，请求减少量不得超过当前库存",
+        "同一商品名称视为同一商品，不区分大小写或需明确定义比较规则"
+      ],
+      "edge_cases": [
+        "添加已存在商品名（应报错或忽略）",
+        "查询不存在的商品",
+        "库存为0时尝试减少库存",
+        "输入负数或非数字作为库存变更量",
+        "商品名称为空字符串或null",
+        "高并发下同时增减同一商品库存（虽未明确要求线程安全，但属潜在边界）"
+      ],
+      "testable_points": [
+        "添加商品后查询库存等于初始值",
+        "增加库存后查询结果等于原值加增量",
+        "减少库存后查询结果等于原值减减量",
+        "对不存在商品执行增/减/查操作应返回明确错误",
+        "减少量等于当前库存时，结果应为0",
+        "减少量大于当前库存时，库存应保持不变并返回错误",
+        "初始库存为0时添加商品应被允许",
+        "输入非数字字符串作为库存值应被拒绝"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "simple_class_based",
+      "description": "基于类的单文件库存管理器，InventoryManager 类封装状态与操作，方法签名清晰，内置输入校验和异常类型（如 ValueError），便于单元测试和复用。",
+      "architecture": "simple_class_based",
+      "covered_requirements": [
+        "支持添加新商品（含商品名和初始库存数量）",
+        "支持为已有商品增加库存数量",
+        "支持为已有商品减少库存数量",
+        "支持查询指定商品的当前库存数量",
+        "拒绝导致库存变为负数的减少操作",
+        "库存数量必须为非负整数",
+        "商品名称不能为空或仅空白字符",
+        "添加商品时初始库存不得为负数",
+        "减少库存时，请求减少量不得超过当前库存",
+        "同一商品名称视为同一商品，不区分大小写或需明确定义比较规则",
+        "添加已存在商品名（应报错或忽略）",
+        "查询不存在的商品",
+        "库存为0时尝试减少库存",
+        "输入负数或非数字作为库存变更量",
+        "商品名称为空字符串或null"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class InventoryManager:\n    def __init__(self):\n        self._inventory = {}\n\n    def add_item(self, name: str, quantity: int) -> None:\n        if not isinstance(name, str) or not name.strip():\n            raise ValueError(\"Item name must be a non-empty string.\")\n        if not isinstance(quantity, int) or quantity < 0:\n            raise ValueError(\"Initial quantity must be a non-negative integer.\")\n        name = name.strip()\n        if name in self._inventory:\n            raise ValueError(f\"Item '{name}' already exists.\")\n        self._inventory[name] = quantity\n\n    def increase_stock(self, name: str, quantity: int) -> None:\n        if not isinstance(name, str) or not name.strip():\n            raise ValueError(\"Item name must be a non-empty string.\")\n        if not isinstance(quantity, int) or quantity < 0:\n            raise ValueError(\"Increase quantity must be a non-negative integer.\")\n        name = name.strip()\n        if name not in self._inventory:\n            raise ValueError(f\"Item '{name}' does not exist.\")\n        self._inventory[name] += quantity\n\n    def decrease_stock(self, name: str, quantity: int) -> None:\n        if not isinstance(name, str) or not name.strip():\n            raise ValueError(\"Item name must be a non-empty string.\")\n        if not isinstance(quantity, int) or quantity < 0:\n            raise ValueError(\"Decrease quantity must be a non-negative integer.\")\n        name = name.strip()\n        if name not in self._inventory:\n            raise ValueError(f\"Item '{name}' does not exist.\")\n        if quantity > self._inventory[name]:\n            raise ValueError(f\"Cannot decrease stock of '{name}' by {quantity}: insufficient stock.\")\n        self._inventory[name] -= quantity\n\n    def get_stock(self, name: str) -> int:\n        if not isinstance(name, str) or not name.strip():\n            raise ValueError(\"Item name must be a non-empty string.\")\n        name = name.strip()\n        if name not in self._inventory:\n            raise ValueError(f\"Item '{name}' does not exist.\")\n        return self._inventory[name]\n\n\nif __name__ == \"__main__\":\n    pass",
+      "test_main.py": "import pytest\nfrom main import InventoryManager\n\ndef test_add_item_then_get_stock():\n    im = InventoryManager()\n    im.add_item(\"apple\", 10)\n    assert im.get_stock(\"apple\") == 10\n\ndef test_increase_stock():\n    im = InventoryManager()\n    im.add_item(\"banana\", 5)\n    im.increase_stock(\"banana\", 3)\n    assert im.get_stock(\"banana\") == 8\n\ndef test_decrease_stock():\n    im = InventoryManager()\n    im.add_item(\"cherry\", 10)\n    im.decrease_stock(\"cherry\", 4)\n    assert im.get_stock(\"cherry\") == 6\n\ndef test_decrease_to_zero():\n    im = InventoryManager()\n    im.add_item(\"date\", 7)\n    im.decrease_stock(\"date\", 7)\n    assert im.get_stock(\"date\") == 0\n\ndef test_decrease_exceeds_stock():\n    im = InventoryManager()\n    im.add_item(\"elderberry\", 5)\n    with pytest.raises(ValueError, match=\"insufficient stock\"):\n        im.decrease_stock(\"elderberry\", 6)\n    assert im.get_stock(\"elderberry\") == 5\n\ndef test_add_duplicate_item():\n    im = InventoryManager()\n    im.add_item(\"fig\", 3)\n    with pytest.raises(ValueError, match=\"already exists\"):\n        im.add_item(\"fig\", 10)\n\ndef test_query_nonexistent_item():\n    im = InventoryManager()\n    with pytest.raises(ValueError, match=\"does not exist\"):\n        im.get_stock(\"grape\")\n\ndef test_increase_nonexistent_item():\n    im = InventoryManager()\n    with pytest.raises(ValueError, match=\"does not exist\"):\n        im.increase_stock(\"honeydew\", 2)\n\ndef test_decrease_nonexistent_item():\n    im = InventoryManager()\n    with pytest.raises(ValueError, match=\"does not exist\"):\n        im.decrease_stock(\"kiwi\", 1)\n\ndef test_initial_stock_zero():\n    im = InventoryManager()\n    im.add_item(\"lemon\", 0)\n    assert im.get_stock(\"lemon\") == 0\n\ndef test_empty_name():\n    im = InventoryManager()\n    with pytest.raises(ValueError, match=\"non-empty string\"):\n        im.add_item(\"\", 5)\n    with pytest.raises(ValueError, match=\"non-empty string\"):\n        im.add_item(\"   \", 5)\n\ndef test_negative_quantity_on_add():\n    im = InventoryManager()\n    with pytest.raises(ValueError, match=\"non-negative integer\"):\n        im.add_item(\"mango\", -1)\n\ndef test_negative_quantity_on_increase():\n    im = InventoryManager()\n    im.add_item(\"nectarine\", 10)\n    with pytest.raises(ValueError, match=\"non-negative integer\"):\n        im.increase_stock(\"nectarine\", -2)\n\ndef test_negative_quantity_on_decrease():\n    im = InventoryManager()\n    im.add_item(\"orange\", 10)\n    with pytest.raises(ValueError, match=\"non-negative integer\"):\n        im.decrease_stock(\"orange\", -3)\n\ndef test_non_integer_quantity():\n    im = InventoryManager()\n    with pytest.raises(ValueError, match=\"non-negative integer\"):\n        im.add_item(\"papaya\", \"10\")\n    with pytest.raises(ValueError, match=\"non-negative integer\"):\n        im.increase_stock(\"papaya\", \"5\")\n    with pytest.raises(ValueError, match=\"non-negative integer\"):\n        im.decrease_stock(\"papaya\", \"3\")"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 15,
+      "passed_tests": 15,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "...............                                                          [100%]\n15 passed in 0.04s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_v_k3xd8s",
+      "total_lines": 138,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 15,
+          "passed_tests": 14,
+          "failed_tests": 1,
+          "test_pass_rate": 0.9333,
+          "stdout": "..............F                                                          [100%]\n================================== FAILURES ===================================\n_______________________ test_non_integer_quantity_input _______________________\n\n    def test_non_integer_quantity_input():\n        # This tests behavior when non-integer passed — but main.py only accepts int args; test via string parsing is out-of-scope here.\n        # Instead, verify robustness of public API: all methods validate types.\n        manager = InventoryManager()\n        # Simulate invalid type usage\n>       with pytest.raises(TypeError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'TypeError'>\n\ntest_main.py:80: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_non_integer_quantity_input - Failed: DID NOT RAISE ...\n1 failed, 14 passed in 0.53s\n",
+          "stderr": "",
+          "error_log": "..............F                                                          [100%]\n================================== FAILURES ===================================\n_______________________ test_non_integer_quantity_input _______________________\n\n    def test_non_integer_quantity_input():\n        # This tests behavior when non-integer passed — but main.py only accepts int args; test via string parsing is out-of-scope here.\n        # Instead, verify robustness of public API: all methods validate types.\n        manager = InventoryManager()\n        # Simulate invalid type usage\n>       with pytest.raises(TypeError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'TypeError'>\n\ntest_main.py:80: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_non_integer_quantity_input - Failed: DID NOT RAISE ...\n1 failed, 14 passed in 0.53s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_wwvk2s4l",
+          "total_lines": 173,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "simple_class_based",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 15,
+          "passed_tests": 15,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...............                                                          [100%]\n15 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_v_k3xd8s",
+          "total_lines": 138,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 15,
+          "passed_tests": 14,
+          "failed_tests": 1,
+          "test_pass_rate": 0.9333,
+          "stdout": "..............F                                                          [100%]\n================================== FAILURES ===================================\n_______________________ test_non_integer_quantity_input _______________________\n\n    def test_non_integer_quantity_input():\n        # This tests behavior when non-integer passed — but main.py only accepts int args; test via string parsing is out-of-scope here.\n        # Instead, verify robustness of public API: all methods validate types.\n        manager = InventoryManager()\n        # Simulate invalid type usage\n>       with pytest.raises(TypeError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'TypeError'>\n\ntest_main.py:80: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_non_integer_quantity_input - Failed: DID NOT RAISE ...\n1 failed, 14 passed in 0.53s\n",
+          "stderr": "",
+          "error_log": "..............F                                                          [100%]\n================================== FAILURES ===================================\n_______________________ test_non_integer_quantity_input _______________________\n\n    def test_non_integer_quantity_input():\n        # This tests behavior when non-integer passed — but main.py only accepts int args; test via string parsing is out-of-scope here.\n        # Instead, verify robustness of public API: all methods validate types.\n        manager = InventoryManager()\n        # Simulate invalid type usage\n>       with pytest.raises(TypeError):\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'TypeError'>\n\ntest_main.py:80: Failed\n=========================== short test summary info ===========================\nFAILED test_main.py::test_non_integer_quantity_input - Failed: DID NOT RAISE ...\n1 failed, 14 passed in 0.53s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_wwvk2s4l",
+          "total_lines": 173,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "TestFailure",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "simple_class_based",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 15,
+          "passed_tests": 15,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "...............                                                          [100%]\n15 passed in 0.04s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_v_k3xd8s",
+          "total_lines": 138,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

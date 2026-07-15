@@ -1,0 +1,374 @@
+{
+  "sample_id": "mbpp_177",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 4,
+  "plans_tried": 2,
+  "repair_count": 2,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.6667,
+  "final_error_type": "AssertionError",
+  "runtime_seconds": 93.8532,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 3,
+    "passed_tests": 2,
+    "failed_tests": 1,
+    "test_pass_rate": 0.6667,
+    "stdout": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.24s\n",
+    "stderr": "",
+    "error_log": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.24s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_38slmbx3",
+    "total_lines": 40,
+    "repo_mode": false,
+    "final_score": 0.5534
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (2, 3) == (2, 4)\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (2, 3) == (2, 4)\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_49t5p8sc",
+        "total_lines": 21,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.48,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 3,
+        "passed_tests": 2,
+        "failed_tests": 1,
+        "test_pass_rate": 0.6667,
+        "stdout": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.24s\n",
+        "stderr": "",
+        "error_log": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.24s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_38slmbx3",
+        "total_lines": 40,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "The error appears localized and repair attempts remain.",
+        "failure_penalty": 0.15
+      }
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.48,
+      "repair_attempt": 1,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 3,
+        "passed_tests": 2,
+        "failed_tests": 1,
+        "test_pass_rate": 0.6667,
+        "stdout": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_bwxv6bsj",
+        "total_lines": 40,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "small",
+        "decision": "repair",
+        "reason": "The error appears localized and repair attempts remain.",
+        "failure_penalty": 0.15
+      }
+    },
+    {
+      "step": "repair",
+      "stage": "repair",
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "initial_score": 0.48,
+      "repair_attempt": 2,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 3,
+        "passed_tests": 2,
+        "failed_tests": 1,
+        "test_pass_rate": 0.6667,
+        "stdout": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_zqs0zy9w",
+        "total_lines": 40,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Maximum repair attempts reached.",
+        "failure_penalty": 0.35
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find two distinct numbers such that their lcm lies within the given range.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert answer(3,8) == (3,6)\nassert answer(2,6) == (2,4)\nassert answer(1,3) == (1,2)\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a python function to find two distinct numbers such that their lcm lies within the given range.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert answer(3,8) == (3,6)\nassert answer(2,6) == (2,4)\nassert answer(1,3) == (1,2)\n",
+    "requirement_analysis": {
+      "summary": "编写一个Python函数，找到两个不同的数，使得它们的最小公倍数在给定范围内。",
+      "functional_requirements": [
+        "定义一个函数来计算两个不同整数的最小公倍数（LCM）",
+        "该函数需要接收两个参数：范围的下限和上限",
+        "返回一对满足条件的不同整数"
+      ],
+      "inputs": [
+        "整数范围的下限 (int)",
+        "整数范围的上限 (int)"
+      ],
+      "outputs": [
+        "一对整数 (tuple)，这两个整数的LCM位于指定范围内"
+      ],
+      "constraints": [
+        "输入必须是正整数",
+        "范围的下限必须小于或等于范围的上限",
+        "输出的两个整数必须不同"
+      ],
+      "edge_cases": [
+        "当范围非常小，如(1,2)时，可能只有一对解",
+        "当范围很大时，可能存在多对解，但只需要返回任意一对即可",
+        "如果不存在这样的两个数，则应抛出异常或返回特定值表示无解"
+      ],
+      "testable_points": [
+        "检查是否正确处理了所有边界情况",
+        "验证对于给定的测试用例，函数能否返回正确的结果",
+        "确保函数能够处理较大的数值范围而不超时",
+        "确认函数能正确处理特殊情况，比如范围极小的情况"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_2",
+      "plan_name": "模块化 Python 程序",
+      "description": "将功能分解为多个模块，例如一个模块负责处理数学运算如LCM计算，另一个模块负责主逻辑处理。每个模块都是独立的.py文件。",
+      "architecture": "modular_python",
+      "covered_requirements": [
+        "定义一个函数来计算两个不同整数的最小公倍数（LCM）",
+        "该函数需要接收两个参数：范围的下限和上限",
+        "返回一对满足条件的不同整数"
+      ],
+      "risk": "medium",
+      "testability": "high",
+      "simplicity": "medium",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.4,
+      "initial_score": 0.48
+    },
+    "final_files": {
+      "main.py": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef lcm(a, b):\n    return a * b // gcd(a, b)\n\ndef answer(start, end):\n    for i in range(start, end + 1):\n        for j in range(i + 1, end + 1):\n            if start <= lcm(i, j) <= end:\n                return (i, j)\n    raise ValueError('No solution found within the given range')\n\nif __name__ == \"__main__\":\n    print(answer(3,8))",
+      "test_main.py": "from main import answer, lcm, gcd\n\ndef test_answer():\n    assert answer(3,8) == (3,6)\n    assert answer(2,6) == (2,4)\n    assert answer(1,3) == (1,2)\n\n    # Additional tests\n    try:\n        answer(9, 10)\n        assert False, 'Expected to raise ValueError'\n    except ValueError as e:\n        assert str(e) == 'No solution found within the given range'\n\ndef test_lcm():\n    assert lcm(3, 6) == 6\n    assert lcm(2, 4) == 4\n    assert lcm(1, 2) == 2\n\ndef test_gcd():\n    assert gcd(3, 6) == 3\n    assert gcd(2, 4) == 2\n    assert gcd(1, 2) == 1"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 3,
+      "passed_tests": 2,
+      "failed_tests": 1,
+      "test_pass_rate": 0.6667,
+      "stdout": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.24s\n",
+      "stderr": "",
+      "error_log": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.24s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_38slmbx3",
+      "total_lines": 40,
+      "repo_mode": false,
+      "final_score": 0.5534
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (2, 3) == (2, 4)\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n______________________________ test_given_cases _______________________________\n\n    def test_given_cases():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_given_cases - assert (2, 3) == (2, 4)\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_49t5p8sc",
+          "total_lines": 21,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 3,
+          "passed_tests": 2,
+          "failed_tests": 1,
+          "test_pass_rate": 0.6667,
+          "stdout": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.24s\n",
+          "stderr": "",
+          "error_log": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.24s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_38slmbx3",
+          "total_lines": 40,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "The error appears localized and repair attempts remain.",
+          "failure_penalty": 0.15
+        }
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_2",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.48,
+        "repair_attempt": 1,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 3,
+          "passed_tests": 2,
+          "failed_tests": 1,
+          "test_pass_rate": 0.6667,
+          "stdout": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_bwxv6bsj",
+          "total_lines": 40,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "small",
+          "decision": "repair",
+          "reason": "The error appears localized and repair attempts remain.",
+          "failure_penalty": 0.15
+        }
+      },
+      {
+        "step": "repair",
+        "stage": "repair",
+        "plan_id": "plan_2",
+        "plan_name": "模块化 Python 程序",
+        "initial_score": 0.48,
+        "repair_attempt": 2,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 3,
+          "passed_tests": 2,
+          "failed_tests": 1,
+          "test_pass_rate": 0.6667,
+          "stdout": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F..                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_answer _________________________________\n\n    def test_answer():\n        assert answer(3,8) == (3,6)\n>       assert answer(2,6) == (2,4)\nE       assert (2, 3) == (2, 4)\nE         \nE         At index 1 diff: 3 != 4\nE         Use -v to get more diff\n\ntest_main.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_answer - assert (2, 3) == (2, 4)\n1 failed, 2 passed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_zqs0zy9w",
+          "total_lines": 40,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Maximum repair attempts reached.",
+          "failure_penalty": 0.35
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "编写一个Python函数，找到两个不同的数，使得它们的最小公倍数在给定范围内。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "编写一个Python函数，找到两个不同的数，使得它们的最小公倍数在给定范围内。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "模块化 Python 程序",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Maximum repair attempts reached.",
+        "penalty": 0.35,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

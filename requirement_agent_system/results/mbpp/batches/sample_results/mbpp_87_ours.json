@@ -1,0 +1,254 @@
+{
+  "sample_id": "mbpp_87",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": false,
+  "total_history_steps": 2,
+  "plans_tried": 2,
+  "repair_count": 0,
+  "switch_count": 2,
+  "final_test_pass_rate": 0.0,
+  "final_error_type": "AssertionError",
+  "runtime_seconds": 79.431,
+  "execution_result": {
+    "success": false,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 0,
+    "failed_tests": 1,
+    "test_pass_rate": 0.0,
+    "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+    "stderr": "",
+    "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_iara2jyg",
+    "total_lines": 21,
+    "repo_mode": false,
+    "final_score": 0.0175
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "initial_score": 0.65,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_iara2jyg",
+        "total_lines": 21,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    },
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_2",
+      "plan_name": "模块化Python程序",
+      "initial_score": 0.48,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": false,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 0,
+        "failed_tests": 1,
+        "test_pass_rate": 0.0,
+        "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+        "stderr": "",
+        "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_7zxz_5mm",
+        "total_lines": 19,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "decision": "switch_plan",
+        "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "failure_penalty": 0.3
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to merge three dictionaries into a single expression.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\nassert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nassert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" },{\"L\":\"lavender\",\"B\":\"Blue\"},{ \"G\": \"Green\", \"W\": \"White\" })=={'B': 'Black', 'P': 'Pink', 'R': 'Red', 'G': 'Green', 'L': 'lavender', 'W': 'White'}\n",
+  "raw_result": {
+    "success": false,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to merge three dictionaries into a single expression.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\nassert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nassert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" },{\"L\":\"lavender\",\"B\":\"Blue\"},{ \"G\": \"Green\", \"W\": \"White\" })=={'B': 'Black', 'P': 'Pink', 'R': 'Red', 'G': 'Green', 'L': 'lavender', 'W': 'White'}\n",
+    "requirement_analysis": {
+      "summary": "实现一个函数，用于将三个字典合并成一个新的字典。",
+      "functional_requirements": [
+        "创建一个名为 merge_dictionaries_three 的函数",
+        "该函数接受三个字典作为参数",
+        "函数应返回一个新的字典，其中包含所有输入字典中的键值对。如果存在相同的键，则后面的字典中的值覆盖前面的值"
+      ],
+      "inputs": [
+        "三个字典对象，每个字典都可能包含任意数量的键值对"
+      ],
+      "outputs": [
+        "一个新字典，包含了所有输入字典中的键值对，对于重复的键，采用最后一个出现的值"
+      ],
+      "constraints": [
+        "函数名必须是 merge_dictionaries_three",
+        "不能使用 input() 函数",
+        "程序不应具有交互性",
+        "代码需要能够通过 pytest 测试"
+      ],
+      "edge_cases": [
+        "当传入的字典为空时的行为",
+        "处理含有相同键但不同值的情况",
+        "确保即使某些或全部输入字典为空也能正确工作"
+      ],
+      "testable_points": [
+        "检查是否正确合并了三个非空字典",
+        "验证在有重复键的情况下，最终结果中这些键对应的值是否为最后提供的字典中的值",
+        "测试至少有一个字典为空的情况下的行为",
+        "确认输出是一个新的字典而不是修改了原有的任何一个字典"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件命令行程序",
+      "description": "在单一Python文件中实现merge_dictionaries_three函数，直接满足需求描述和测试用例要求。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "创建一个名为 merge_dictionaries_three 的函数",
+        "该函数接受三个字典作为参数",
+        "函数应返回一个新的字典，其中包含所有输入字典中的键值对。如果存在相同的键，则后面的字典中的值覆盖前面的值"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.35,
+      "initial_score": 0.65
+    },
+    "final_files": {
+      "main.py": "def merge_dictionaries_three(dict1, dict2, dict3):\n    # Merge the three dictionaries into one\n    merged_dict = {**dict1, **dict2, **dict3}\n    return merged_dict\n\nif __name__ == \"__main__\":\n    pass",
+      "test_main.py": "import pytest\nfrom main import merge_dictionaries_three\n\n# Test cases based on the provided examples\ndef test_merge_dictionaries_three():\n    assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n    assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\n    assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" },{\"L\":\"lavender\",\"B\":\"Blue\"},{ \"G\": \"Green\", \"W\": \"White\" })=={'B': 'Black', 'P': 'Pink', 'R': 'Red', 'G': 'Green', 'L': 'lavender', 'W': 'White'}\n\n    # Additional tests for edge cases\n    assert merge_dictionaries_three({}, {}, {}) == {}\n    assert merge_dictionaries_three({\"A\": 1}, {}, {}) == {\"A\": 1}\n    assert merge_dictionaries_three({}, {\"A\": 1}, {}) == {\"A\": 1}\n    assert merge_dictionaries_three({}, {}, {\"A\": 1}) == {\"A\": 1}"
+    },
+    "execution_result": {
+      "success": false,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 0,
+      "failed_tests": 1,
+      "test_pass_rate": 0.0,
+      "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+      "stderr": "",
+      "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_iara2jyg",
+      "total_lines": 21,
+      "repo_mode": false,
+      "final_score": 0.0175
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件命令行程序",
+        "initial_score": 0.65,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:7: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_iara2jyg",
+          "total_lines": 21,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      },
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_2",
+        "plan_name": "模块化Python程序",
+        "initial_score": 0.48,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": false,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 0,
+          "failed_tests": 1,
+          "test_pass_rate": 0.0,
+          "stdout": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+          "stderr": "",
+          "error_log": "F                                                                        [100%]\n================================== FAILURES ===================================\n________________________ test_merge_dictionaries_three ________________________\n\n    def test_merge_dictionaries_three():\n        assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{ \"O\": \"Orange\", \"W\": \"White\", \"B\": \"Black\" })=={'B': 'Black', 'R': 'Red', 'P': 'Pink', 'G': 'Green', 'W': 'White', 'O': 'Orange'}\n>       assert merge_dictionaries_three({ \"R\": \"Red\", \"B\": \"Black\", \"P\": \"Pink\" }, { \"G\": \"Green\", \"W\": \"White\" },{\"L\":\"lavender\",\"B\":\"Blue\"})=={'W': 'White', 'P': 'Pink', 'B': 'Black', 'R': 'Red', 'G': 'Green', 'L': 'lavender'}\nE       AssertionError: assert {'B': 'Blue',...: 'Pink', ...} == {'B': 'Black'...: 'Pink', ...}\nE         \nE         Omitting 5 identical items, use -vv to show\nE         Differing items:\nE         {'B': 'Blue'} != {'B': 'Black'}\nE         Use -v to get more diff\n\ntest_main.py:6: AssertionError\n=========================== short test summary info ===========================\nFAILED test_main.py::test_merge_dictionaries_three - AssertionError: assert {...\n1 failed in 0.22s\n",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_7zxz_5mm",
+          "total_lines": 19,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "AssertionError",
+          "error_level": "large",
+          "decision": "switch_plan",
+          "reason": "Most tests are failing, suggesting the current plan is unreliable.",
+          "failure_penalty": 0.3
+        }
+      }
+    ],
+    "failure_memory_added": [
+      {
+        "requirement_summary": "实现一个函数，用于将三个字典合并成一个新的字典。",
+        "failed_plan_id": "plan_1",
+        "failed_plan_name": "单文件命令行程序",
+        "failed_architecture": "single_file_cli",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      },
+      {
+        "requirement_summary": "实现一个函数，用于将三个字典合并成一个新的字典。",
+        "failed_plan_id": "plan_2",
+        "failed_plan_name": "模块化Python程序",
+        "failed_architecture": "modular_python",
+        "target_files": [],
+        "error_type": "AssertionError",
+        "error_level": "large",
+        "failure_reason": "Most tests are failing, suggesting the current plan is unreliable.",
+        "penalty": 0.3,
+        "repo_mode": false
+      }
+    ],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "sample_id": "mbpp_20",
+  "source": "mbpp",
+  "method": "Ours",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 122.9109,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ouh9u416",
+    "total_lines": 59,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "单文件纯函数实现",
+      "initial_score": 0.8125,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 5,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ouh9u416",
+        "total_lines": 59,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "All syntax checks and pytest tests passed.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check if the given number is woodball or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_woodall(383) == True\nassert is_woodall(254) == False\nassert is_woodall(200) == False\n",
+  "raw_result": {
+    "success": true,
+    "requirement": "请根据以下需求实现 Python 代码。\n\n需求描述：\nWrite a function to check if the given number is woodball or not.\n\n要求：\n1. 实现满足需求的核心函数。\n2. 函数名和参数必须符合给定测试用例。\n3. 不要写 input()。\n4. 不要写交互式程序。\n5. 代码需要能被 pytest 测试。\n\n给定测试用例：\nassert is_woodall(383) == True\nassert is_woodall(254) == False\nassert is_woodall(200) == False\n",
+    "requirement_analysis": {
+      "summary": "实现一个Python函数 is_woodall，用于判断给定的整数是否为Woodall数（形如 n * 2^n - 1，其中 n >= 1）。代码需满足无交互式输入、可被pytest测试的约束。",
+      "functional_requirements": [
+        "实现名为 is_woodall 的核心函数",
+        "函数接收一个数值作为参数",
+        "判断该数值是否满足Woodall数的数学定义（n * 2^n - 1，n为正整数）",
+        "返回布尔值（True 表示是Woodall数，False 表示不是）"
+      ],
+      "inputs": [
+        "一个整数，代表待判断的数字（如 383, 254, 200）"
+      ],
+      "outputs": [
+        "布尔值（True 或 False）"
+      ],
+      "constraints": [
+        "函数名必须严格为 is_woodall",
+        "禁止使用 input() 函数",
+        "禁止编写交互式程序",
+        "代码必须能够被 pytest 框架直接测试，无阻塞式I/O"
+      ],
+      "edge_cases": [
+        "输入为 0 或负数（Woodall数最小为1，应返回 False）",
+        "输入为 1（n=1 时，1 * 2^1 - 1 = 1，应返回 True）",
+        "输入为非整数类型（如浮点数、字符串等异常类型处理）",
+        "输入为极大的整数（需考虑算法的时间复杂度和搜索上限）"
+      ],
+      "testable_points": [
+        "验证 is_woodall(383) 返回 True",
+        "验证 is_woodall(254) 返回 False",
+        "验证 is_woodall(200) 返回 False",
+        "验证 is_woodall(1) 返回 True",
+        "验证 is_woodall(0) 及负数返回 False",
+        "验证代码中不包含 input() 且无交互式阻塞"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "单文件纯函数实现",
+      "description": "在单个 Python 文件中直接实现 is_woodall 函数。通过遍历可能的 n 值计算 Woodall 数并进行比对。严格禁止任何 input() 或 print() 交互，确保 pytest 可直接导入测试。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "实现名为 is_woodall 的核心函数",
+        "禁止使用 input() 函数",
+        "代码必须能够被 pytest 框架直接测试"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.1,
+      "initial_score": 0.8125
+    },
+    "final_files": {
+      "main.py": "def is_woodall(num):\n    \"\"\"Check if the given number is a Woodall number.\n    A Woodall number is of the form n * 2^n - 1, where n >= 1.\n    \"\"\"\n    if not isinstance(num, int) or isinstance(num, bool):\n        return False\n    if num <= 0:\n        return False\n    n = 1\n    while True:\n        woodall = n * (2 ** n) - 1\n        if woodall == num:\n            return True\n        if woodall > num:\n            return False\n        n += 1\n",
+      "test_main.py": "from main import is_woodall\n\n\ndef test_given_cases():\n    assert is_woodall(383) == True\n    assert is_woodall(254) == False\n    assert is_woodall(200) == False\n\n\ndef test_woodall_one():\n    assert is_woodall(1) == True\n\n\ndef test_zero_and_negatives():\n    assert is_woodall(0) == False\n    assert is_woodall(-1) == False\n    assert is_woodall(-100) == False\n\n\ndef test_known_woodall_numbers():\n    # n=1: 1*2-1=1\n    # n=2: 2*4-1=7\n    # n=3: 3*8-1=23\n    # n=4: 4*16-1=63\n    # n=5: 5*32-1=159\n    # n=6: 6*64-1=383\n    # n=7: 7*128-1=895\n    assert is_woodall(1) == True\n    assert is_woodall(7) == True\n    assert is_woodall(23) == True\n    assert is_woodall(63) == True\n    assert is_woodall(159) == True\n    assert is_woodall(383) == True\n    assert is_woodall(895) == True\n\n\ndef test_non_woodall_numbers():\n    assert is_woodall(2) == False\n    assert is_woodall(10) == False\n    assert is_woodall(100) == False\n    assert is_woodall(200) == False\n    assert is_woodall(254) == False\n    assert is_woodall(500) == False\n"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 5,
+      "passed_tests": 5,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ouh9u416",
+      "total_lines": 59,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "单文件纯函数实现",
+        "initial_score": 0.8125,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_ouh9u416",
+          "total_lines": 59,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "All syntax checks and pytest tests passed.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": [],
+    "repo_mode": false,
+    "repo_context": null
+  }
+}

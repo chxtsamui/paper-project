@@ -1,0 +1,130 @@
+{
+  "sample_id": "student_grade_manager",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 19.4214,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 6,
+    "passed_tests": 6,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "......                                                                   [100%]\n6 passed in 0.09s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_o1_6hvke",
+    "total_lines": 64,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 6,
+        "passed_tests": 6,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "......                                                                   [100%]\n6 passed in 0.09s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_o1_6hvke",
+        "total_lines": 64,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现一个学生成绩管理系统，支持添加学生、录入成绩、查询某个学生平均分。成绩范围必须是0到100。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class StudentGradeSystem:\n    def __init__(self):\n        self.students = {}  # name -> list of scores\n\n    def add_student(self, name: str) -> None:\n        if name not in self.students:\n            self.students[name] = []\n\n    def record_score(self, name: str, score: float) -> bool:\n        if name not in self.students:\n            return False\n        if not (0 <= score <= 100):\n            return False\n        self.students[name].append(score)\n        return True\n\n    def get_average(self, name: str) -> float:\n        if name not in self.students or len(self.students[name]) == 0:\n            return 0.0\n        return sum(self.students[name]) / len(self.students[name])\n\n\n# CLI interface for demonstration (optional, non-interactive per requirement)\nif __name__ == \"__main__\":\n    pass",
+      "test_main.py": "import pytest\nfrom main import StudentGradeSystem\n\ndef test_add_student():\n    system = StudentGradeSystem()\n    system.add_student(\"Alice\")\n    assert \"Alice\" in system.students\n    assert system.students[\"Alice\"] == []\n\ndef test_record_score_valid():\n    system = StudentGradeSystem()\n    system.add_student(\"Bob\")\n    assert system.record_score(\"Bob\", 85.5) is True\n    assert system.students[\"Bob\"] == [85.5]\n\ndef test_record_score_invalid_range():\n    system = StudentGradeSystem()\n    system.add_student(\"Charlie\")\n    assert system.record_score(\"Charlie\", -1) is False\n    assert system.record_score(\"Charlie\", 101) is False\n    assert system.students[\"Charlie\"] == []\n\ndef test_record_score_unknown_student():\n    system = StudentGradeSystem()\n    assert system.record_score(\"David\", 90) is False\n\ndef test_get_average_empty_or_unknown():\n    system = StudentGradeSystem()\n    assert system.get_average(\"Eve\") == 0.0\n    system.add_student(\"Eve\")\n    assert system.get_average(\"Eve\") == 0.0\n\ndef test_get_average_normal():\n    system = StudentGradeSystem()\n    system.add_student(\"Frank\")\n    system.record_score(\"Frank\", 70)\n    system.record_score(\"Frank\", 80)\n    system.record_score(\"Frank\", 90)\n    assert system.get_average(\"Frank\") == 80.0"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 6,
+      "passed_tests": 6,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "......                                                                   [100%]\n6 passed in 0.09s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_o1_6hvke",
+      "total_lines": 64,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 6,
+          "passed_tests": 6,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "......                                                                   [100%]\n6 passed in 0.09s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_o1_6hvke",
+          "total_lines": 64,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

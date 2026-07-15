@@ -1,0 +1,2 @@
+method,total_samples,success_count,success_rate,avg_test_pass_rate,avg_plans_tried,avg_repair_count,avg_switch_count,timeout_count,missing_symbols_count,avg_confidence,repair_code_suggested_count,switch_plan_suggested_count,regenerate_tests_suggested_count,avg_runtime_seconds,avg_history_steps,memory_record_count,memory_hit_count,avg_memory_hits_per_sample,avg_failure_penalty,avg_memory_penalty
+Qwen-Max-ClassEval10,10,7,0.7,0.8175,1.4,0.7,0.8,0,1,0.8929,9,5,0,136.436,2.1,7,0,0.0,0.14,0.0

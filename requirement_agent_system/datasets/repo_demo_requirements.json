@@ -1,0 +1,8 @@
+[
+  {
+    "id": "contact_add_phone_search",
+    "requirement": "在已有联系人管理项目中，新增根据手机号查询联系人的功能，并补充测试。",
+    "repo_path": "examples/repos/contact_project",
+    "source": "repo_demo"
+  }
+]

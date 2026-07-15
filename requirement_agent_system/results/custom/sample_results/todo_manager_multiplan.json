@@ -1,0 +1,209 @@
+{
+  "sample_id": "todo_manager",
+  "source": "custom",
+  "method": "MultiPlan",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 64.5309,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 10,
+    "passed_tests": 10,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_6im28b53",
+    "total_lines": 176,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_todo",
+      "initial_score": 1.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 10,
+        "passed_tests": 10,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_6im28b53",
+        "total_lines": 176,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Multi-plan baseline switches directly on failure.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现一个 Todo 管理器，支持添加任务、完成任务、删除任务、列出所有任务。",
+    "requirement_analysis": {
+      "summary": "实现一个基础的待办事项管理器，提供增删改查核心操作。",
+      "functional_requirements": [
+        "支持添加新任务，任务包含唯一标识和描述内容",
+        "支持标记指定任务为已完成状态",
+        "支持根据唯一标识删除指定任务",
+        "支持列出所有任务及其当前完成状态"
+      ],
+      "inputs": [
+        "添加任务：任务描述字符串",
+        "完成任务：任务唯一标识（如ID或索引）",
+        "删除任务：任务唯一标识（如ID或索引）",
+        "列出任务：无参数"
+      ],
+      "outputs": [
+        "添加任务：成功时返回任务ID或确认信息；失败时返回错误信息",
+        "完成任务：成功时返回更新后的任务信息或确认信息；失败时返回错误信息",
+        "删除任务：成功时返回被删除任务信息或确认信息；失败时返回错误信息",
+        "列出任务：返回所有任务的列表，每项包含ID、描述、完成状态"
+      ],
+      "constraints": [
+        "任务ID必须唯一且自动生成或由系统保证不重复",
+        "同一任务不可重复添加（可选约束，按常见实践默认允许）",
+        "完成/删除操作需校验任务ID存在性，不存在时应拒绝操作",
+        "任务描述不能为空字符串",
+        "系统应保持内存中数据一致性，不因操作顺序异常而崩溃"
+      ],
+      "edge_cases": [
+        "添加空描述任务",
+        "对不存在的任务执行完成或删除操作",
+        "连续多次删除同一任务",
+        "添加大量任务（如10000+）时性能表现",
+        "任务ID溢出或格式非法（如负数、非数字字符串）"
+      ],
+      "testable_points": [
+        "添加任务后能通过列表接口查到该任务且状态为未完成",
+        "完成任务后其状态字段变为true",
+        "删除任务后列表中不再包含该任务",
+        "对不存在ID调用完成/删除返回明确错误而非程序崩溃",
+        "空描述添加请求被拒绝并返回错误提示"
+      ]
+    },
+    "best_plan": {
+      "plan_id": "plan_1",
+      "plan_name": "single_file_cli_todo",
+      "description": "单文件命令行 Todo 管理器，使用内存列表存储任务，ID为自增整数，支持add/completed/delete/list子命令。",
+      "architecture": "single_file_cli",
+      "covered_requirements": [
+        "支持添加新任务，任务包含唯一标识和描述内容",
+        "支持标记指定任务为已完成状态",
+        "支持根据唯一标识删除指定任务",
+        "支持列出所有任务及其当前完成状态"
+      ],
+      "risk": "low",
+      "testability": "high",
+      "simplicity": "high",
+      "architecture_clarity": "high",
+      "failure_penalty": 0.0,
+      "initial_score": 1.0
+    },
+    "final_files": {
+      "main.py": "class TodoManager:\n    def __init__(self):\n        self.tasks = []\n        self.next_id = 1\n\n    def add(self, description):\n        if not isinstance(description, str) or not description.strip():\n            return {'error': 'Description cannot be empty'}\n        task = {\n            'id': self.next_id,\n            'description': description.strip(),\n            'completed': False\n        }\n        self.tasks.append(task)\n        self.next_id += 1\n        return {'success': True, 'task': task}\n\n    def complete(self, task_id):\n        try:\n            tid = int(task_id)\n        except (ValueError, TypeError):\n            return {'error': 'Invalid task ID format'}\n        for task in self.tasks:\n            if task['id'] == tid:\n                task['completed'] = True\n                return {'success': True, 'task': task}\n        return {'error': 'Task not found'}\n\n    def delete(self, task_id):\n        try:\n            tid = int(task_id)\n        except (ValueError, TypeError):\n            return {'error': 'Invalid task ID format'}\n        for i, task in enumerate(self.tasks):\n            if task['id'] == tid:\n                removed = self.tasks.pop(i)\n                return {'success': True, 'task': removed}\n        return {'error': 'Task not found'}\n\n    def list_all(self):\n        return self.tasks.copy()\n\n\ndef main():\n    import sys\n    if len(sys.argv) < 2:\n        print('Usage: python main.py <command> [args...]')\n        print('Commands: add <desc>, complete <id>, delete <id>, list')\n        return\n\n    cmd = sys.argv[1]\n    tm = TodoManager()\n\n    if cmd == 'add':\n        if len(sys.argv) < 3:\n            print('Error: Missing description')\n            return\n        desc = ' '.join(sys.argv[2:])\n        result = tm.add(desc)\n        if 'error' in result:\n            print(f'Error: {result[\"error\"]}')\n        else:\n            print(f'Added task #{result[\"task\"][\"id\"]}: \"{result[\"task\"][\"description\"]}\"')\n\n    elif cmd == 'complete':\n        if len(sys.argv) < 3:\n            print('Error: Missing task ID')\n            return\n        result = tm.complete(sys.argv[2])\n        if 'error' in result:\n            print(f'Error: {result[\"error\"]}')\n        else:\n            status = 'completed' if result['task']['completed'] else 'not completed'\n            print(f'Task #{result[\"task\"][\"id\"]} marked as {status}')\n\n    elif cmd == 'delete':\n        if len(sys.argv) < 3:\n            print('Error: Missing task ID')\n            return\n        result = tm.delete(sys.argv[2])\n        if 'error' in result:\n            print(f'Error: {result[\"error\"]}')\n        else:\n            print(f'Deleted task #{result[\"task\"][\"id\"]}: \"{result[\"task\"][\"description\"]}\"')\n\n    elif cmd == 'list':\n        tasks = tm.list_all()\n        if not tasks:\n            print('No tasks.')\n        else:\n            for task in tasks:\n                status = '✓' if task['completed'] else '○'\n                print(f'[{status}] #{task[\"id\"]}: {task[\"description\"]}')\n\n    else:\n        print(f'Unknown command: {cmd}')\n\n\nif __name__ == '__main__':\n    main()",
+      "test_main.py": "import pytest\nfrom main import TodoManager\n\ndef test_add_task_returns_task_with_id_and_uncompleted():\n    tm = TodoManager()\n    result = tm.add('Buy milk')\n    assert 'error' not in result\n    assert result['task']['id'] == 1\n    assert result['task']['description'] == 'Buy milk'\n    assert result['task']['completed'] is False\n\ndef test_list_contains_added_task():\n    tm = TodoManager()\n    tm.add('Buy milk')\n    tasks = tm.list_all()\n    assert len(tasks) == 1\n    assert tasks[0]['description'] == 'Buy milk'\n    assert tasks[0]['completed'] is False\n\ndef test_complete_task_sets_completed_true():\n    tm = TodoManager()\n    tm.add('Buy milk')\n    result = tm.complete(1)\n    assert 'error' not in result\n    assert result['task']['completed'] is True\n\ndef test_delete_task_removes_from_list():\n    tm = TodoManager()\n    tm.add('Buy milk')\n    tm.delete(1)\n    assert len(tm.list_all()) == 0\n\ndef test_complete_nonexistent_task_returns_error():\n    tm = TodoManager()\n    result = tm.complete(999)\n    assert 'error' in result\n    assert result['error'] == 'Task not found'\n\ndef test_delete_nonexistent_task_returns_error():\n    tm = TodoManager()\n    result = tm.delete(999)\n    assert 'error' in result\n    assert result['error'] == 'Task not found'\n\ndef test_add_empty_description_returns_error():\n    tm = TodoManager()\n    result = tm.add('')\n    assert 'error' in result\n    assert result['error'] == 'Description cannot be empty'\n\ndef test_add_whitespace_only_description_returns_error():\n    tm = TodoManager()\n    result = tm.add('   ')\n    assert 'error' in result\n    assert result['error'] == 'Description cannot be empty'\n\ndef test_invalid_task_id_format_returns_error():\n    tm = TodoManager()\n    tm.add('Test')\n    result = tm.complete('abc')\n    assert 'error' in result\n    assert result['error'] == 'Invalid task ID format'\n    result = tm.delete('xyz')\n    assert 'error' in result\n    assert result['error'] == 'Invalid task ID format'\n\ndef test_add_multiple_tasks_gets_unique_ids():\n    tm = TodoManager()\n    tm.add('First')\n    tm.add('Second')\n    tm.add('Third')\n    tasks = tm.list_all()\n    assert len(tasks) == 3\n    assert tasks[0]['id'] == 1\n    assert tasks[1]['id'] == 2\n    assert tasks[2]['id'] == 3"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 10,
+      "passed_tests": 10,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_6im28b53",
+      "total_lines": 176,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_todo",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_6im28b53",
+          "total_lines": 176,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "plan_results": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "plan_1",
+        "plan_name": "single_file_cli_todo",
+        "initial_score": 1.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 10,
+          "passed_tests": 10,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": "..........                                                               [100%]\n10 passed in 0.05s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_6im28b53",
+          "total_lines": 176,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Multi-plan baseline switches directly on failure.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "sample_id": "user_registration_validator",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 21.5013,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 1,
+    "passed_tests": 1,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_bbo_99hn",
+    "total_lines": 69,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 1,
+        "passed_tests": 1,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_bbo_99hn",
+        "total_lines": 69,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现用户注册校验器，校验用户名长度、邮箱格式、密码长度，并返回校验错误列表。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现用户注册校验器，校验用户名长度、邮箱格式、密码长度，并返回校验错误列表。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "import re\n\ndef validate_user_registration(username: str, email: str, password: str) -> list:\n    \"\"\"\n    Validate user registration inputs.\n    \n    Returns a list of error messages. Empty list means all validations passed.\n    \"\"\"\n    errors = []\n    \n    # Username length: at least 3 characters, at most 20\n    if not isinstance(username, str):\n        errors.append(\"Username must be a string.\")\n    else:\n        if len(username) < 3:\n            errors.append(\"Username must be at least 3 characters long.\")\n        if len(username) > 20:\n            errors.append(\"Username must be at most 20 characters long.\")\n    \n    # Email format: basic regex check\n    if not isinstance(email, str):\n        errors.append(\"Email must be a string.\")\n    else:\n        email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n        if not re.match(email_pattern, email):\n            errors.append(\"Email format is invalid.\")\n    \n    # Password length: at least 8 characters\n    if not isinstance(password, str):\n        errors.append(\"Password must be a string.\")\n    else:\n        if len(password) < 8:\n            errors.append(\"Password must be at least 8 characters long.\")\n    \n    return errors\n\nif __name__ == \"__main__\":\n    # Example usage\n    pass",
+      "test_main.py": "import pytest\nfrom main import validate_user_registration\n\ndef test_validate_user_registration():\n    # Valid case\n    assert validate_user_registration(\"alice123\", \"alice@example.com\", \"securepass123\") == []\n    \n    # Username too short\n    assert validate_user_registration(\"ab\", \"alice@example.com\", \"securepass123\") == [\"Username must be at least 3 characters long.\"]\n    \n    # Username too long\n    assert validate_user_registration(\"a\" * 21, \"alice@example.com\", \"securepass123\") == [\"Username must be at most 20 characters long.\"]\n    \n    # Invalid email\n    assert validate_user_registration(\"alice123\", \"invalid-email\", \"securepass123\") == [\"Email format is invalid.\"]\n    \n    # Password too short\n    assert validate_user_registration(\"alice123\", \"alice@example.com\", \"short\") == [\"Password must be at least 8 characters long.\"]\n    \n    # Multiple errors\n    result = validate_user_registration(\"a\", \"invalid\", \"123\")\n    assert len(result) == 3\n    assert \"Username must be at least 3 characters long.\" in result\n    assert \"Email format is invalid.\" in result\n    assert \"Password must be at least 8 characters long.\" in result\n    \n    # Edge cases: empty strings\n    assert validate_user_registration(\"\", \"alice@example.com\", \"securepass123\") == [\"Username must be at least 3 characters long.\"]\n    assert validate_user_registration(\"alice123\", \"\", \"securepass123\") == [\"Email format is invalid.\"]\n    assert validate_user_registration(\"alice123\", \"alice@example.com\", \"\") == [\"Password must be at least 8 characters long.\"]"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 1,
+      "passed_tests": 1,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_bbo_99hn",
+      "total_lines": 69,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 1,
+          "passed_tests": 1,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_bbo_99hn",
+          "total_lines": 69,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "sample_id": "expense_tracker",
+  "source": "custom",
+  "method": "Direct",
+  "success": true,
+  "total_history_steps": 1,
+  "plans_tried": 1,
+  "repair_count": 0,
+  "switch_count": 0,
+  "final_test_pass_rate": 1.0,
+  "final_error_type": "None",
+  "runtime_seconds": 20.3679,
+  "execution_result": {
+    "success": true,
+    "build_status": true,
+    "syntax_ok": true,
+    "total_tests": 5,
+    "passed_tests": 5,
+    "failed_tests": 0,
+    "test_pass_rate": 1.0,
+    "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+    "stderr": "",
+    "error_log": "",
+    "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_1g_5jfv2",
+    "total_lines": 77,
+    "repo_mode": false
+  },
+  "history": [
+    {
+      "step": "generate",
+      "stage": "generate",
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "initial_score": 0.0,
+      "repair_attempt": 0,
+      "execution_result": {
+        "success": true,
+        "build_status": true,
+        "syntax_ok": true,
+        "total_tests": 5,
+        "passed_tests": 5,
+        "failed_tests": 0,
+        "test_pass_rate": 1.0,
+        "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+        "stderr": "",
+        "error_log": "",
+        "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_1g_5jfv2",
+        "total_lines": 77,
+        "repo_mode": false
+      },
+      "error_analysis": {
+        "error_type": "None",
+        "error_level": "small",
+        "decision": "success",
+        "reason": "Direct baseline execution result.",
+        "failure_penalty": 0.0
+      }
+    }
+  ],
+  "requirement": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额、列出所有交易记录。金额必须为正数。",
+  "raw_result": {
+    "success": true,
+    "requirement": "实现一个简单记账系统，支持添加收入、添加支出、查询当前余额、列出所有交易记录。金额必须为正数。",
+    "requirement_analysis": {},
+    "best_plan": {
+      "plan_id": "direct",
+      "plan_name": "Direct Generation",
+      "description": "Generate code directly from requirement",
+      "architecture": "direct_single_file",
+      "covered_requirements": [],
+      "risk": "medium",
+      "testability": "medium",
+      "simplicity": "medium",
+      "architecture_clarity": "medium",
+      "initial_score": 0.0
+    },
+    "final_files": {
+      "main.py": "class AccountingSystem:\n    def __init__(self):\n        self.balance = 0.0\n        self.transactions = []\n\n    def add_income(self, amount):\n        if not isinstance(amount, (int, float)) or amount <= 0:\n            raise ValueError(\"Amount must be a positive number.\")\n        self.balance += amount\n        self.transactions.append({\"type\": \"income\", \"amount\": amount})\n\n    def add_expense(self, amount):\n        if not isinstance(amount, (int, float)) or amount <= 0:\n            raise ValueError(\"Amount must be a positive number.\")\n        self.balance -= amount\n        self.transactions.append({\"type\": \"expense\", \"amount\": amount})\n\n    def get_balance(self):\n        return self.balance\n\n    def get_transactions(self):\n        return self.transactions.copy()\n\n\n# CLI interface for demonstration\nif __name__ == \"__main__\":\n    acc = AccountingSystem()\n    # Example usage (not interactive)\n    acc.add_income(100)\n    acc.add_expense(30)\n    print(f\"Current balance: {acc.get_balance()}\")\n    print(f\"Transactions: {acc.get_transactions()}\")",
+      "test_main.py": "import pytest\nfrom main import AccountingSystem\n\ndef test_add_income_positive_amount():\n    acc = AccountingSystem()\n    acc.add_income(50.0)\n    assert acc.get_balance() == 50.0\n    assert len(acc.get_transactions()) == 1\n    assert acc.get_transactions()[0][\"type\"] == \"income\"\n    assert acc.get_transactions()[0][\"amount\"] == 50.0\n\ndef test_add_expense_positive_amount():\n    acc = AccountingSystem()\n    acc.add_income(100)\n    acc.add_expense(40)\n    assert acc.get_balance() == 60.0\n    assert len(acc.get_transactions()) == 2\n    assert acc.get_transactions()[1][\"type\"] == \"expense\"\n    assert acc.get_transactions()[1][\"amount\"] == 40\n\ndef test_amount_must_be_positive():\n    acc = AccountingSystem()\n    with pytest.raises(ValueError, match=\"Amount must be a positive number.\"):\n        acc.add_income(-10)\n    with pytest.raises(ValueError, match=\"Amount must be a positive number.\"):\n        acc.add_income(0)\n    with pytest.raises(ValueError, match=\"Amount must be a positive number.\"):\n        acc.add_expense(-5)\n    with pytest.raises(ValueError, match=\"Amount must be a positive number.\"):\n        acc.add_expense(0)\n\ndef test_get_balance_returns_current_value():\n    acc = AccountingSystem()\n    assert acc.get_balance() == 0.0\n    acc.add_income(200)\n    assert acc.get_balance() == 200.0\n    acc.add_expense(75)\n    assert acc.get_balance() == 125.0\n\ndef test_get_transactions_returns_copy():\n    acc = AccountingSystem()\n    acc.add_income(10)\n    transactions = acc.get_transactions()\n    transactions.append({\"type\": \"fake\", \"amount\": 999})\n    assert len(acc.get_transactions()) == 1  # original unchanged"
+    },
+    "execution_result": {
+      "success": true,
+      "build_status": true,
+      "syntax_ok": true,
+      "total_tests": 5,
+      "passed_tests": 5,
+      "failed_tests": 0,
+      "test_pass_rate": 1.0,
+      "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+      "stderr": "",
+      "error_log": "",
+      "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_1g_5jfv2",
+      "total_lines": 77,
+      "repo_mode": false
+    },
+    "history": [
+      {
+        "step": "generate",
+        "stage": "generate",
+        "plan_id": "direct",
+        "plan_name": "Direct Generation",
+        "initial_score": 0.0,
+        "repair_attempt": 0,
+        "execution_result": {
+          "success": true,
+          "build_status": true,
+          "syntax_ok": true,
+          "total_tests": 5,
+          "passed_tests": 5,
+          "failed_tests": 0,
+          "test_pass_rate": 1.0,
+          "stdout": ".....                                                                    [100%]\n5 passed in 0.03s\n",
+          "stderr": "",
+          "error_log": "",
+          "workdir": "C:\\Users\\86187\\AppData\\Local\\Temp\\requirement_agent_1g_5jfv2",
+          "total_lines": 77,
+          "repo_mode": false
+        },
+        "error_analysis": {
+          "error_type": "None",
+          "error_level": "small",
+          "decision": "success",
+          "reason": "Direct baseline execution result.",
+          "failure_penalty": 0.0
+        }
+      }
+    ],
+    "failure_memory_added": []
+  }
+}
